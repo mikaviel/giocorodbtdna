@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Livello 3 — Capitolo 3: Valori e Obiettivi Basati sui Valori | Percorso RO-DBT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy :root block */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 2. Illustration & semantic tokens harmonized with Canopy */
+      --positive: #2d6a45;
+      --warning: #8f5822;
+      --error-container: #f8e2e0;
+      --on-error-container: #741c1a;
+      --focus: #366948;
+
+      --illus-sky: #e5ece8;
+      --illus-wall: #f6efe4;
+      --illus-skin-1: #f0c9ad;
+      --illus-skin-2: #dfaf8c;
+      --illus-hair-1: #3e312b;
+      --illus-hair-2: #6b462c;
+      --illus-jacket: #4b6b78;
+      --illus-sweater: #a85438;
+      --illus-shirt: #366948;
+      --illus-bubble: #faf6ef;
+      --illus-thought: #f2d4a7;
+
+      /* 3. Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      max-width: 980px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .is-hidden { display: none !important; }
+
+    /* Top Navigation Bar */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 980px;
+      margin: 0 auto;
+      border-bottom: var(--border-soft);
+    }
+    .nav-left, .nav-right, .nav-center {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .nav-chapter-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+    .player-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Almanac Phenology / Step Rhythm Strip */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .season-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--space-xs);
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      border: 0;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .season-cell:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Cards (Canopy earth strata) */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      animation: fadeUp var(--dur-long) var(--ease-out) both;
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight .card-title,
+    .card.is-leaf-highlight h3 {
+      color: var(--on-primary-container);
+    }
+    .card.is-ochre-highlight {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .card.is-ochre-highlight .card-title {
+      color: var(--on-tertiary-container);
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-ochre {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-ochre:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Forms & Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .text-input, .text-area {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      line-height: 1.5;
+      transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .text-area {
+      min-height: 96px;
+      resize: vertical;
+    }
+    .inline-form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .form-msg {
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+    }
+    .form-msg.is-error { color: var(--error); }
+    .form-msg.is-ok { color: var(--positive); }
+
+    /* Saved Participants Grid */
+    .participants-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .participant-card {
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .participant-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+      background: var(--primary-container);
+    }
+    .participant-name {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .participant-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Comic Strip Panels */
+    .comic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .comic-panel {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--on-surface);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+    .comic-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .comic-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 2px 8px;
+      border-radius: var(--space-xs);
+    }
+    .comic-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .comic-svg-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--illus-sky);
+      border: var(--border-soft);
+    }
+    .comic-svg-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .comic-bubbles {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .speech-bubble {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.93rem;
+      line-height: 1.45;
+    }
+    .speech-bubble.is-thought {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-style: dashed;
+      border-color: var(--tertiary);
+    }
+    .speaker-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 2px;
+      color: var(--tertiary);
+    }
+
+    /* SVG Illustration Palette Classes (no inline hex in body) */
+    .svg-sky { fill: var(--illus-sky); }
+    .svg-wall { fill: var(--illus-wall); }
+    .svg-earth { fill: var(--surface-container-high); }
+    .svg-grass { fill: var(--primary-container); }
+    .svg-green { fill: var(--primary); }
+    .svg-green-dark { fill: var(--on-primary-container); }
+    .svg-ochre { fill: var(--tertiary); }
+    .svg-ochre-soft { fill: var(--tertiary-container); }
+    .svg-clay { fill: var(--illus-sweater); }
+    .svg-slate { fill: var(--illus-jacket); }
+    .svg-skin-1 { fill: var(--illus-skin-1); }
+    .svg-skin-2 { fill: var(--illus-skin-2); }
+    .svg-hair-1 { fill: var(--illus-hair-1); }
+    .svg-hair-2 { fill: var(--illus-hair-2); }
+    .svg-ink { fill: var(--on-surface); }
+    .svg-paper { fill: var(--background); }
+    .svg-stroke { stroke: var(--on-surface); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .svg-stroke-soft { stroke: var(--outline); stroke-width: 1.6; stroke-linecap: round; fill: none; }
+
+    /* Quiz Choices */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+      background: var(--surface-container);
+    }
+    .choice-btn.is-explored {
+      background: var(--surface-container-high);
+      opacity: 0.78;
+    }
+    .choice-btn.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .choice-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      min-width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .choice-btn.is-correct .choice-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .choice-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .choice-explored-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Radio Pill Group for Table 3.1 */
+    .pill-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pill-radio {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .pill-radio input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .pill-radio label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--border-soft);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .pill-radio input:checked + label {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .pill-radio input:focus-visible + label {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Summary & Clinician KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 2rem;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .kpi-caption {
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    /* Clinician Matrix Table */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--border-soft);
+      margin-top: var(--space-md);
+    }
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    table.matrix-table th,
+    table.matrix-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      min-width: 170px;
+    }
+    table.matrix-table thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+    }
+    table.matrix-table tbody th {
+      background: var(--surface-container-low);
+      font-weight: 700;
+      min-width: 240px;
+      color: var(--on-surface);
+    }
+
+    .code-snippet {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: var(--space-sm);
+    }
+
+    .summary-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .summary-item {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .summary-item-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .divider-rule {
+      border: 0;
+      border-top: var(--border-soft);
+      margin: var(--space-lg) 0;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .tag-chip.is-green {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .participant-manage-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .top-nav {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .page-grid {
+        padding: var(--space-sm) var(--space-md) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .card {
+        padding: var(--space-md);
+      }
+      .inline-form-row {
+        grid-template-columns: 1fr;
+      }
+      .btn-row .btn {
+        width: 100%;
+      }
+      .season-strip {
+        padding: var(--space-sm);
+      }
+      .season-cells {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .season-cell {
+        flex: 1 1 auto;
+        font-size: 0.68rem;
+        padding: 4px 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-nav">
+    <div class="nav-left">
+      <a href="index.html" class="btn btn-secondary btn-sm">
+        <i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>
+        <span>Menu Principale</span>
+      </a>
+      <span class="nav-chapter-tag">Livello 3 · Cap. 3</span>
+    </div>
+    <div class="nav-right">
+      <span id="active-player-badge" class="player-pill is-hidden"></span>
+      <button type="button" id="btn-switch-player" class="btn btn-secondary btn-sm is-hidden" onclick="switchParticipant()">
+        <i data-lucide="users" width="16" height="16" aria-hidden="true"></i>
+        <span>Cambia</span>
+      </button>
+      <button type="button" id="btn-open-clinician" class="btn btn-secondary btn-sm" onclick="openClinicianView()">
+        <i data-lucide="lock" width="16" height="16" aria-hidden="true"></i>
+        <span>Area Clinico</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Hero & Step Strip -->
+    <section id="hero-strip-section">
+      <p class="kicker">Percorso RO-DBT · Disturbi Alimentari</p>
+      <h1 class="hero-title">Valori e Obiettivi Basati sui Valori</h1>
+      <p class="lede">Capitolo 3: impara a riconoscere la differenza tra regole rigide e valori personali, costruisci obiettivi concreti e allenati al monitoraggio quotidiano senza giudizio.</p>
+
+      <div class="season-strip" style="margin-top: var(--space-md);" aria-label="Avanzamento delle tappe del Capitolo 3">
+        <span class="season-strip-label">Tappe Cap. 3</span>
+        <div class="season-cells" id="step-strip-cells">
+          <button type="button" class="season-cell is-peak" id="strip-step-0" onclick="navigateToStep(0)">00 AVVIO</button>
+          <button type="button" class="season-cell" id="strip-step-1" onclick="navigateToStep(1)" disabled>01 REGOLE</button>
+          <button type="button" class="season-cell" id="strip-step-2" onclick="navigateToStep(2)" disabled>02 OBIETTIVI</button>
+          <button type="button" class="season-cell" id="strip-step-3" onclick="navigateToStep(3)" disabled>03 DIARIO</button>
+          <button type="button" class="season-cell" id="strip-step-4" onclick="navigateToStep(4)" disabled>04 FINE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: START / MULTIPLAYER SELECTION -->
+    <section id="view-start">
+      <article class="card is-leaf-highlight" style="margin-bottom: var(--space-lg);">
+        <h2 class="card-title">Come funziona questo livello</h2>
+        <p style="margin: 0;">In ogni tappa osserverai una breve scena a fumetto e potrai scegliere tra tre possibili reazioni. Se scegli una strada dettata dal controllo rigido, scoprirai un approfondimento per riflettere insieme prima di riprovare. Le tue risposte personali vengono salvate separatamente per ciascun partecipante.</p>
+      </article>
+
+      <article class="card is-interactive">
+        <h2 class="card-title">Inserisci il tuo nome o codice partecipante</h2>
+        <p class="field-hint" style="margin-bottom: var(--space-md);">Più persone possono usare questo dispositivo in momenti diversi: inserisci il tuo codice per iniziare da zero o riprendere da dove avevi lasciato.</p>
+
+        <div class="field-group">
+          <label for="participant-input" class="field-label">Nome o codice partecipante</label>
+          <div class="inline-form-row">
+            <input type="text" id="participant-input" class="text-input" maxlength="40" autocomplete="off" onkeydown="handleParticipantKey(event)">
+            <button type="button" id="btn-start-participant" class="btn btn-primary" onclick="startOrResumeParticipant()">
+              <i data-lucide="compass" width="18" height="18" aria-hidden="true"></i>
+              <span>Inizia o Riprendi</span>
+            </button>
+          </div>
+          <p id="start-feedback" class="form-msg" aria-live="polite"></p>
+        </div>
+
+        <div id="saved-participants-wrap" class="is-hidden">
+          <hr class="divider-rule">
+          <p class="kicker">Partecipanti già registrati su questo dispositivo</p>
+          <div id="saved-participants-list" class="participants-grid"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 2: STAGE (SUBTOPICS 1, 2, 3) -->
+    <section id="view-stage" class="is-hidden">
+      <article class="card" id="stage-intro-card">
+        <p class="kicker" id="stage-kicker">Tappa 1 di 3</p>
+        <h2 class="section-title" id="stage-title">Regole rigide o valori personali?</h2>
+        <p class="lede" id="stage-subtitle"></p>
+
+        <!-- Static Comic Scene rendered per stage -->
+        <div id="comic-scene-container" class="comic-grid"></div>
+      </article>
+
+      <!-- Multiple Choice Card -->
+      <article class="card is-interactive" id="quiz-card">
+        <p class="kicker">Scegli come orientarti</p>
+        <h3 class="card-title" id="quiz-question"></h3>
+
+        <div class="choices-list" id="choices-container">
+          <button type="button" class="choice-btn" id="opt-btn-0" onclick="handleChoiceClick(0)">
+            <span class="choice-badge">A</span>
+            <span class="choice-text-wrap">
+              <span id="opt-text-0"></span>
+              <span id="opt-tag-0" class="choice-explored-tag is-hidden">Esplorata</span>
+            </span>
+          </button>
+          <button type="button" class="choice-btn" id="opt-btn-1" onclick="handleChoiceClick(1)">
+            <span class="choice-badge">B</span>
+            <span class="choice-text-wrap">
+              <span id="opt-text-1"></span>
+              <span id="opt-tag-1" class="choice-explored-tag is-hidden">Esplorata</span>
+            </span>
+          </button>
+          <button type="button" class="choice-btn" id="opt-btn-2" onclick="handleChoiceClick(2)">
+            <span class="choice-badge">C</span>
+            <span class="choice-text-wrap">
+              <span id="opt-text-2"></span>
+              <span id="opt-tag-2" class="choice-explored-tag is-hidden">Esplorata</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Psychoeducational Deep-Dive (when wrong choice clicked) -->
+        <div id="psychoed-panel" class="card is-ochre-highlight is-hidden" style="margin-top: var(--space-md);">
+          <p class="kicker" style="color: var(--on-tertiary-container);">Approfondimento psicoeducativo</p>
+          <h4 class="card-title" id="psychoed-title"></h4>
+          <p id="psychoed-body" style="margin: 0 0 var(--space-sm);"></p>
+          <p id="psychoed-takeaway" style="font-weight: 700; margin: 0;"></p>
+          <div class="btn-row">
+            <button type="button" id="btn-retry-choice" class="btn btn-ochre" onclick="returnToChoices()">
+              <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+              <span>Torna alla scelta e riprova</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Correct Choice Confirmation -->
+        <div id="correct-panel" class="card is-leaf-highlight is-hidden" style="margin-top: var(--space-md);">
+          <p class="kicker" style="color: var(--on-primary-container);">Direzione RO-DBT centrata</p>
+          <h4 class="card-title" id="correct-title"></h4>
+          <p id="correct-body" style="margin: 0;"></p>
+        </div>
+      </article>
+
+      <!-- Personal Reflection Section (unlocked after correct answer) -->
+      <article class="card is-interactive is-hidden" id="reflection-card">
+        <p class="kicker">Spazio di riflessione personale</p>
+        <h3 class="card-title">Le tue parole contano</h3>
+        <p class="field-hint" style="margin-bottom: var(--space-md);">Prenditi un momento per rispondere pensando alla tua esperienza reale. Quello che scrivi viene salvato per il tuo percorso.</p>
+
+        <!-- Stage 1 Reflections -->
+        <div id="refl-stage-1" class="is-hidden">
+          <div class="field-group">
+            <label for="input-q1" class="field-label">D1. Qual è una “regola rigida” che ultimamente senti guidare le tue giornate (su cibo, corpo, studio o relazioni)?</label>
+            <p class="field-hint">Spesso le regole rigide iniziano con “devo sempre…”, “non posso mai…” o “solo se è perfetto”.</p>
+            <textarea id="input-q1" class="text-area" oninput="markReflectionDirty()"></textarea>
+          </div>
+          <div class="field-group">
+            <label for="input-q2" class="field-label">D2. Oltre quella regola, quale valore personale vorresti mettere al centro questa settimana?</label>
+            <p class="field-hint">Esempi: amicizia, autenticità, creatività, cura di te, curiosità, libertà, gentilezza.</p>
+            <textarea id="input-q2" class="text-area" oninput="markReflectionDirty()"></textarea>
+          </div>
+        </div>
+
+        <!-- Stage 2 Reflections -->
+        <div id="refl-stage-2" class="is-hidden">
+          <div class="field-group">
+            <label for="input-q3" class="field-label">D3. Trasforma il tuo valore in un Valued Goal chiaro e misurabile per i prossimi giorni</label>
+            <p class="field-hint">Scrivi un’azione concreta e osservabile: cosa farai esattamente, quando e con chi/dove (senza pretese di perfezione).</p>
+            <textarea id="input-q3" class="text-area" oninput="markReflectionDirty()"></textarea>
+          </div>
+          <div class="field-group">
+            <label for="input-q4" class="field-label">D4. Quale piccolo ostacolo o pensiero rigido potrebbe presentarsi, e come puoi rispondergli con flessibilità?</label>
+            <p class="field-hint">Immagina una frase gentile o un piccolo passo alternativo se l’ansia si fa sentire.</p>
+            <textarea id="input-q4" class="text-area" oninput="markReflectionDirty()"></textarea>
+          </div>
+        </div>
+
+        <!-- Stage 3 Reflections (Table 3.1: Tracking Valued Goals) -->
+        <div id="refl-stage-3" class="is-hidden">
+          <div class="field-group">
+            <label for="input-q5" class="field-label">D5. Monitoraggio di oggi (Tabella 3.1): cosa hai fatto o non fatto rispetto a un tuo valore o obiettivo?</label>
+            <p class="field-hint">Annota i fatti in modo semplice e oggettivo, senza criticarti.</p>
+            <textarea id="input-q5" class="text-area" oninput="markReflectionDirty()"></textarea>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" id="label-q6">D6. Direzione rispetto ai tuoi valori oggi</span>
+            <p class="field-hint">Come nella Tabella 3.1 RO-DBT, osserva solo la direzione del passo di oggi.</p>
+            <div class="pill-options" role="radiogroup" aria-labelledby="label-q6">
+              <div class="pill-radio">
+                <input type="radio" name="q6_dir" id="q6-closer" value="Più vicino ai miei valori" onchange="markReflectionDirty()">
+                <label for="q6-closer">Più vicino ai miei valori</label>
+              </div>
+              <div class="pill-radio">
+                <input type="radio" name="q6_dir" id="q6-further" value="Più lontano dai miei valori" onchange="markReflectionDirty()">
+                <label for="q6-further">Più lontano dai miei valori</label>
+              </div>
+              <div class="pill-radio">
+                <input type="radio" name="q6_dir" id="q6-noop" value="Nessuna opportunità di agire" onchange="markReflectionDirty()">
+                <label for="q6-noop">Nessuna opportunità di agire</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" id="label-q7">D7. Mi sono riposato/a e divertito/a oggi? (Domanda chiave Tabella 3.1)</span>
+            <div class="pill-options" role="radiogroup" aria-labelledby="label-q7" style="margin-bottom: var(--space-sm);">
+              <div class="pill-radio">
+                <input type="radio" name="q7_rest" id="q7-yes" value="Sì" onchange="markReflectionDirty()">
+                <label for="q7-yes">Sì, mi sono concesso/a riposo o gioco</label>
+              </div>
+              <div class="pill-radio">
+                <input type="radio" name="q7_rest" id="q7-no" value="No" onchange="markReflectionDirty()">
+                <label for="q7-no">No, non ancora oggi</label>
+              </div>
+            </div>
+            <label for="input-q7-note" class="field-label" style="font-size: 0.88rem; font-weight: 600;">Breve nota su riposo e divertimento</label>
+            <input type="text" id="input-q7-note" class="text-input" oninput="markReflectionDirty()">
+          </div>
+
+          <div class="field-group">
+            <label for="input-q8" class="field-label">D8. Riflessione finale del Capitolo 3: cosa scopri su di te osservando valori, obiettivi e riposo senza giudicarti?</label>
+            <textarea id="input-q8" class="text-area" oninput="markReflectionDirty()"></textarea>
+          </div>
+        </div>
+
+        <p id="reflection-msg" class="form-msg" aria-live="polite"></p>
+        <div class="btn-row">
+          <button type="button" id="btn-prev-stage" class="btn btn-secondary" onclick="goToPrevStage()">
+            <i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>
+            <span>Tappa precedente</span>
+          </button>
+          <button type="button" id="btn-save-advance" class="btn btn-primary" onclick="saveAndAdvance()">
+            <span id="btn-save-advance-label">Salva riflessioni e prosegui</span>
+            <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 3: COMPLETION SUMMARY -->
+    <section id="view-complete" class="is-hidden">
+      <article class="card is-leaf-highlight">
+        <p class="kicker" style="color: var(--on-primary-container);">Livello 3 Completato</p>
+        <h2 class="section-title" style="color: var(--on-primary-container);">Ottimo lavoro, <span id="complete-player-name"></span>!</h2>
+        <p style="margin: 0;">Hai attraversato tutte le tappe del Capitolo 3 RO-DBT: ora hai una bussola più chiara per distinguere le regole rigide dai tuoi valori autentici, trasformarli in Valued Goals realistici e monitorare i tuoi passi includendo sempre riposo e divertimento.</p>
+        <p id="complete-sync-status" class="form-msg" style="margin-top: var(--space-sm); color: var(--on-primary-container);"></p>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">La tua Bussola Personale — Capitolo 3</h3>
+        <ul class="summary-list" id="complete-summary-list"></ul>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="navigateToStep(1)">Rivedi o modifica le tappe</button>
+          <button type="button" class="btn btn-primary" onclick="switchParticipant()">Passa a un altro partecipante</button>
+          <a href="index.html" class="btn btn-secondary">Torna al Menu Principale</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 4: CLINICIAN AREA (PIN PROTECTED) -->
+    <section id="view-clinician" class="is-hidden">
+      <!-- PIN Gate -->
+      <article id="clinician-pin-gate" class="card is-interactive">
+        <p class="kicker">Accesso Riservato</p>
+        <h2 class="section-title">Area Clinico</h2>
+        <p class="lede" style="margin-bottom: var(--space-md);">Inserisci il PIN clinico per visualizzare le risposte di tutti i partecipanti, esportare il file Excel (.xlsx) strutturato sul foglio “Capitolo 3” e configurare l’invio automatico su Google Sheets.</p>
+
+        <div class="field-group">
+          <label for="clinician-pin-input" class="field-label">PIN Clinico</label>
+          <p class="field-hint">PIN predefinito: 1234 (modificabile dopo l’accesso).</p>
+          <div class="inline-form-row">
+            <input type="password" inputmode="numeric" id="clinician-pin-input" class="text-input" maxlength="12" autocomplete="off" onkeydown="handlePinKey(event)">
+            <button type="button" id="btn-unlock-clinician" class="btn btn-primary" onclick="unlockClinician()">
+              <i data-lucide="shield-check" width="18" height="18" aria-hidden="true"></i>
+              <span>Sblocca</span>
+            </button>
+          </div>
+          <p id="clinician-pin-msg" class="form-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="closeClinicianView()">Torna al percorso</button>
+        </div>
+      </article>
+
+      <!-- Clinician Dashboard -->
+      <div id="clinician-dashboard" class="is-hidden" style="display: grid; gap: var(--space-lg);">
+        <article class="card">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <div>
+              <p class="kicker">Dashboard Professionista</p>
+              <h2 class="section-title" style="margin-bottom: 0;">Monitoraggio Capitolo 3 — Tutti i Partecipanti</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeClinicianView()">Chiudi Area Clinico</button>
+          </div>
+
+          <div class="kpi-grid" style="margin-top: var(--space-md);">
+            <div class="kpi-card">
+              <span class="kicker">Partecipanti</span>
+              <div class="kpi-value" id="kpi-participants">0</div>
+              <p class="kpi-caption">Codici registrati</p>
+            </div>
+            <div class="kpi-card">
+              <span class="kicker">Completati</span>
+              <div class="kpi-value" id="kpi-completed">0</div>
+              <p class="kpi-caption">Hanno concluso le 3 tappe</p>
+            </div>
+            <div class="kpi-card">
+              <span class="kicker">Riflessioni</span>
+              <div class="kpi-value" id="kpi-reflections">0</div>
+              <p class="kpi-caption">Risposte salvate totali</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Excel & Google Sheets Export -->
+        <article class="card is-leaf-highlight">
+          <h3 class="card-title">Esportazione Excel (.xlsx) e Sincronizzazione Google Sheets</h3>
+          <p style="margin: 0 0 var(--space-md);">Il file Excel genera automaticamente il foglio nominato <strong>Capitolo 3</strong> con i <strong>nomi dei partecipanti sulle colonne</strong> e le <strong>domande sulle righe</strong>.</p>
+
+          <div class="btn-row" style="margin-top: 0;">
+            <button type="button" id="btn-export-xlsx" class="btn btn-primary" onclick="exportExcelXlsx()">
+              <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+              <span>Scarica Excel (.xlsx) — Foglio “Capitolo 3”</span>
+            </button>
+            <button type="button" id="btn-export-csv" class="btn btn-secondary" onclick="exportCsvBackup()">
+              <span>Scarica CSV compatibile</span>
+            </button>
+          </div>
+          <p id="export-msg" class="form-msg" style="color: var(--on-primary-container);" aria-live="polite"></p>
+        </article>
+
+        <!-- Google Apps Script Config -->
+        <article class="card is-interactive">
+          <h3 class="card-title">Invio automatico online verso Google Sheets</h3>
+          <p class="field-hint" style="margin-bottom: var(--space-md);">Inserisci l’URL della tua Web App distribuita con Google Apps Script per aggiornare automaticamente il foglio online ogni volta che un partecipante salva una risposta o completa il livello.</p>
+
+          <div class="field-group">
+            <label for="gas-url-input" class="field-label">URL Web App Google Apps Script</label>
+            <p class="field-hint">Formato tipico: script.google.com/macros/s/…/exec (incolla l’URL completo della distribuzione Web App).</p>
+            <input type="url" id="gas-url-input" class="text-input" autocomplete="off">
+          </div>
+
+          <div class="field-group" style="flex-direction: row; align-items: center; gap: var(--space-sm);">
+            <input type="checkbox" id="gas-auto-checkbox" style="width: 20px; height: 20px; accent-color: var(--primary);" checked>
+            <label for="gas-auto-checkbox" class="field-label" style="margin: 0; cursor: pointer;">Attiva invio automatico online ad ogni salvataggio</label>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-save-gas" class="btn btn-secondary" onclick="saveGasConfig()">Salva impostazioni URL</button>
+            <button type="button" id="btn-sync-sheets" class="btn btn-primary" onclick="syncAllToSheets()">
+              <i data-lucide="send" width="16" height="16" aria-hidden="true"></i>
+              <span>Invia ora tutti i dati a Google Sheets</span>
+            </button>
+          </div>
+          <p id="gas-status-msg" class="form-msg" aria-live="polite"></p>
+
+          <details style="margin-top: var(--space-md);">
+            <summary style="cursor: pointer; font-weight: 700; color: var(--primary);">Mostra codice Google Apps Script (doPost) da incollare nel tuo Foglio Google</summary>
+            <p class="field-hint" style="margin-top: var(--space-xs);">Nel tuo Foglio Google vai su Estensioni → Apps Script, incolla questo codice e distribuisci come Web App (Accesso: Chiunque).</p>
+            <pre class="code-snippet" id="gas-code-example"></pre>
+          </details>
+        </article>
+
+        <!-- Live Matrix Preview -->
+        <article class="card">
+          <h3 class="card-title">Anteprima Matrice — Foglio “Capitolo 3”</h3>
+          <p class="field-hint">Le domande compaiono sulle righe, i partecipanti sulle colonne (identico al file .xlsx esportato).</p>
+          <div class="table-scroll">
+            <table class="matrix-table" id="clinician-matrix-table">
+              <thead id="matrix-thead"></thead>
+              <tbody id="matrix-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Participant Management & PIN Settings -->
+        <article class="card">
+          <h3 class="card-title">Gestione Partecipanti e Sicurezza PIN</h3>
+          <div id="clinician-participants-manage" style="display: grid; gap: var(--space-sm); margin-bottom: var(--space-lg);"></div>
+
+          <hr class="divider-rule">
+          <div class="field-group" style="margin-bottom: 0;">
+            <label for="new-pin-input" class="field-label">Cambia PIN Area Clinico (opzionale)</label>
+            <div class="inline-form-row">
+              <input type="password" inputmode="numeric" id="new-pin-input" class="text-input" maxlength="12" autocomplete="off">
+              <button type="button" id="btn-update-pin" class="btn btn-secondary" onclick="updateClinicianPin()">Aggiorna PIN</button>
+            </div>
+            <p id="pin-update-msg" class="form-msg" aria-live="polite"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DEFAULT_PIN = `1234`;
+
+    const QUESTIONS_SCHEMA = [
+      { key: `displayName`, label: `Nome / Codice Partecipante` },
+      { key: `status`, label: `Stato Completamento` },
+      { key: `attempts1`, label: `Tappa 1 (Regole vs Valori) — Tentativi` },
+      { key: `attempts2`, label: `Tappa 2 (Valued Goals) — Tentativi` },
+      { key: `attempts3`, label: `Tappa 3 (Monitoraggio) — Tentativi` },
+      { key: `q1`, label: `D1: Regola rigida individuata` },
+      { key: `q2`, label: `D2: Valore personale scelto` },
+      { key: `q3`, label: `D3: Valued Goal chiaro e misurabile` },
+      { key: `q4`, label: `D4: Ostacolo previsto e risposta flessibile` },
+      { key: `q5`, label: `D5: Monitoraggio oggi — Cosa ho fatto o non fatto` },
+      { key: `q6`, label: `D6: Direzione rispetto ai valori` },
+      { key: `q7`, label: `D7: Riposo e divertimento oggi (Sì/No e nota)` },
+      { key: `q8`, label: `D8: Riflessione finale Capitolo 3` },
+      { key: `updatedAt`, label: `Ultimo aggiornamento` }
+    ];
+
+    const STAGES_DATA = {
+      1: {
+        kicker: `Tappa 1 di 3 · Distinzione Chiave`,
+        title: `Regole Rigide vs Valori Personali`,
+        subtitle: `In RO-DBT il controllo rigido trasforma la giornata in una lista di obblighi inflessibili. I valori, invece, sono come una bussola: indicano chi vuoi essere e danno senso alle tue scelte.`,
+        panels: [
+          {
+            num: `01`,
+            caption: `Venerdì pomeriggio — Invito degli amici`,
+            svg: `<svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" class="svg-sky"/>
+              <rect y="145" width="320" height="55" class="svg-grass"/>
+              <circle cx="265" cy="42" r="22" class="svg-ochre-soft"/>
+              <!-- Amica Sara -->
+              <circle cx="88" cy="74" r="22" class="svg-hair-2"/>
+              <circle cx="88" cy="78" r="18" class="svg-skin-2"/>
+              <path d="M62 150 C62 112, 114 112, 114 150 Z" class="svg-green"/>
+              <circle cx="82" cy="77" r="2.2" class="svg-ink"/>
+              <circle cx="94" cy="77" r="2.2" class="svg-ink"/>
+              <path d="M82 86 Q88 91 94 86" class="svg-stroke"/>
+              <!-- Amico Matteo -->
+              <circle cx="155" cy="70" r="19" class="svg-hair-1"/>
+              <circle cx="155" cy="75" r="17" class="svg-skin-1"/>
+              <path d="M130 150 C130 110, 180 110, 180 150 Z" class="svg-slate"/>
+              <circle cx="149" cy="74" r="2.2" class="svg-ink"/>
+              <circle cx="161" cy="74" r="2.2" class="svg-ink"/>
+              <path d="M149 83 Q155 88 161 83" class="svg-stroke"/>
+              <!-- Cono gelato -->
+              <polygon points="198,108 212,108 205,134" class="svg-ochre"/>
+              <circle cx="205" cy="102" r="9" class="svg-ochre-soft"/>
+              <!-- Giulia di fronte -->
+              <circle cx="255" cy="78" r="22" class="svg-hair-1"/>
+              <circle cx="255" cy="82" r="18" class="svg-skin-1"/>
+              <path d="M229 152 C229 114, 281 114, 281 152 Z" class="svg-clay"/>
+              <circle cx="249" cy="81" r="2.2" class="svg-ink"/>
+              <circle cx="261" cy="81" r="2.2" class="svg-ink"/>
+              <line x1="248" y1="90" x2="262" y2="90" class="svg-stroke"/>
+            </svg>`,
+            bubbles: [
+              { speaker: `Sara`, thought: false, text: `“Ehi Giulia! Le verifiche sono finite, andiamo a prendere un gelato e facciamo due passi?”` },
+              { speaker: `Matteo`, thought: false, text: `“Dai vieni, ci sei mancata questa settimana!”` }
+            ]
+          },
+          {
+            num: `02`,
+            caption: `Dentro la mente di Giulia`,
+            svg: `<svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" class="svg-wall"/>
+              <rect y="150" width="320" height="50" class="svg-earth"/>
+              <!-- Tavolo e lista rigida -->
+              <rect x="42" y="112" width="120" height="55" rx="6" class="svg-paper"/>
+              <line x1="58" y1="126" x2="142" y2="126" class="svg-stroke-soft"/>
+              <line x1="58" y1="138" x2="132" y2="138" class="svg-stroke-soft"/>
+              <line x1="58" y1="150" x2="120" y2="150" class="svg-stroke-soft"/>
+              <!-- Giulia tesa -->
+              <circle cx="222" cy="82" r="24" class="svg-hair-1"/>
+              <circle cx="222" cy="86" r="20" class="svg-skin-1"/>
+              <path d="M192 162 C192 120, 252 120, 252 162 Z" class="svg-clay"/>
+              <line x1="210" y1="78" x2="218" y2="81" class="svg-stroke"/>
+              <line x1="234" y1="78" x2="226" y2="81" class="svg-stroke"/>
+              <circle cx="215" cy="85" r="2.4" class="svg-ink"/>
+              <circle cx="229" cy="85" r="2.4" class="svg-ink"/>
+              <path d="M214 96 Q222 92 230 96" class="svg-stroke"/>
+              <!-- Nuvola di regola rigida -->
+              <rect x="24" y="22" width="146" height="62" rx="14" class="svg-ochre-soft"/>
+              <text x="40" y="48" class="svg-ink" font-size="13" font-weight="700">TABELLA PERFETTA</text>
+              <text x="40" y="68" class="svg-ink" font-size="11">“Non posso sgarrare mai”</text>
+            </svg>`,
+            bubbles: [
+              { speaker: `Pensiero di Giulia`, thought: true, text: `“Non ho rispettato al 100% il mio programma oggi. Se esco perdo il controllo: devo restare chiusa in camera a compensare.”` }
+            ]
+          }
+        ],
+        question: `Come può Giulia orientarsi usando la distinzione RO-DBT tra regole rigide e valori personali?`,
+        options: [
+          {
+            text: `Seguire la tabella perfetta a ogni costo: la disciplina rigida è il valore più alto, agli amici penserà solo quando sarà impeccabile.`,
+            isCorrect: false,
+            psychoTitle: `Attenzione alla regola travestita da valore`,
+            psychoBody: `Quando senti frasi come “devo sempre”, “non posso mai” o “solo se sono impeccabile”, non stai seguendo un valore ma una regola rigida di sovracontrollo. Le regole rigide nascono dalla paura di perdere il controllo e restringono la vita.`,
+            psychoTakeaway: `Domanda guida: questa scelta ti apre verso le persone che ami o ti chiude dentro una gabbia di doveri?`
+          },
+          {
+            text: `Inventare una scusa per evitare l’invito, così si protegge subito dall’ansia e dal disagio del gruppo.`,
+            isCorrect: false,
+            psychoTitle: `L’evitamento protegge sul momento, ma allontana`,
+            psychoBody: `Dire di no per evitare l’ansia abbassa la tensione per qualche minuto, ma rafforza il messaggio che solo restando isolati si è al sicuro. Nella RO-DBT i valori servono proprio a guidare i passi anche quando c’è un po’ di disagio.`,
+            psychoTakeaway: `Domanda guida: se oggi non ci fosse la paura a decidere, quale direzione vorresti prendere?`
+          },
+          {
+            text: `Riconoscere che la “tabella perfetta” è una regola rigida dettata dalla paura, mentre il suo valore è coltivare legami autentici e leggerezza: può scegliere di andare anche con un po’ di ansia.`,
+            isCorrect: true,
+            correctTitle: `Esatto! La bussola dei valori vince sulla gabbia delle regole`,
+            correctBody: `Una regola rigida punisce ogni piccola deviazione; un valore personale (come l’amicizia, la connessione o la vitalità) è una direzione scelta liberamente che rende la vita più ampia e vera. Ora puoi esplorare cosa vale per te nelle domande qui sotto.`
+          }
+        ]
+      },
+      2: {
+        kicker: `Tappa 2 di 3 · Dall’Idea all’Azione`,
+        title: `Definire Valued Goals Chiari e Misurabili`,
+        subtitle: `Un valore è una direzione ampia (“essere presente con gli amici”). Per viverlo ogni giorno serve tradurlo in un Valued Goal: un obiettivo specifico, realistico, osservabile e gentile.`,
+        panels: [
+          {
+            num: `01`,
+            caption: `Luca prova a scrivere il suo obiettivo`,
+            svg: `<svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" class="svg-wall"/>
+              <rect y="148" width="320" height="52" class="svg-earth"/>
+              <!-- Luca alla scrivania -->
+              <circle cx="96" cy="76" r="21" class="svg-hair-2"/>
+              <circle cx="96" cy="82" r="18" class="svg-skin-2"/>
+              <path d="M68 152 C68 112, 124 112, 124 152 Z" class="svg-green"/>
+              <circle cx="90" cy="80" r="2.2" class="svg-ink"/>
+              <circle cx="102" cy="80" r="2.2" class="svg-ink"/>
+              <path d="M90 90 Q96 87 102 90" class="svg-stroke"/>
+              <!-- Quaderno aperto -->
+              <rect x="148" y="88" width="144" height="84" rx="8" class="svg-paper"/>
+              <line x1="220" y1="88" x2="220" y2="172" class="svg-stroke-soft"/>
+              <line x1="162" y1="112" x2="208" y2="112" class="svg-stroke-soft"/>
+              <line x1="162" y1="128" x2="204" y2="128" class="svg-stroke-soft"/>
+              <circle cx="256" cy="128" r="16" class="svg-ochre-soft"/>
+              <path d="M250 128 L255 133 L264 122" class="svg-stroke"/>
+            </svg>`,
+            bubbles: [
+              { speaker: `Luca`, thought: true, text: `“Il mio valore è l’amicizia autentica. Ma scrivere ‘essere sempre perfetto con tutti’ mi mette solo ansia, e scrivere ‘essere più socievole’ è troppo vago!”` }
+            ]
+          },
+          {
+            num: `02`,
+            caption: `La lente del Valued Goal RO-DBT`,
+            svg: `<svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" class="svg-sky"/>
+              <!-- Bussola e calendario -->
+              <circle cx="95" cy="95" r="46" class="svg-paper"/>
+              <circle cx="95" cy="95" r="38" class="svg-grass"/>
+              <polygon points="95,62 104,95 95,128 86,95" class="svg-green"/>
+              <circle cx="95" cy="95" r="5" class="svg-ochre"/>
+              <!-- Checklist concreta -->
+              <rect x="165" y="42" width="126" height="116" rx="10" class="svg-paper"/>
+              <rect x="165" y="42" width="126" height="26" rx="6" class="svg-green"/>
+              <line x1="184" y1="88" x2="270" y2="88" class="svg-stroke-soft"/>
+              <line x1="184" y1="110" x2="262" y2="110" class="svg-stroke-soft"/>
+              <line x1="184" y1="132" x2="250" y2="132" class="svg-stroke-soft"/>
+            </svg>`,
+            bubbles: [
+              { speaker: `Bussola RO-DBT`, thought: false, text: `“Un Valued Goal risponde a: COSA farò di concreto? QUANDO? È realistico e umano?”` }
+            ]
+          }
+        ],
+        question: `Quale tra queste tre opzioni è un vero Valued Goal RO-DBT chiaro e misurabile per Luca?`,
+        options: [
+          {
+            text: `“Essere più gentile, aperto e socievole con tutti ogni volta che capita.”`,
+            isCorrect: false,
+            psychoTitle: `Troppo vago per guidare l’azione`,
+            psychoBody: `“Essere più socievole” descrive un desiderio generale, non un comportamento concreto. Quando un obiettivo non specifica cosa fare e quando, a fine giornata è facile rimandare o chiedersi “Avrò fatto abbastanza?”.`,
+            psychoTakeaway: `Suggerimento: rendi l’obiettivo così chiaro da poter vedere l’azione dall’esterno, come in un film.`
+          },
+          {
+            text: `“Rispondere a tutti i messaggi entro 5 minuti e non mostrarmi mai stanco o di cattivo umore per tutta la settimana.”`,
+            isCorrect: false,
+            psychoTitle: `Sembra misurabile, ma è una nuova regola rigida`,
+            psychoBody: `Questo obiettivo impone uno standard estremo e punitivo (“entro 5 minuti”, “mai stanco”). In RO-DBT un Valued Goal non serve a dimostrare perfezione, ma a praticare ciò che conta rispettando i propri limiti umani.`,
+            psychoTakeaway: `Suggerimento: scegli un passo piccolo, realistico e gentile verso te stesso.`
+          },
+          {
+            text: `“Mercoledì pomeriggio mandare un vocale a Matteo per chiedergli come sta andando la settimana e proporgli 15 minuti di chiacchierata.”`,
+            isCorrect: true,
+            correctTitle: `Perfetto! Specifico, osservabile e radicato nel valore`,
+            correctBody: `Questo Valued Goal traduce il valore dell’amicizia in un’azione concreta, collocata nel tempo (mercoledì pomeriggio), misurabile (un vocale + proposta di 15 minuti) e sostenibile senza perfezionismo.`
+          }
+        ]
+      },
+      3: {
+        kicker: `Tappa 3 di 3 · Tabella 3.1 RO-DBT`,
+        title: `Monitoraggio Quotidiano senza Giudizio`,
+        subtitle: `Nella Tabella 3.1 del manuale RO-DBT (Tracking Valued Goals) si registra cosa è successo, se ci si è avvicinati o allontanati dai valori — o se non c’è stata opportunità — e ci si chiede sempre: “Mi sono riposato/a e divertito/a oggi?”.`,
+        panels: [
+          {
+            num: `01`,
+            caption: `Sera — Giulia apre il diario di monitoraggio`,
+            svg: `<svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" class="svg-wall"/>
+              <!-- Divano e momento di riposo -->
+              <rect x="44" y="106" width="232" height="58" rx="14" class="svg-green"/>
+              <rect x="34" y="122" width="252" height="44" rx="10" class="svg-grass"/>
+              <!-- Giulia disegna sul divano -->
+              <circle cx="128" cy="78" r="21" class="svg-hair-1"/>
+              <circle cx="128" cy="82" r="17" class="svg-skin-1"/>
+              <path d="M102 142 C102 108, 154 108, 154 142 Z" class="svg-clay"/>
+              <circle cx="122" cy="81" r="2" class="svg-ink"/>
+              <circle cx="134" cy="81" r="2" class="svg-ink"/>
+              <path d="M122 90 Q128 93 134 90" class="svg-stroke"/>
+              <!-- Blocco disegno e nota musicale -->
+              <rect x="168" y="108" width="54" height="36" rx="4" class="svg-paper"/>
+              <circle cx="242" cy="68" r="14" class="svg-ochre-soft"/>
+              <path d="M238 74 L238 60 L248 58 L248 72" class="svg-stroke"/>
+            </svg>`,
+            bubbles: [
+              { speaker: `Contesto di oggi`, thought: false, text: `Giulia è tornata tardi e stanca: non ha fatto la telefonata prevista, ma si è concessa 20 minuti di disegno e musica senza sensi di colpa.` }
+            ]
+          },
+          {
+            num: `02`,
+            caption: `La voce critica vs lo sguardo curioso`,
+            svg: `<svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect width="320" height="200" class="svg-sky"/>
+              <!-- Scheda Tabella 3.1 -->
+              <rect x="36" y="28" width="248" height="144" rx="10" class="svg-paper"/>
+              <rect x="36" y="28" width="248" height="30" rx="6" class="svg-ochre-soft"/>
+              <line x1="54" y1="80" x2="264" y2="80" class="svg-stroke-soft"/>
+              <line x1="54" y1="106" x2="264" y2="106" class="svg-stroke-soft"/>
+              <line x1="54" y1="132" x2="264" y2="132" class="svg-stroke-soft"/>
+              <circle cx="248" cy="148" r="14" class="svg-grass"/>
+              <path d="M242 148 L247 153 L255 143" class="svg-stroke"/>
+            </svg>`,
+            bubbles: [
+              { speaker: `Pensiero automatico`, thought: true, text: `“Non ho fatto la chiamata: ho fallito tutto! E riposare sul divano non conta niente.”` }
+            ]
+          }
+        ],
+        question: `Come si compila in modo sano il monitoraggio quotidiano RO-DBT (Tabella 3.1) in una giornata così?`,
+        options: [
+          {
+            text: `Segnare “Più lontano dai valori” e rimproverarsi per non aver rispettato il piano, ignorando i 20 minuti di riposo.`,
+            isCorrect: false,
+            psychoTitle: `Il diario non è un tribunale`,
+            psychoBody: `Il pensiero “tutto o nulla” trasforma un semplice imprevisto in un fallimento totale. Inoltre, nella Tabella 3.1 RO-DBT la domanda “Mi sono riposato/a e divertito/a oggi?” ha un posto centrale perché il recupero e il piacere sono valori essenziali per uscire dal sovracontrollo.`,
+            psychoTakeaway: `Suggerimento: il riposo non è pigrizia, è nutrimento emotivo e relazionale.`
+          },
+          {
+            text: `Chiudere il diario e non compilare nulla nei giorni imperfetti, così si evitano sensi di colpa.`,
+            isCorrect: false,
+            psychoTitle: `Evitare il diario toglie spazio alla curiosità`,
+            psychoBody: `Compilare il monitoraggio solo nei giorni “riusciti” rafforza l’idea che si possa mostrare solo la perfezione. In RO-DBT si monitora anche quando non c’è stata opportunità o quando un piano cambia, per imparare con gentilezza cosa funziona per noi.`,
+            psychoTakeaway: `Suggerimento: osserva i fatti con lo sguardo di chi esplora, non di chi giudica.`
+          },
+          {
+            text: `Annotare oggettivamente cosa è successo senza giudicarsi, valutare se oggi c’era reale opportunità di chiamare e valorizzare “Sì” alla voce su riposo e gioco.`,
+            isCorrect: true,
+            correctTitle: `Ottimo! Osservazione gentile e cura del riposo`,
+            correctBody: `La Tabella 3.1 serve a notare la direzione reale senza darsi voti: a volte non c’è opportunità di agire su un obiettivo, e riconoscere i 20 minuti di riposo e creatività celebra un passo autentico verso il benessere.`
+          }
+        ]
+      }
+    };
+
+    const GAS_EXAMPLE_SCRIPT = `function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Capitolo 3') || ss.insertSheet('Capitolo 3');
+  var payload = JSON.parse(e.postData.contents);
+  var matrix = payload.matrix; // Array 2D: righe = domande, colonne = partecipanti
+  if (!matrix || !matrix.length) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'empty' })).setMimeType(ContentService.MimeType.JSON);
+  }
+  sheet.clearContents();
+  var numRows = matrix.length;
+  var numCols = matrix[0].length;
+  sheet.getRange(1, 1, numRows, numCols).setValues(matrix);
+  sheet.getRange(1, 1, 1, numCols).setFontWeight('bold').setBackground('#D8EFE0');
+  sheet.getRange(1, 1, numRows, 1).setFontWeight('bold').setBackground('#F0EAE0');
+  sheet.autoResizeColumns(1, numCols);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', rows: numRows, cols: numCols })).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    let appState = {
+      version: 1,
+      activeParticipantId: null,
+      clinicianPin: DEFAULT_PIN,
+      gasUrl: ``,
+      autoSendEnabled: true,
+      participants: {}
+    };
+
+    let currentView = `start`;
+    let currentStageNum = 1;
+    let clinicianUnlocked = false;
+    let reflectionDirty = false;
+    let armedDeleteId = null;
+
+    function normalizeId(name) {
+      return String(name || ``).trim().toLowerCase().replace(/\s+/g, `_`);
+    }
+
+    function createEmptyParticipant(displayName) {
+      const now = new Date().toISOString();
+      return {
+        id: normalizeId(displayName),
+        displayName: String(displayName).trim(),
+        createdAt: now,
+        updatedAt: now,
+        currentStage: 1,
+        stages: {
+          1: { solved: false, attempts: 0, triedWrong: [] },
+          2: { solved: false, attempts: 0, triedWrong: [] },
+          3: { solved: false, attempts: 0, triedWrong: [] }
+        },
+        reflections: {
+          q1: ``,
+          q2: ``,
+          q3: ``,
+          q4: ``,
+          q5: ``,
+          q6: ``,
+          q7_rest: ``,
+          q7_note: ``,
+          q8: ``
+        },
+        syncStatus: ``,
+        lastSyncAt: ``
+      };
+    }
+
+    function getActiveParticipant() {
+      if (!appState.activeParticipantId) return null;
+      return appState.participants[appState.activeParticipantId] || null;
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({
+              version: 1,
+              activeParticipantId: null,
+              clinicianPin: DEFAULT_PIN,
+              gasUrl: ``,
+              autoSendEnabled: true,
+              participants: {}
+            }, saved);
+          }
+        }
+      } catch (err) {
+        // Fallback silenzioso in memoria se fuori dal contenitore shim
+      }
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Gestito senza bloccare l'esperienza paziente
+      }
+    }
+
+    function setMsg(elId, text, type) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = text || ``;
+      el.classList.remove(`is-error`, `is-ok`);
+      if (type === `error`) el.classList.add(`is-error`);
+      if (type === `ok`) el.classList.add(`is-ok`);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function formatDateIt(iso) {
+      if (!iso) return `—`;
+      try {
+        return new Date(iso).toLocaleString(`it-IT`, {
+          day: `2-digit`,
+          month: `2-digit`,
+          year: `numeric`,
+          hour: `2-digit`,
+          minute: `2-digit`
+        });
+      } catch (e) {
+        return iso;
+      }
+    }
+
+    function updateStepStrip() {
+      const p = getActiveParticipant();
+      const maxUnlocked = p ? Math.min(4, Math.max(1, p.currentStage)) : 0;
+      const activeIdx = currentView === `start` ? 0 : (currentView === `complete` ? 4 : (currentView === `stage` ? currentStageNum : -1));
+
+      for (let i = 0; i <= 4; i++) {
+        const cell = document.getElementById(`strip-step-${i}`);
+        if (!cell) continue;
+        cell.classList.remove(`is-prep`, `is-peak`);
+        if (i === 0) {
+          cell.disabled = false;
+        } else if (i >= 1 && i <= 3) {
+          cell.disabled = !p || i > maxUnlocked;
+        } else if (i === 4) {
+          cell.disabled = !p || p.currentStage < 4;
+        }
+
+        if (i === activeIdx) {
+          cell.classList.add(`is-peak`);
+        } else if (p && i > 0 && i < 4 && p.stages[i] && p.stages[i].solved) {
+          cell.classList.add(`is-prep`);
+        } else if (p && i === 4 && p.currentStage >= 4) {
+          cell.classList.add(`is-prep`);
+        }
+      }
+    }
+
+    function updateHeaderBadge() {
+      const badge = document.getElementById(`active-player-badge`);
+      const switchBtn = document.getElementById(`btn-switch-player`);
+      const p = getActiveParticipant();
+      if (!badge || !switchBtn) return;
+
+      if (p) {
+        badge.textContent = p.displayName;
+        badge.classList.remove(`is-hidden`);
+        switchBtn.classList.remove(`is-hidden`);
+      } else {
+        badge.classList.add(`is-hidden`);
+        switchBtn.classList.add(`is-hidden`);
+      }
+    }
+
+    function showOnlyView(viewName) {
+      currentView = viewName;
+      const views = [`view-start`, `view-stage`, `view-complete`, `view-clinician`];
+      views.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === `view-${viewName}`) {
+          el.classList.remove(`is-hidden`);
+        } else {
+          el.classList.add(`is-hidden`);
+        }
+      });
+      updateHeaderBadge();
+      updateStepStrip();
+      refreshIcons();
+    }
+
+    function renderSavedParticipants() {
+      const wrap = document.getElementById(`saved-participants-wrap`);
+      const list = document.getElementById(`saved-participants-list`);
+      if (!wrap || !list) return;
+
+      const entries = Object.values(appState.participants || {});
+      if (entries.length === 0) {
+        wrap.classList.add(`is-hidden`);
+        list.innerHTML = ``;
+        return;
+      }
+
+      entries.sort(function (a, b) {
+        return (b.updatedAt || ``).localeCompare(a.updatedAt || ``);
+      });
+
+      wrap.classList.remove(`is-hidden`);
+      list.innerHTML = entries.map(function (p) {
+        const solvedCount = [1, 2, 3].filter(function (n) { return p.stages[n] && p.stages[n].solved; }).length;
+        const statusTxt = p.currentStage >= 4 ? `Completato (3/3)` : `Tappa ${Math.min(3, p.currentStage)} di 3 (${solvedCount}/3 risolte)`;
+        return `<button type="button" class="participant-card" data-pid="${escapeHtml(p.id)}" onclick="selectExistingParticipant(this.dataset.pid)">
+          <span class="participant-name">${escapeHtml(p.displayName)}</span>
+          <span class="participant-meta">${escapeHtml(statusTxt)}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function handleParticipantKey(ev) {
+      if (ev && ev.key === `Enter`) {
+        ev.preventDefault();
+        startOrResumeParticipant();
+      }
+    }
+
+    async function startOrResumeParticipant() {
+      const input = document.getElementById(`participant-input`);
+      if (!input) return;
+      const rawName = input.value.trim();
+      if (!rawName) {
+        setMsg(`start-feedback`, `Inserisci prima un nome o un codice identificativo (es. LUNA03).`, `error`);
+        input.focus();
+        return;
+      }
+      const pid = normalizeId(rawName);
+      if (!appState.participants[pid]) {
+        appState.participants[pid] = createEmptyParticipant(rawName);
+      } else {
+        appState.participants[pid].displayName = rawName;
+        appState.participants[pid].updatedAt = new Date().toISOString();
+      }
+      appState.activeParticipantId = pid;
+      setMsg(`start-feedback`, ``, ``);
+      await saveState();
+      openParticipantProgress();
+    }
+
+    async function selectExistingParticipant(pid) {
+      if (!pid || !appState.participants[pid]) return;
+      appState.activeParticipantId = pid;
+      await saveState();
+      openParticipantProgress();
+    }
+
+    function openParticipantProgress() {
+      const p = getActiveParticipant();
+      if (!p) {
+        showOnlyView(`start`);
+        return;
+      }
+      if (p.currentStage >= 4) {
+        renderCompleteView();
+        showOnlyView(`complete`);
+      } else {
+        currentStageNum = Math.min(3, Math.max(1, p.currentStage || 1));
+        renderStageView();
+        showOnlyView(`stage`);
+      }
+    }
+
+    function switchParticipant() {
+      appState.activeParticipantId = null;
+      const input = document.getElementById(`participant-input`);
+      if (input) input.value = ``;
+      setMsg(`start-feedback`, ``, ``);
+      renderSavedParticipants();
+      showOnlyView(`start`);
+    }
+
+    function navigateToStep(stepIdx) {
+      const p = getActiveParticipant();
+      if (stepIdx === 0) {
+        renderSavedParticipants();
+        showOnlyView(`start`);
+        return;
+      }
+      if (!p) return;
+      if (stepIdx >= 1 && stepIdx <= 3 && stepIdx <= Math.max(1, p.currentStage)) {
+        currentStageNum = stepIdx;
+        renderStageView();
+        showOnlyView(`stage`);
+      } else if (stepIdx === 4 && p.currentStage >= 4) {
+        renderCompleteView();
+        showOnlyView(`complete`);
+      }
+    }
+
+    function renderStageView() {
+      const p = getActiveParticipant();
+      const stage = STAGES_DATA[currentStageNum];
+      if (!p || !stage) return;
+
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const titleEl = document.getElementById(`stage-title`);
+      const subEl = document.getElementById(`stage-subtitle`);
+      const comicEl = document.getElementById(`comic-scene-container`);
+      const quizQEl = document.getElementById(`quiz-question`);
+
+      if (kickerEl) kickerEl.textContent = stage.kicker;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (subEl) subEl.textContent = stage.subtitle;
+      if (quizQEl) quizQEl.textContent = stage.question;
+
+      if (comicEl) {
+        comicEl.innerHTML = stage.panels.map(function (panel) {
+          const bubblesHtml = panel.bubbles.map(function (b) {
+            return `<div class="speech-bubble ${b.thought ? `is-thought` : ``}">
+              <span class="speaker-tag">${escapeHtml(b.speaker)}</span>
+              <span>${escapeHtml(b.text)}</span>
+            </div>`;
+          }).join(``);
+          return `<figure class="comic-panel" style="margin: 0;">
+            <div class="comic-panel-header">
+              <span class="comic-num">VIGNETTA ${escapeHtml(panel.num)}</span>
+              <span class="comic-caption">${escapeHtml(panel.caption)}</span>
+            </div>
+            <div class="comic-svg-box">${panel.svg}</div>
+            <figcaption class="comic-bubbles">${bubblesHtml}</figcaption>
+          </figure>`;
+        }).join(``);
+      }
+
+      const stageState = p.stages[currentStageNum] || { solved: false, attempts: 0, triedWrong: [] };
+      const psychoPanel = document.getElementById(`psychoed-panel`);
+      const correctPanel = document.getElementById(`correct-panel`);
+      const reflCard = document.getElementById(`reflection-card`);
+
+      if (psychoPanel) psychoPanel.classList.add(`is-hidden`);
+
+      for (let i = 0; i < 3; i++) {
+        const opt = stage.options[i];
+        const btn = document.getElementById(`opt-btn-${i}`);
+        const txt = document.getElementById(`opt-text-${i}`);
+        const tag = document.getElementById(`opt-tag-${i}`);
+        if (!btn || !txt || !tag) continue;
+
+        txt.textContent = opt.text;
+        btn.classList.remove(`is-explored`, `is-correct`);
+        btn.disabled = false;
+        tag.classList.add(`is-hidden`);
+
+        if (stageState.triedWrong && stageState.triedWrong.indexOf(i) !== -1) {
+          btn.classList.add(`is-explored`);
+          tag.classList.remove(`is-hidden`);
+        }
+        if (stageState.solved && opt.isCorrect) {
+          btn.classList.add(`is-correct`);
+        }
+      }
+
+      if (stageState.solved) {
+        const rightOpt = stage.options.find(function (o) { return o.isCorrect; });
+        const cTitle = document.getElementById(`correct-title`);
+        const cBody = document.getElementById(`correct-body`);
+        if (cTitle && rightOpt) cTitle.textContent = rightOpt.correctTitle;
+        if (cBody && rightOpt) cBody.textContent = rightOpt.correctBody;
+        if (correctPanel) correctPanel.classList.remove(`is-hidden`);
+        if (reflCard) reflCard.classList.remove(`is-hidden`);
+      } else {
+        if (correctPanel) correctPanel.classList.add(`is-hidden`);
+        if (reflCard) reflCard.classList.add(`is-hidden`);
+      }
+
+      // Show only current stage reflection inputs
+      for (let s = 1; s <= 3; s++) {
+        const rWrap = document.getElementById(`refl-stage-${s}`);
+        if (!rWrap) continue;
+        if (s === currentStageNum) {
+          rWrap.classList.remove(`is-hidden`);
+        } else {
+          rWrap.classList.add(`is-hidden`);
+        }
+      }
+
+      // Populate saved reflection fields
+      populateReflectionInputs(p);
+
+      const prevBtn = document.getElementById(`btn-prev-stage`);
+      const nextLbl = document.getElementById(`btn-save-advance-label`);
+      if (prevBtn) {
+        if (currentStageNum === 1) prevBtn.classList.add(`is-hidden`);
+        else prevBtn.classList.remove(`is-hidden`);
+      }
+      if (nextLbl) {
+        nextLbl.textContent = currentStageNum === 3
+          ? `Salva riflessioni e concludi il Capitolo 3`
+          : `Salva riflessioni e prosegui alla Tappa ${currentStageNum + 1}`;
+      }
+
+      reflectionDirty = false;
+      setMsg(`reflection-msg`, ``, ``);
+      updateStepStrip();
+      refreshIcons();
+    }
+
+    function populateReflectionInputs(p) {
+      const r = p.reflections || {};
+      const q1 = document.getElementById(`input-q1`);
+      const q2 = document.getElementById(`input-q2`);
+      const q3 = document.getElementById(`input-q3`);
+      const q4 = document.getElementById(`input-q4`);
+      const q5 = document.getElementById(`input-q5`);
+      const q7Note = document.getElementById(`input-q7-note`);
+      const q8 = document.getElementById(`input-q8`);
+
+      if (q1) q1.value = r.q1 || ``;
+      if (q2) q2.value = r.q2 || ``;
+      if (q3) q3.value = r.q3 || ``;
+      if (q4) q4.value = r.q4 || ``;
+      if (q5) q5.value = r.q5 || ``;
+      if (q7Note) q7Note.value = r.q7_note || ``;
+      if (q8) q8.value = r.q8 || ``;
+
+      const dirRadios = document.querySelectorAll(`input[name="q6_dir"]`);
+      dirRadios.forEach(function (rad) {
+        rad.checked = (rad.value === (r.q6 || ``));
+      });
+      const restRadios = document.querySelectorAll(`input[name="q7_rest"]`);
+      restRadios.forEach(function (rad) {
+        rad.checked = (rad.value === (r.q7_rest || ``));
+      });
+    }
+
+    async function handleChoiceClick(optIndex) {
+      const p = getActiveParticipant();
+      const stage = STAGES_DATA[currentStageNum];
+      if (!p || !stage) return;
+
+      const opt = stage.options[optIndex];
+      if (!opt) return;
+
+      const stState = p.stages[currentStageNum];
+      stState.attempts = (stState.attempts || 0) + 1;
+      p.updatedAt = new Date().toISOString();
+
+      const psychoPanel = document.getElementById(`psychoed-panel`);
+      const correctPanel = document.getElementById(`correct-panel`);
+      const reflCard = document.getElementById(`reflection-card`);
+      const choicesBox = document.getElementById(`choices-container`);
+
+      if (!opt.isCorrect) {
+        if (!stState.triedWrong) stState.triedWrong = [];
+        if (stState.triedWrong.indexOf(optIndex) === -1) {
+          stState.triedWrong.push(optIndex);
+        }
+        const pTitle = document.getElementById(`psychoed-title`);
+        const pBody = document.getElementById(`psychoed-body`);
+        const pTake = document.getElementById(`psychoed-takeaway`);
+        if (pTitle) pTitle.textContent = opt.psychoTitle;
+        if (pBody) pBody.textContent = opt.psychoBody;
+        if (pTake) pTake.textContent = opt.psychoTakeaway;
+
+        const btn = document.getElementById(`opt-btn-${optIndex}`);
+        const tag = document.getElementById(`opt-tag-${optIndex}`);
+        if (btn) btn.classList.add(`is-explored`);
+        if (tag) tag.classList.remove(`is-hidden`);
+
+        if (choicesBox) choicesBox.classList.add(`is-hidden`);
+        if (psychoPanel) {
+          psychoPanel.classList.remove(`is-hidden`);
+          psychoPanel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+        }
+        await saveState();
+        return;
+      }
+
+      // Correct choice selected
+      stState.solved = true;
+      for (let i = 0; i < 3; i++) {
+        const b = document.getElementById(`opt-btn-${i}`);
+        if (!b) continue;
+        if (i === optIndex) b.classList.add(`is-correct`);
+      }
+
+      const cTitle = document.getElementById(`correct-title`);
+      const cBody = document.getElementById(`correct-body`);
+      if (cTitle) cTitle.textContent = opt.correctTitle;
+      if (cBody) cBody.textContent = opt.correctBody;
+
+      if (psychoPanel) psychoPanel.classList.add(`is-hidden`);
+      if (choicesBox) choicesBox.classList.remove(`is-hidden`);
+      if (correctPanel) correctPanel.classList.remove(`is-hidden`);
+      if (reflCard) {
+        reflCard.classList.remove(`is-hidden`);
+        reflCard.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+
+      updateStepStrip();
+      await saveState();
+    }
+
+    function returnToChoices() {
+      const psychoPanel = document.getElementById(`psychoed-panel`);
+      const choicesBox = document.getElementById(`choices-container`);
+      if (psychoPanel) psychoPanel.classList.add(`is-hidden`);
+      if (choicesBox) {
+        choicesBox.classList.remove(`is-hidden`);
+        choicesBox.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+      const firstBtn = document.getElementById(`opt-btn-0`);
+      if (firstBtn) firstBtn.focus();
+    }
+
+    function markReflectionDirty() {
+      reflectionDirty = true;
+      setMsg(`reflection-msg`, ``, ``);
+    }
+
+    function readStageReflections(p) {
+      if (currentStageNum === 1) {
+        const v1 = (document.getElementById(`input-q1`) || {}).value || ``;
+        const v2 = (document.getElementById(`input-q2`) || {}).value || ``;
+        if (!v1.trim() || !v2.trim()) {
+          return `Scrivi una breve risposta per entrambe le domande (D1 e D2) prima di proseguire.`;
+        }
+        p.reflections.q1 = v1.trim();
+        p.reflections.q2 = v2.trim();
+      } else if (currentStageNum === 2) {
+        const v3 = (document.getElementById(`input-q3`) || {}).value || ``;
+        const v4 = (document.getElementById(`input-q4`) || {}).value || ``;
+        if (!v3.trim() || !v4.trim()) {
+          return `Completa entrambe le riflessioni (D3 e D4) per costruire il tuo Valued Goal.`;
+        }
+        p.reflections.q3 = v3.trim();
+        p.reflections.q4 = v4.trim();
+      } else if (currentStageNum === 3) {
+        const v5 = (document.getElementById(`input-q5`) || {}).value || ``;
+        const dirEl = document.querySelector(`input[name="q6_dir"]:checked`);
+        const restEl = document.querySelector(`input[name="q7_rest"]:checked`);
+        const v7Note = (document.getElementById(`input-q7-note`) || {}).value || ``;
+        const v8 = (document.getElementById(`input-q8`) || {}).value || ``;
+
+        if (!v5.trim() || !dirEl || !restEl || !v8.trim()) {
+          return `Compila il monitoraggio (D5), seleziona la direzione (D6), la risposta su riposo e gioco (D7) e la riflessione finale (D8).`;
+        }
+        p.reflections.q5 = v5.trim();
+        p.reflections.q6 = dirEl.value;
+        p.reflections.q7_rest = restEl.value;
+        p.reflections.q7_note = v7Note.trim();
+        p.reflections.q8 = v8.trim();
+      }
+      return ``;
+    }
+
+    function goToPrevStage() {
+      if (currentStageNum > 1) {
+        currentStageNum -= 1;
+        renderStageView();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      }
+    }
+
+    async function saveAndAdvance() {
+      const p = getActiveParticipant();
+      if (!p) return;
+
+      const err = readStageReflections(p);
+      if (err) {
+        setMsg(`reflection-msg`, err, `error`);
+        return;
+      }
+
+      p.updatedAt = new Date().toISOString();
+      if (currentStageNum < 3) {
+        p.currentStage = Math.max(p.currentStage, currentStageNum + 1);
+      } else {
+        p.currentStage = 4;
+      }
+
+      reflectionDirty = false;
+      await saveState();
+
+      // Automatic online sync to Google Sheets if configured
+      if (appState.gasUrl && appState.autoSendEnabled) {
+        await triggerAutoSync(p);
+      }
+
+      if (currentStageNum < 3) {
+        currentStageNum += 1;
+        renderStageView();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      } else {
+        renderCompleteView();
+        showOnlyView(`complete`);
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      }
+    }
+
+    function renderCompleteView() {
+      const p = getActiveParticipant();
+      if (!p) return;
+      const nameEl = document.getElementById(`complete-player-name`);
+      const listEl = document.getElementById(`complete-summary-list`);
+      const syncEl = document.getElementById(`complete-sync-status`);
+
+      if (nameEl) nameEl.textContent = p.displayName;
+      if (syncEl) {
+        if (appState.gasUrl && p.syncStatus === `sent`) {
+          syncEl.textContent = `Dati salvati localmente e inviati automaticamente a Google Sheets.`;
+        } else {
+          syncEl.textContent = `Tutte le risposte sono salvate su questo dispositivo per l’esportazione clinica.`;
+        }
+      }
+
+      if (listEl) {
+        const r = p.reflections || {};
+        const items = [
+          { lbl: `Regola rigida riconosciuta (D1)`, val: r.q1 },
+          { lbl: `Valore personale al centro (D2)`, val: r.q2 },
+          { lbl: `Valued Goal chiaro e misurabile (D3)`, val: r.q3 },
+          { lbl: `Ostacolo e risposta flessibile (D4)`, val: r.q4 },
+          { lbl: `Monitoraggio di oggi — Tabella 3.1 (D5)`, val: r.q5 },
+          { lbl: `Direzione rispetto ai valori (D6)`, val: r.q6 },
+          { lbl: `Riposo e divertimento oggi (D7)`, val: `${r.q7_rest || `—`}${r.q7_note ? ` — ${r.q7_note}` : ``}` },
+          { lbl: `Riflessione finale Capitolo 3 (D8)`, val: r.q8 }
+        ];
+        listEl.innerHTML = items.map(function (it) {
+          return `<li class="summary-item">
+            <span class="summary-item-label">${escapeHtml(it.lbl)}</span>
+            <span>${escapeHtml(it.val || `—`)}</span>
+          </li>`;
+        }).join(``);
+      }
+    }
+
+    /* ================= CLINICIAN AREA ================= */
+    function openClinicianView() {
+      const gate = document.getElementById(`clinician-pin-gate`);
+      const dash = document.getElementById(`clinician-dashboard`);
+      const pinInput = document.getElementById(`clinician-pin-input`);
+      setMsg(`clinician-pin-msg`, ``, ``);
+
+      if (clinicianUnlocked) {
+        if (gate) gate.classList.add(`is-hidden`);
+        if (dash) dash.classList.remove(`is-hidden`);
+        renderClinicianDashboard();
+      } else {
+        if (gate) gate.classList.remove(`is-hidden`);
+        if (dash) dash.classList.add(`is-hidden`);
+        if (pinInput) pinInput.value = ``;
+      }
+      showOnlyView(`clinician`);
+      if (!clinicianUnlocked && pinInput) pinInput.focus();
+    }
+
+    function closeClinicianView() {
+      if (getActiveParticipant()) {
+        openParticipantProgress();
+      } else {
+        renderSavedParticipants();
+        showOnlyView(`start`);
+      }
+    }
+
+    function handlePinKey(ev) {
+      if (ev && ev.key === `Enter`) {
+        ev.preventDefault();
+        unlockClinician();
+      }
+    }
+
+    function unlockClinician() {
+      const pinInput = document.getElementById(`clinician-pin-input`);
+      if (!pinInput) return;
+      const entered = pinInput.value.trim();
+      const expected = appState.clinicianPin || DEFAULT_PIN;
+
+      if (entered !== expected) {
+        setMsg(`clinician-pin-msg`, `PIN non corretto. Riprova (PIN predefinito: 1234).`, `error`);
+        pinInput.focus();
+        return;
+      }
+      clinicianUnlocked = true;
+      setMsg(`clinician-pin-msg`, ``, ``);
+      const gate = document.getElementById(`clinician-pin-gate`);
+      const dash = document.getElementById(`clinician-dashboard`);
+      if (gate) gate.classList.add(`is-hidden`);
+      if (dash) dash.classList.remove(`is-hidden`);
+      renderClinicianDashboard();
+    }
+
+    async function updateClinicianPin() {
+      const input = document.getElementById(`new-pin-input`);
+      if (!input) return;
+      const nextPin = input.value.trim();
+      if (nextPin.length < 4) {
+        setMsg(`pin-update-msg`, `Inserisci un PIN di almeno 4 caratteri/cifre.`, `error`);
+        return;
+      }
+      appState.clinicianPin = nextPin;
+      input.value = ``;
+      await saveState();
+      setMsg(`pin-update-msg`, `Nuovo PIN salvato correttamente.`, `ok`);
+    }
+
+    function getParticipantAnswerByKey(p, key) {
+      const r = p.reflections || {};
+      if (key === `displayName`) return p.displayName || p.id;
+      if (key === `status`) {
+        if (p.currentStage >= 4) return `Completato (3/3)`;
+        return `In corso (Tappa ${Math.min(3, p.currentStage || 1)}/3)`;
+      }
+      if (key === `attempts1`) return String((p.stages[1] && p.stages[1].attempts) || 0);
+      if (key === `attempts2`) return String((p.stages[2] && p.stages[2].attempts) || 0);
+      if (key === `attempts3`) return String((p.stages[3] && p.stages[3].attempts) || 0);
+      if (key === `q7`) {
+        if (!r.q7_rest && !r.q7_note) return ``;
+        return `${r.q7_rest || `—`}${r.q7_note ? ` — ${r.q7_note}` : ``}`;
+      }
+      if (key === `updatedAt`) return formatDateIt(p.updatedAt);
+      return r[key] || ``;
+    }
+
+    function buildCapitolo3Matrix() {
+      const list = Object.values(appState.participants || {});
+      list.sort(function (a, b) {
+        return (a.displayName || ``).localeCompare(b.displayName || ``, `it`);
+      });
+
+      const headerRow = [`Domanda / Voce`].concat(
+        list.length ? list.map(function (p) { return p.displayName; }) : [`Nessun partecipante`]
+      );
+
+      const rows = [headerRow];
+      QUESTIONS_SCHEMA.forEach(function (q) {
+        if (q.key === `displayName`) return; // già intestazione colonna
+        const row = [q.label];
+        if (list.length === 0) {
+          row.push(`—`);
+        } else {
+          list.forEach(function (p) {
+            row.push(getParticipantAnswerByKey(p, q.key) || `—`);
+          });
+        }
+        rows.push(row);
+      });
+      return rows;
+    }
+
+    function renderClinicianDashboard() {
+      const list = Object.values(appState.participants || {});
+      const completedCount = list.filter(function (p) { return p.currentStage >= 4; }).length;
+      let reflCount = 0;
+      list.forEach(function (p) {
+        const r = p.reflections || {};
+        [`q1`, `q2`, `q3`, `q4`, `q5`, `q6`, `q7_rest`, `q8`].forEach(function (k) {
+          if (r[k] && String(r[k]).trim()) reflCount += 1;
+        });
+      });
+
+      const kpiP = document.getElementById(`kpi-participants`);
+      const kpiC = document.getElementById(`kpi-completed`);
+      const kpiR = document.getElementById(`kpi-reflections`);
+      if (kpiP) kpiP.textContent = String(list.length);
+      if (kpiC) kpiC.textContent = String(completedCount);
+      if (kpiR) kpiR.textContent = String(reflCount);
+
+      const gasInput = document.getElementById(`gas-url-input`);
+      const gasCheck = document.getElementById(`gas-auto-checkbox`);
+      const gasCode = document.getElementById(`gas-code-example`);
+      if (gasInput) gasInput.value = appState.gasUrl || ``;
+      if (gasCheck) gasCheck.checked = appState.autoSendEnabled !== false;
+      if (gasCode) gasCode.textContent = GAS_EXAMPLE_SCRIPT;
+
+      // Render matrix preview
+      const matrix = buildCapitolo3Matrix();
+      const thead = document.getElementById(`matrix-thead`);
+      const tbody = document.getElementById(`matrix-tbody`);
+      if (thead && tbody && matrix.length > 0) {
+        thead.innerHTML = `<tr>${matrix[0].map(function (cell) {
+          return `<th>${escapeHtml(cell)}</th>`;
+        }).join(``)}</tr>`;
+
+        tbody.innerHTML = matrix.slice(1).map(function (row) {
+          return `<tr><th>${escapeHtml(row[0])}</th>${row.slice(1).map(function (val) {
+            return `<td>${escapeHtml(val)}</td>`;
+          }).join(``)}</tr>`;
+        }).join(``);
+      }
+
+      // Render participant manage list
+      const manageWrap = document.getElementById(`clinician-participants-manage`);
+      if (manageWrap) {
+        if (list.length === 0) {
+          manageWrap.innerHTML = `<p class="field-hint">Nessun partecipante registrato finora.</p>`;
+        } else {
+          manageWrap.innerHTML = list.map(function (p) {
+            const badge = p.currentStage >= 4 ? `Completato` : `Tappa ${Math.min(3, p.currentStage)}/3`;
+            const isArmed = armedDeleteId === p.id;
+            return `<div class="participant-manage-row">
+              <div>
+                <strong>${escapeHtml(p.displayName)}</strong>
+                <span class="tag-chip ${p.currentStage >= 4 ? `is-green` : ``}" style="margin-left: 8px;">${escapeHtml(badge)}</span>
+                <span class="field-hint" style="display: block;">Ultimo accesso: ${escapeHtml(formatDateIt(p.updatedAt))}</span>
+              </div>
+              <button type="button" class="btn ${isArmed ? `btn-danger` : `btn-secondary`} btn-sm" data-pid="${escapeHtml(p.id)}" onclick="deleteParticipantInline(this.dataset.pid)">
+                ${isArmed ? `Conferma eliminazione` : `Elimina`}
+              </button>
+            </div>`;
+          }).join(``);
+        }
+      }
+      refreshIcons();
+    }
+
+    async function deleteParticipantInline(pid) {
+      if (!pid || !appState.participants[pid]) return;
+      if (armedDeleteId !== pid) {
+        armedDeleteId = pid;
+        renderClinicianDashboard();
+        return;
+      }
+      delete appState.participants[pid];
+      if (appState.activeParticipantId === pid) {
+        appState.activeParticipantId = null;
+      }
+      armedDeleteId = null;
+      await saveState();
+      renderClinicianDashboard();
+    }
+
+    /* ================= GOOGLE APPS SCRIPT SYNC ================= */
+    async function saveGasConfig() {
+      const gasInput = document.getElementById(`gas-url-input`);
+      const gasCheck = document.getElementById(`gas-auto-checkbox`);
+      if (!gasInput || !gasCheck) return;
+
+      const url = gasInput.value.trim();
+      if (url && !/^https:\/\/script\.google\.com\//i.test(url) && !/^https:\/\//i.test(url)) {
+        setMsg(`gas-status-msg`, `Inserisci un URL valido che inizi con il protocollo sicuro richiesto da Apps Script.`, `error`);
+        return;
+      }
+      appState.gasUrl = url;
+      appState.autoSendEnabled = Boolean(gasCheck.checked);
+      await saveState();
+      setMsg(`gas-status-msg`, url ? `Configurazione Google Apps Script salvata.` : `URL rimosso: invio online disattivato.`, `ok`);
+    }
+
+    async function triggerAutoSync(participantObj) {
+      if (!appState.gasUrl) return false;
+      const payload = {
+        chapter: `Capitolo 3`,
+        sentAt: new Date().toISOString(),
+        participantId: participantObj ? participantObj.id : `all`,
+        matrix: buildCapitolo3Matrix()
+      };
+      try {
+        await fetch(appState.gasUrl, {
+          method: `POST`,
+          mode: `no-cors`,
+          headers: { 'Content-Type': `text/plain;charset=utf-8` },
+          body: JSON.stringify(payload)
+        });
+        if (participantObj) {
+          participantObj.syncStatus = `sent`;
+          participantObj.lastSyncAt = new Date().toISOString();
+          await saveState();
+        }
+        return true;
+      } catch (e) {
+        if (participantObj) {
+          participantObj.syncStatus = `error`;
+          await saveState();
+        }
+        return false;
+      }
+    }
+
+    async function syncAllToSheets() {
+      const gasInput = document.getElementById(`gas-url-input`);
+      if (gasInput) {
+        appState.gasUrl = gasInput.value.trim();
+      }
+      if (!appState.gasUrl) {
+        setMsg(`gas-status-msg`, `Inserisci e salva prima l’URL della Web App Google Apps Script.`, `error`);
+        return;
+      }
+      setMsg(`gas-status-msg`, `Invio dati a Google Sheets in corso…`, ``);
+      const ok = await triggerAutoSync(null);
+      if (ok) {
+        Object.values(appState.participants || {}).forEach(function (p) {
+          p.syncStatus = `sent`;
+          p.lastSyncAt = new Date().toISOString();
+        });
+        await saveState();
+        setMsg(`gas-status-msg`, `Richiesta inviata a Google Sheets (${formatDateIt(new Date().toISOString())}). Controlla il foglio “Capitolo 3”.`, `ok`);
+      } else {
+        setMsg(`gas-status-msg`, `Impossibile raggiungere l’URL Apps Script. Verifica la connessione e i permessi della Web App.`, `error`);
+      }
+    }
+
+    /* ================= PURE JS .XLSX GENERATOR (FOGLIO 'Capitolo 3') ================= */
+    function escapeXml(str) {
+      return String(str || ``)
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&apos;`);
+    }
+
+    function colIndexToLetter(colIdx) {
+      let n = colIdx + 1;
+      let res = ``;
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        res = String.fromCharCode(65 + rem) + res;
+        n = Math.floor((n - 1) / 26);
+      }
+      return res;
+    }
+
+    const CRC_TABLE = (function () {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32Bytes(u8) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < u8.length; i++) {
+        crc = CRC_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipStore(files) {
+      const encoder = new TextEncoder();
+      const localChunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      files.forEach(function (file) {
+        const nameBytes = encoder.encode(file.name);
+        const dataBytes = encoder.encode(file.content);
+        const crc = crc32Bytes(dataBytes);
+
+        // Local File Header (30 bytes)
+        const lh = new ArrayBuffer(30);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8 flag
+        lv.setUint16(8, 0, true);      // Method 0 = STORE
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+
+        localChunks.push(new Uint8Array(lh), nameBytes, dataBytes);
+
+        // Central Directory Header (46 bytes)
+        const ch = new ArrayBuffer(46);
+        const cv = new DataView(ch);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+
+        centralChunks.push(new Uint8Array(ch), nameBytes);
+        offset += 30 + nameBytes.length + dataBytes.length;
+      });
+
+      let cdSize = 0;
+      centralChunks.forEach(function (c) { cdSize += c.length; });
+
+      // End of Central Directory (22 bytes)
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const allChunks = localChunks.concat(centralChunks, [new Uint8Array(eocd)]);
+      let totalLen = 0;
+      allChunks.forEach(function (c) { totalLen += c.length; });
+
+      const out = new Uint8Array(totalLen);
+      let pos = 0;
+      allChunks.forEach(function (c) {
+        out.set(c, pos);
+        pos += c.length;
+      });
+      return out;
+    }
+
+    function createXlsxBytes(sheetName, matrix) {
+      const maxCols = matrix[0] ? matrix[0].length : 1;
+      const colsXml = `<cols><col min="1" max="1" width="44" customWidth="1"/>${maxCols > 1 ? `<col min="2" max="${maxCols}" width="32" customWidth="1"/>` : ``}</cols>`;
+
+      const rowsXml = matrix.map(function (row, rIdx) {
+        const rNum = rIdx + 1;
+        const cellsXml = row.map(function (val, cIdx) {
+          const ref = colIndexToLetter(cIdx) + rNum;
+          let styleId = `2`;
+          if (rIdx === 0) styleId = `1`;
+          else if (cIdx === 0) styleId = `3`;
+          return `<c r="${ref}" t="inlineStr" s="${styleId}"><is><t xml:space="preserve">${escapeXml(val)}</t></is></c>`;
+        }).join(``);
+        return `<row r="${rNum}">${cellsXml}</row>`;
+      }).join(``);
+
+      const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+        `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+        `<Default Extension="xml" ContentType="application/xml"/>` +
+        `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>` +
+        `<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>` +
+        `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>` +
+        `</Types>`;
+
+      const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+        `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>` +
+        `</Relationships>`;
+
+      const workbook = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+        `<sheets><sheet name="${escapeXml(sheetName)}" sheetId="1" r:id="rId1"/></sheets>` +
+        `</workbook>`;
+
+      const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+        `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>` +
+        `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>` +
+        `</Relationships>`;
+
+      const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+        `<fonts count="2">` +
+        `<font><sz val="11"/><name val="Calibri"/></font>` +
+        `<font><b/><sz val="11"/><name val="Calibri"/></font>` +
+        `</fonts>` +
+        `<fills count="4">` +
+        `<fill><patternFill patternType="none"/></fill>` +
+        `<fill><patternFill patternType="gray125"/></fill>` +
+        `<fill><patternFill patternType="solid"><fgColor rgb="FFD8EFE0"/></patternFill></fill>` +
+        `<fill><patternFill patternType="solid"><fgColor rgb="FFF0EAE0"/></patternFill></fill>` +
+        `</fills>` +
+        `<borders count="2">` +
+        `<border><left/><right/><top/><bottom/><diagonal/></border>` +
+        `<border>` +
+        `<left style="thin"><color rgb="FFCBC5B8"/></left>` +
+        `<right style="thin"><color rgb="FFCBC5B8"/></right>` +
+        `<top style="thin"><color rgb="FFCBC5B8"/></top>` +
+        `<bottom style="thin"><color rgb="FFCBC5B8"/></bottom>` +
+        `<diagonal/>` +
+        `</border>` +
+        `</borders>` +
+        `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>` +
+        `<cellXfs count="4">` +
+        `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>` +
+        `<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>` +
+        `<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>` +
+        `<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>` +
+        `</cellXfs>` +
+        `</styleSheet>`;
+
+      const sheet1 = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+        `${colsXml}<sheetData>${rowsXml}</sheetData>` +
+        `</worksheet>`;
+
+      return buildZipStore([
+        { name: `[Content_Types].xml`, content: contentTypes },
+        { name: `_rels/.rels`, content: rootRels },
+        { name: `xl/workbook.xml`, content: workbook },
+        { name: `xl/_rels/workbook.xml.rels`, content: wbRels },
+        { name: `xl/styles.xml`, content: styles },
+        { name: `xl/worksheets/sheet1.xml`, content: sheet1 }
+      ]);
+    }
+
+    function exportExcelXlsx() {
+      const matrix = buildCapitolo3Matrix();
+      const xlsxBytes = createXlsxBytes(`Capitolo 3`, matrix);
+      const blob = new Blob([xlsxBytes], {
+        type: `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `RO-DBT_Capitolo_3.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      setMsg(`export-msg`, `File RO-DBT_Capitolo_3.xlsx generato con il foglio “Capitolo 3”.`, `ok`);
+    }
+
+    function exportCsvBackup() {
+      const matrix = buildCapitolo3Matrix();
+      const csvText = `\uFEFF` + matrix.map(function (row) {
+        return row.map(function (cell) {
+          return `"${String(cell || ``).replace(/"/g, `""`)}"`;
+        }).join(`;`);
+      }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        try {
+          window.notebookAppApi.triggerFileDownload({
+            content: csvText,
+            contentType: `text/csv`,
+            encoding: `UTF-8`,
+            filename: `RO-DBT_Capitolo_3.csv`
+          });
+          setMsg(`export-msg`, `Backup CSV scaricato correttamente.`, `ok`);
+          return;
+        } catch (e) {
+          // Prosegui con download Blob standard
+        }
+      }
+
+      const blob = new Blob([csvText], { type: `text/csv;charset=utf-8;` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `RO-DBT_Capitolo_3.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      setMsg(`export-msg`, `Backup CSV scaricato correttamente.`, `ok`);
+    }
+
+    async function initApp() {
+      await loadState();
+      if (appState.activeParticipantId && appState.participants[appState.activeParticipantId]) {
+        openParticipantProgress();
+      } else {
+        renderSavedParticipants();
+        showOnlyView(`start`);
+      }
+      refreshIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2664 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Livello 7: Flessibilità Sociale — Percorso RO-DBT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Canopy palette (earth & leaf strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f9dedc;
+      --on-error-container: #781c1a;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Shared semantic & focus tokens */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.96rem, 0.92rem + 0.15vw, 1.04rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .top-bar-left, .top-bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem 1.125rem;
+      border-radius: var(--rounded);
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-danger-soft {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-danger-soft:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.45rem 0.875rem;
+      font-size: 0.875rem;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.28;
+    }
+    p { margin: 0; max-width: 65ch; }
+
+    /* Hero & Phenology / Stage Strip */
+    .hero-block {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      border: 0;
+    }
+    .card-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h2,
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight p {
+      color: var(--on-primary-container);
+    }
+    .card.is-ochre-callout {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .card.is-ochre-callout h3,
+    .card.is-ochre-callout p {
+      color: var(--on-tertiary-container);
+    }
+
+    /* Participant Badge & Switcher */
+    .player-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .player-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .player-chip:hover {
+      background: var(--surface-container);
+    }
+    .player-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Forms */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .field-row .field-group {
+      flex: 1 1 220px;
+    }
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.875rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: box-shadow var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Comic Scene Container */
+    .comic-frame {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      overflow: hidden;
+      display: grid;
+    }
+    .comic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--background);
+    }
+    .comic-caption {
+      padding: var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      border-top: var(--border-soft);
+    }
+
+    /* Choices */
+    .choices-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-1px);
+    }
+    .choice-btn.is-tried-wrong {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-style: dashed;
+    }
+    .choice-btn.is-correct-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .choice-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .choice-btn.is-correct-selected .choice-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Status & Feedback messages */
+    .status-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .status-msg.is-ok {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-msg.is-warn {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .status-msg.is-err {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Exercise Checkbox & Radio chips */
+    .option-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .option-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-pill.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Details / Handout reference */
+    details.handout-drawer {
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.handout-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.handout-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+    .handout-body {
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+      margin-top: var(--space-xs);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Stage Nav Footer */
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+
+    /* Clinician Panel */
+    .clinician-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgb(42 48 43 / 0.55);
+      z-index: 50;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: var(--space-md);
+      overflow-y: auto;
+    }
+    .clinician-panel {
+      width: 100%;
+      max-width: 880px;
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft-hover);
+      display: grid;
+      gap: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .clinician-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--border-soft);
+      padding-bottom: var(--space-md);
+    }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.data-table th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .code-snippet {
+      background: var(--surface-container-low);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--on-surface);
+    }
+
+    /* Comic SVG token classes */
+    .c-sky { fill: var(--surface-container-low); }
+    .c-wall { fill: var(--surface-container); }
+    .c-floor { fill: var(--surface-container-high); }
+    .c-ink { stroke: var(--on-surface); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .c-ink-thin { stroke: var(--on-surface); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .c-text-ink { fill: var(--on-surface); font-family: var(--font-body); font-weight: 700; font-size: 13px; }
+    .c-text-sub { fill: var(--on-surface-variant); font-family: var(--font-label); font-weight: 600; font-size: 11px; }
+    .c-skin { fill: var(--tertiary-container); }
+    .c-skin-alt { fill: var(--background); }
+    .c-green { fill: var(--primary); }
+    .c-leaf { fill: var(--primary-container); }
+    .c-ochre { fill: var(--tertiary); }
+    .c-clay { fill: var(--data-3); }
+    .c-slate { fill: var(--data-4); }
+    .c-charcoal { fill: var(--on-surface); }
+    .c-bubble { fill: var(--background); stroke: var(--on-surface); stroke-width: 2; }
+    .c-bubble-warn { fill: var(--tertiary-container); stroke: var(--tertiary); stroke-width: 2; }
+    .c-bubble-flex { fill: var(--primary-container); stroke: var(--primary); stroke-width: 2; }
+
+    .hidden { display: none !important; }
+
+    /* Container query for stage layout */
+    .stage-wrapper { container-type: inline-size; }
+    @container (min-width: 680px) {
+      .two-col-meta {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: var(--space-md);
+        align-items: start;
+      }
+    }
+
+    /* Fade entry */
+    .fade-in {
+      animation: fadeUp var(--dur-long) var(--ease-out) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-md) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .card {
+        padding: var(--space-md);
+      }
+      .season-strip {
+        padding: var(--space-sm);
+      }
+      .season-cell {
+        min-width: 40px;
+        height: 40px;
+      }
+      .clinician-overlay {
+        padding: var(--space-xs);
+      }
+      .clinician-panel {
+        padding: var(--space-md);
+      }
+      .stage-footer .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <a href="index.html" class="nav-link" aria-label="Torna al menu principale">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Menu principale</span>
+        </a>
+        <span class="mono-label">RO-DBT · Capitolo 7</span>
+      </div>
+      <div class="top-bar-right">
+        <div id="active-player-badge" class="player-pill hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="active-player-name">—</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="togglePlayerSwitcher()" style="min-height:34px; padding:0.2rem 0.6rem;">Cambia</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openClinicianArea()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Area Clinico</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Title & Progress Strip -->
+    <section class="hero-block">
+      <p class="kicker">Livello 7 · Percorso Terapeutico Interattivo</p>
+      <h1>Flessibilità Sociale</h1>
+      <p class="hero-lede">
+        Allena lo sguardo a riconoscere quando la mente si chiude nella <strong>Fixed Mind</strong> o nella <strong>Fatalistic Mind</strong>, e scopri come passare alla <strong>Flexible Mind</strong> nella vita di tutti i giorni.
+      </p>
+
+      <div class="season-strip" aria-label="Avanzamento tappe Capitolo 7">
+        <span id="progress-summary-label" class="mono-label">Tappa 1 di 6 · Avvia il percorso</span>
+        <div id="stage-strip-cells" class="season-cells"></div>
+      </div>
+    </section>
+
+    <!-- Participant Login / Switcher Card -->
+    <section id="player-panel" class="card card-interactive fade-in">
+      <div>
+        <p class="kicker">Accesso Partecipante</p>
+        <h2 id="player-panel-title">Chi sta giocando ora?</h2>
+        <p class="field-hint">Inserisci il tuo nome o codice partecipante per salvare le scelte e le riflessioni del Capitolo 7. Più persone possono usare questo dispositivo in momenti diversi.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="player-name-input" class="field-label">Nome o codice partecipante</label>
+          <input type="text" id="player-name-input" maxlength="40" autocomplete="off" placeholder="Es. Giulia_04 oppure Marco">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="startOrSwitchPlayer()">Inizia / Riprendi</button>
+      </div>
+      <div id="player-login-msg" role="status" aria-live="polite"></div>
+
+      <div id="existing-players-wrap" class="hidden">
+        <p class="mono-label" style="margin-bottom: var(--space-xs);">Partecipanti già salvati su questo profilo</p>
+        <div id="existing-players-list" class="player-chips"></div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Stage Container -->
+    <main id="stage-main" class="stage-wrapper hidden">
+      <article id="stage-card" class="card card-interactive fade-in">
+        <!-- Stage Header -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <div>
+            <p id="stage-kicker" class="kicker">Tappa 1 di 6</p>
+            <h2 id="stage-title">Titolo tappa</h2>
+          </div>
+          <span id="stage-status-chip" class="mono-label">Da completare</span>
+        </div>
+
+        <p id="stage-intro" style="color: var(--on-surface-variant);"></p>
+
+        <!-- Collapsible Handout Reference -->
+        <details id="stage-handout-drawer" class="handout-drawer">
+          <summary>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span id="stage-handout-title">Scheda RO-DBT del Capitolo 7</span>
+          </summary>
+          <div id="stage-handout-body" class="handout-body"></div>
+        </details>
+
+        <!-- Static Comic Scene -->
+        <div class="comic-frame" aria-labelledby="comic-caption-text">
+          <div id="comic-svg-host"></div>
+          <div id="comic-caption-text" class="comic-caption"></div>
+        </div>
+
+        <!-- 3 Choices Area -->
+        <section id="choices-section" style="display:grid; gap:var(--space-sm);">
+          <h3 id="choices-prompt">Come risponde la mente in questa scena?</h3>
+          <div id="choices-container" class="choices-list"></div>
+        </section>
+
+        <!-- Psychoeducational Help Box (appears on wrong choice, brings back to initial choice) -->
+        <section id="wrong-feedback-box" class="card is-ochre-callout hidden" aria-live="polite">
+          <div style="display:grid; gap:var(--space-xs);">
+            <span id="wrong-mind-badge" class="mono-label" style="color: var(--on-tertiary-container);">Trappola della mente chiusa</span>
+            <h3 id="wrong-feedback-title">Approfondimento psicoeducativo</h3>
+            <p id="wrong-feedback-text"></p>
+            <p id="wrong-feedback-tip" style="font-weight:700;"></p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="returnToChoices()">Torna alla scelta e riprova</button>
+          </div>
+        </section>
+
+        <!-- Correct Choice Highlight Box (Canopy pale-leaf highlight card) -->
+        <section id="correct-feedback-box" class="card is-leaf-highlight hidden" aria-live="polite">
+          <div style="display:grid; gap:var(--space-xs);">
+            <span class="mono-label" style="color: var(--on-primary-container);">Flexible Mind attivata</span>
+            <h3 id="correct-feedback-title">Ottima lettura della situazione!</h3>
+            <p id="correct-feedback-text"></p>
+          </div>
+        </section>
+
+        <!-- Personal Reflections & Chapter 7 Exercises -->
+        <section id="reflection-section" style="display:grid; gap:var(--space-md); padding-top: var(--space-sm); border-top: var(--border-soft);">
+          <div>
+            <p class="kicker">Esercizio &amp; Riflessione Personale</p>
+            <h3 id="reflection-section-title">Spazio per te (Scheda Capitolo 7)</h3>
+            <p class="field-hint">Le tue risposte vengono salvate automaticamente per il partecipante attivo e potranno essere riviste insieme al clinico.</p>
+          </div>
+          <div id="reflection-fields-host" style="display:grid; gap:var(--space-md);"></div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <span id="reflection-save-status" class="mono-label">Pronto per scrivere</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="saveCurrentReflections(true)">Salva riflessioni</button>
+          </div>
+        </section>
+
+        <!-- Stage Navigation Footer -->
+        <div class="stage-footer">
+          <button type="button" id="btn-prev-stage" class="btn btn-secondary" onclick="goToPrevStage()">← Tappa precedente</button>
+          <button type="button" id="btn-next-stage" class="btn btn-primary" onclick="goToNextStage()">Prosegui alla tappa successiva →</button>
+        </div>
+      </article>
+
+      <!-- Completion Summary Card -->
+      <section id="completion-card" class="card is-leaf-highlight hidden fade-in">
+        <p class="mono-label" style="color: var(--on-primary-container);">Livello 7 completato</p>
+        <h2>Hai completato il percorso sulla Flessibilità Sociale!</h2>
+        <p>
+          Ricorda: l'obiettivo non è restare sempre nella Flexible Mind — tutti entriamo nella Fixed o nella Fatalistic Mind quando ci sentiamo sotto pressione. La forza sta nel riconoscerlo prima, respirare e fare un piccolo passo di apertura.
+        </p>
+        <div id="completion-plan-preview" style="background: var(--background); color: var(--on-surface); border-radius: var(--rounded); padding: var(--space-md); display: grid; gap: var(--space-xs);"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="togglePlayerSwitcher()">Passa a un altro partecipante</button>
+          <a href="index.html" class="btn btn-secondary" style="text-decoration:none;">Torna al menu principale</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Note / Source Grounding -->
+    <footer style="padding-top: var(--space-md); border-top: var(--border-soft); color: var(--on-surface-variant); font-size: 0.85rem; display:grid; gap: var(--space-xs);">
+      <p>Contenuti adattati dal Capitolo 7 ("Flessibilità Sociale") di <em>The Radically Open DBT Workbook for Eating Disorders</em> (K. D. Hall, E. Astrachan-Fletcher, M. Simic).</p>
+      <p>Strumento psicoeducativo interattivo di supporto al percorso terapeutico; non sostituisce la valutazione clinica individuale.</p>
+    </footer>
+  </div>
+
+  <!-- Clinician Area Overlay (PIN protected) -->
+  <div id="clinician-overlay" class="clinician-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="clinician-dialog-title">
+    <div class="clinician-panel">
+      <div class="clinician-header">
+        <div>
+          <p class="kicker">Area Riservata</p>
+          <h2 id="clinician-dialog-title">Area Clinico — Capitolo 7</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeClinicianArea()">Chiudi</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="clinician-pin-gate" style="display:grid; gap:var(--space-md);">
+        <p style="color: var(--on-surface-variant);">Accedi con il PIN clinico per visualizzare tutte le risposte dei partecipanti, esportare il file Excel (.xlsx) o inviare i dati online tramite Google Apps Script.</p>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="clinician-pin-input" class="field-label">PIN Clinico (predefinito: 1234)</label>
+            <input type="password" id="clinician-pin-input" maxlength="20" autocomplete="off" placeholder="Inserisci PIN">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="unlockClinicianArea()">Sblocca Area Clinico</button>
+        </div>
+        <div id="clinician-pin-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Unlocked Clinician Dashboard -->
+      <div id="clinician-dashboard" class="hidden" style="display:grid; gap:var(--space-lg);">
+        <!-- KPI Summary -->
+        <div class="metrics-row">
+          <div class="metric-tile">
+            <span class="mono-label">Partecipanti registrati</span>
+            <span id="stat-total-players" class="metric-value">0</span>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-label">Percorsi completati</span>
+            <span id="stat-completed-players" class="metric-value">0</span>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-label">Riflessioni salvate</span>
+            <span id="stat-total-reflections" class="metric-value">0</span>
+          </div>
+        </div>
+
+        <!-- Export & Google Apps Script Card -->
+        <section class="card">
+          <div>
+            <p class="kicker">Esportazione &amp; Invio Dati</p>
+            <h3>Excel (.xlsx) e Google Apps Script</h3>
+            <p class="field-hint">Il file Excel generato contiene la scheda <strong>"Capitolo 7"</strong> con i nomi/codici dei partecipanti sulle colonne e le domande sulle righe.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="exportToExcelXlsx()">Esporta in Excel (.xlsx)</button>
+            <button type="button" class="btn btn-secondary" onclick="exportToCsvFallback()">Esporta CSV (backup)</button>
+          </div>
+          <div id="export-status-msg" role="status" aria-live="polite"></div>
+
+          <div style="border-top: var(--border-soft); padding-top: var(--space-md); display:grid; gap:var(--space-sm);">
+            <div class="field-row">
+              <div class="field-group">
+                <label for="gas-url-input" class="field-label">URL Web App Google Apps Script</label>
+                <input type="url" id="gas-url-input" placeholder="Incolla l'URL Web App (script.google.com/macros/s/.../exec)">
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="saveGasUrl()">Salva URL</button>
+              <button type="button" class="btn btn-tertiary" onclick="sendDataToGas()">Invia risposte online</button>
+            </div>
+            <div id="gas-status-msg" role="status" aria-live="polite"></div>
+
+            <details class="handout-drawer">
+              <summary>Guida rapida: codice Google Apps Script (doPost) per Google Fogli</summary>
+              <div class="handout-body">
+                <p>Nel tuo Foglio Google vai su <strong>Estensioni → Apps Script</strong>, incolla questo codice e distribuisci come <strong>App web</strong> (accesso: Chiunque):</p>
+                <pre class="code-snippet">function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetName = data.sheetName || "Capitolo 7";
+  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+  sheet.clearContents();
+  var table = [data.headers].concat(data.rows);
+  sheet.getRange(1, 1, table.length, data.headers.length).setValues(table);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Participants List & Inline Inspection -->
+        <section class="card">
+          <div>
+            <p class="kicker">Archivio Partecipanti</p>
+            <h3>Risposte raccolte sul dispositivo</h3>
+          </div>
+          <div id="clinician-players-table-host"></div>
+          <div id="clinician-player-detail-host" class="hidden"></div>
+        </section>
+
+        <!-- Change PIN Card -->
+        <section class="card">
+          <div>
+            <p class="kicker">Sicurezza Clinico</p>
+            <h3>Modifica PIN di accesso</h3>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="new-pin-input" class="field-label">Nuovo PIN (almeno 4 caratteri)</label>
+              <input type="password" id="new-pin-input" maxlength="20" autocomplete="off" placeholder="Nuovo PIN">
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="updateClinicianPin()">Aggiorna PIN</button>
+          </div>
+          <div id="pin-change-msg" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_PIN = `1234`;
+
+    const STAGES = [
+      {
+        id: `s1`,
+        shortLabel: `T1`,
+        title: `Che cos'è la Flessibilità Sociale?`,
+        intro: `Essere socialmente flessibili non significa dire sempre di sì o annullare sé stessi: significa saper adattare il proprio comportamento al contesto senza farsi guidare da regole rigide o dalla paura di sbagliare.`,
+        handoutTitle: `Scheda 7.1 — Flessibilità vs Rigidità e Resa`,
+        handoutHtml: `
+          <p><strong>Flessibilità Sociale:</strong> la capacità di leggere la situazione presente, accogliere gli imprevisti senza chiudersi e scegliere risposte in linea con i propri valori profondi (amicizia, crescita, autenticità).</p>
+          <p><strong>Perché è utile:</strong> l'ipercontrollo protegge sul momento dall'ansia, ma isola. La flessibilità costruisce fiducia e leggerezza nelle relazioni.</p>
+        `,
+        caption: `Scena 1: È venerdì pomeriggio. Gli amici invitano Sofia (17 anni) a una pizza improvvisata dopo scuola. Lei sente subito salire la tensione perché non era nei suoi piani.`,
+        prompt: `Come può rispondere Sofia attivando la Flexible Mind?`,
+        choices: [
+          {
+            id: `s1_a`,
+            type: `fixed`,
+            text: `Inventa una scusa fredda e corre a casa per seguire al minuto la sua tabella pomeridiana: cambiare programma è inaccettabile.`,
+            mindLabel: `Fixed Mind (Mente Fissa)`,
+            feedbackTitle: `Qui sta parlando la Fixed Mind`,
+            feedbackText: `La Fixed Mind vede qualsiasi cambio di programma come un pericolo o un errore. Impone di proteggere le regole a tutti i costi, anche quando questo allontana dalle persone a cui vogliamo bene.`,
+            feedbackTip: `Suggerimento: prova a chiederti se questa regola sia davvero indispensabile oggi, o se puoi negoziare un piccolo margine di flessibilità.`
+          },
+          {
+            id: `s1_b`,
+            type: `fatalistic`,
+            text: `Va in pizzeria, ma resta in silenzio fissando il telefono tutto il tempo perché tanto si sente fuori posto e pensa che nulla potrà farla stare bene.`,
+            mindLabel: `Fatalistic Mind (Mente Fatalistica)`,
+            feedbackTitle: `Qui sta parlando la Fatalistic Mind`,
+            feedbackText: `La Fatalistic Mind ti fa credere che provare non serva a nulla (“tanto sarò a disagio comunque”). Così si finisce per esserci fisicamente, ma chiudendo ogni segnale di apertura verso gli altri.`,
+            feedbackTip: `Suggerimento: anche se senti disagio, un piccolo gesto di curiosità verso chi è con te può cambiare l'esperienza.`
+          },
+          {
+            id: `s1_c`,
+            type: `flexible`,
+            text: `Fa un respiro lento per calmare il corpo, accetta l'invito anche solo per un'ora per restare aperta alla serata e vedere come va.`,
+            feedbackText: `Esatto! Sofia non ignora la propria fatica, ma non lascia che la paura dell'imprevisto decida al posto dei suoi valori. Darsi un tempo sostenibile è un ottimo ponte verso la Flexible Mind.`
+          }
+        ],
+        reflections: [
+          {
+            key: `q1_situazione_imprevisto`,
+            type: `textarea`,
+            label: `1. Pensa a un piccolo imprevisto recente (con amici, in famiglia o a scuola/università). Come hai reagito sul momento?`,
+            placeholder: `Scrivi brevemente cosa è successo e cosa hai fatto...`
+          },
+          {
+            key: `q1_valore_flessibile`,
+            type: `textarea`,
+            label: `2. Cosa sarebbe cambiato se avessi provato una risposta più flessibile in quella situazione?`,
+            placeholder: `Descrivi un piccolo passo possibile...`
+          }
+        ]
+      },
+      {
+        id: `s2`,
+        shortLabel: `T2`,
+        title: `I Tre Stati della Mente: Fixed, Fatalistic e Flexible`,
+        intro: `In RO-DBT riconosciamo tre stati mentali. Fixed Mind e Fatalistic Mind sono stati "chiusi": ci proteggono a breve termine ma bloccano l'apprendimento. La Flexible Mind ci riapre alla realtà.`,
+        handoutTitle: `Handout 7.2 — Identikit dei Tre Stati Mentali`,
+        handoutHtml: `
+          <p><strong>Fixed Mind:</strong> “C'è un solo modo giusto e devo farlo perfettamente. I cambiamenti sono pericolosi.”</p>
+          <p><strong>Fatalistic Mind:</strong> “Non posso farci niente, ormai è così. Tanto non serve provare.”</p>
+          <p><strong>Flexible Mind:</strong> “Posso ascoltare, imparare qualcosa di nuovo e adattarmi restando fedele a ciò che conta per me.”</p>
+        `,
+        caption: `Scena 2: Luca (19 anni) riceve un commento costruttivo su un progetto di gruppo: “Ottima base, ma proviamo a snellire questa parte insieme”.`,
+        prompt: `Quale reazione appartiene alla Flexible Mind?`,
+        choices: [
+          {
+            id: `s2_a`,
+            type: `flexible`,
+            text: `Nota il fastidio iniziale, lo riconosce come un riflesso di chiusura e chiede con curiosità: “Quale punto ti sembra più confuso?”`,
+            feedbackText: `Centrato! Riconoscere la difesa iniziale senza agirla permette di restare curiosi. Chiedere chiarimenti trasforma una critica percepita in una collaborazione reale.`
+          },
+          {
+            id: `s2_b`,
+            type: `fixed`,
+            text: `Si irrigidisce e risponde secco: “Ho seguito alla lettera la traccia, questo è l'unico modo corretto e non si tocca”.`,
+            mindLabel: `Fixed Mind (Mente Fissa)`,
+            feedbackTitle: `Attenzione: risposta da Fixed Mind`,
+            feedbackText: `Quando la Fixed Mind percepisce un feedback, lo legge come un attacco alla propria competenza o alle proprie regole. Difendere “l'unico modo giusto” chiude la porta a nuove idee.`,
+            feedbackTip: `Suggerimento: la Flexible Mind ricorda che può esistere più di un modo valido per fare bene qualcosa.`
+          },
+          {
+            id: `s2_c`,
+            type: `fatalistic`,
+            text: `Abbassa lo sguardo, chiude il quaderno e pensa: “Ecco, non sono capace, è inutile che continui a provarci”.`,
+            mindLabel: `Fatalistic Mind (Mente Fatalistica)`,
+            feedbackTitle: `Attenzione: risposta da Fatalistic Mind`,
+            feedbackText: `La Fatalistic Mind trasforma un suggerimento su una singola parte in un giudizio totale su di sé (“non sono capace”). Il risultato è la resa immediata.`,
+            feedbackTip: `Suggerimento: un feedback riguarda un'azione specifica, non il tuo valore come persona.`
+          }
+        ],
+        reflections: [
+          {
+            key: `q2_stato_prevalente`,
+            type: `pills`,
+            label: `3. Quale stato mentale chiuso riconosci più spesso in te nelle ultime settimane?`,
+            options: [`Fixed Mind (rigidità / controllo)`, `Fatalistic Mind (resa / “è inutile”)`, `Alterno entrambi gli stati`, `Sto già notando momenti di Flexible Mind`]
+          },
+          {
+            key: `q2_frase_fixed`,
+            type: `textarea`,
+            label: `4. Qual è la frase tipica che ti dice la tua Fixed Mind quando vuoi controllare tutto?`,
+            placeholder: `Es. “Se non lo faccio perfettamente, non vale niente”...`
+          },
+          {
+            key: `q2_frase_fatalistic`,
+            type: `textarea`,
+            label: `5. E qual è la frase tipica della tua Fatalistic Mind quando ti viene voglia di mollare?`,
+            placeholder: `Es. “Tanto non capiranno mai, inutile parlare”...`
+          }
+        ]
+      },
+      {
+        id: `s3`,
+        shortLabel: `T3`,
+        title: `Segnali Sociali Chiusi vs Aperti`,
+        intro: `Prima ancora delle parole, il nostro viso, la postura e il tono di voce comunicano agli altri se siamo accessibili o sulla difensiva. Attivare il Sistema di Sicurezza Sociale aiuta corpo e mente ad aprirsi.`,
+        handoutTitle: `Scheda 7.3 — Il Corpo e i Segnali Sociali`,
+        handoutHtml: `
+          <p><strong>Segnali di chiusura (ipercontrollo o resa):</strong> mascella serrata, sorriso rigido “di facciata”, sguardo basso o fisso, braccia incrociate, risposte monosillabiche.</p>
+          <p><strong>Segnali di sicurezza sociale (Big Three + 1):</strong> respiro lento e profondo, spalle morbide e aperte, sopracciglia leggermente sollevate/rilassate, mezzo sorriso sincero (a bocca chiusa).</p>
+        `,
+        caption: `Scena 3: Giulia (16 anni) torna a casa dopo una giornata pesante. I genitori le chiedono: “Com'è andata oggi?”. Lei sente la pressione salire.`,
+        prompt: `Quale scelta invia un segnale sociale aperto e flessibile?`,
+        choices: [
+          {
+            id: `s3_a`,
+            type: `fixed`,
+            text: `Sfodera un sorriso tirato, tiene le spalle bloccate e dice con tono piatto: “Tutto perfetto, come sempre”, chiudendo subito il discorso.`,
+            mindLabel: `Fixed Mind (Ipercontrollo mascherato)`,
+            feedbackTitle: `La trappola del “tutto perfetto”`,
+            feedbackText: `In RO-DBT nascondere sempre la propria fatica dietro una maschera impeccabile manda un segnale sociale distante. Gli altri sentono il muro e faticano a offrirti vicinanza autentica.`,
+            feedbackTip: `Suggerimento: non serve raccontare tutto, basta lasciare trasparire un filo di autenticità.`
+          },
+          {
+            id: `s3_b`,
+            type: `flexible`,
+            text: `Lascia scendere le spalle, fa un respiro lento, mantiene uno sguardo morbido e risponde: “Giornata un po' faticosa, ma ci sto provando”.`,
+            feedbackText: `Perfetto! Giulia usa il corpo per rassicurare il proprio sistema nervoso (spalle giù, respiro lento) e invia un segnale caldo e onesto, senza chiudersi né esplodere.`
+          },
+          {
+            id: `s3_c`,
+            type: `fatalistic`,
+            text: `Incrocia le braccia, sbuffa girando lo sguardo altrove e borbotta: “Tanto non potete capire”, chiudendosi in camera.`,
+            mindLabel: `Fatalistic Mind (Ritiro difensivo)`,
+            feedbackTitle: `Il segnale di resa allontana il supporto`,
+            feedbackText: `Quando diamo per scontato che nessuno possa capirci, il nostro corpo comunica chiusura totale. Gli altri spesso si ritirano, confermando purtroppo la nostra paura di restare soli.`,
+            feedbackTip: `Suggerimento: prima di decidere che l'altro non capirà, prova a rilassare lo sguardo e dire almeno una piccola frase vera.`
+          }
+        ],
+        reflections: [
+          {
+            key: `q3_segnali_corpo`,
+            type: `checkboxes`,
+            label: `6. Quando entri in Fixed o Fatalistic Mind, quali segnali fisici noti più spesso su di te? (Puoi selezionarne più di uno)`,
+            options: [`Mascella o spalle tese`, `Sorriso rigido “di facciata”`, `Sguardo basso o evitante`, `Voce piatta o telegrafica`, `Braccia incrociate / chiusura`, `Respiro corto o trattenuto`]
+          },
+          {
+            key: `q3_segnale_aperto`,
+            type: `textarea`,
+            label: `7. Quale piccolo segnale fisico di apertura vuoi allenare questa settimana quando parli con qualcuno?`,
+            placeholder: `Es. Rilassare le sopracciglia, fare un respiro prima di rispondere...`
+          }
+        ]
+      },
+      {
+        id: `s4`,
+        shortLabel: `T4`,
+        title: `Auto-Indagine (Self-Enquiry) e Ricerca del "Bordo"`,
+        intro: `Quando un feedback o una situazione ci infastidisce, la mente chiusa vuole avere ragione o scappare. La Flexible Mind pratica la Self-Enquiry: cerca il proprio "bordo" (edge), cioè ciò che può ancora imparare.`,
+        handoutTitle: `Handout 7.4 — Che cos'è il Bordo (Edge) e la Self-Enquiry`,
+        handoutHtml: `
+          <p><strong>Il Bordo (Edge):</strong> il punto in cui proviamo disagio o incertezza proprio perché stiamo toccando qualcosa di nuovo o importante per crescere.</p>
+          <p><strong>Domande di Auto-Indagine:</strong> “Cosa sta cercando di insegnarmi questo fastidio?”, “C'è una piccola parte di verità in ciò che dice l'altro?”, “Di cosa ho paura se mollo il controllo?”</p>
+        `,
+        caption: `Scena 4: Un amico dice a Marco (21 anni): “Ultimamente quando usciamo sembri distante e controlli l'orologio ogni cinque minuti”.`,
+        prompt: `Come si usa l'Auto-Indagine (Self-Enquiry) in questo momento?`,
+        choices: [
+          {
+            id: `s4_a`,
+            type: `fatalistic`,
+            text: `Pensa “Sono sbagliato io e rovino sempre tutto, meglio non uscire più così non do fastidio” e sparisce dalla chat.`,
+            mindLabel: `Fatalistic Mind (Autocritica globale)`,
+            feedbackTitle: `Il feedback non è una condanna`,
+            feedbackText: `La Fatalistic Mind trasforma l'osservazione di un amico in un verdetto definitivo su tutta la persona. Sparire protegge dall'imbarazzo ma spezza i legami.`,
+            feedbackTip: `Suggerimento: il tuo amico ti sta parlando perché tiene alla tua presenza, non per cacciarti.`
+          },
+          {
+            id: `s4_b`,
+            type: `fixed`,
+            text: `Ribatte subito sulla difensiva: “Non è vero, sono solo responsabile e puntuale, siete voi che siete disorganizzati!”.`,
+            mindLabel: `Fixed Mind (Difesa immediata)`,
+            feedbackTitle: `Difendere il muro blocca l'apprendimento`,
+            feedbackText: `Rispondere subito attaccando protegge l'immagine di perfezione della Fixed Mind, ma impedisce di ascoltare il bisogno di vicinanza dell'amico.`,
+            feedbackTip: `Suggerimento: prova a mettere in pausa la difesa per 10 secondi e chiederti cosa ti ha colpito davvero.`
+          },
+          {
+            id: `s4_c`,
+            type: `flexible`,
+            text: `Accoglie il pizzico di imbarazzo e si chiede dentro di sé: “Perché sento il bisogno di controllare sempre l'ora? Forse sto cercando sicurezza invece di godermi l'uscita”.`,
+            feedbackText: `Ottimo lavoro di Self-Enquiry! Marco non si colpevolizza e non attacca l'amico: guarda con curiosità al proprio "bordo" per capire cosa lo spingeva a chiudersi.`
+          }
+        ],
+        reflections: [
+          {
+            key: `q4_episodio_bordo`,
+            type: `textarea`,
+            label: `8. Racconta un piccolo feedback o una situazione recente che ti ha creato fastidio o voglia di chiuderti:`,
+            placeholder: `Descrivi brevemente cosa è stato detto o cosa è successo...`
+          },
+          {
+            key: `q4_domanda_enquiry`,
+            type: `textarea`,
+            label: `9. Scrivi una domanda di Auto-Indagine (Self-Enquiry) gentile e curiosa da porti su quell'episodio:`,
+            placeholder: `Es. “Cosa mi spaventa davvero se non ho tutto sotto controllo qui?”...`
+          }
+        ]
+      },
+      {
+        id: `s5`,
+        shortLabel: `T5`,
+        title: `Strategie per Passare alla Flexible Mind`,
+        intro: `Spesso passiamo direttamente dalla rigidità assoluta (Fixed Mind) alla resa totale (Fatalistic Mind). La chiave è rompere il “tutto o nulla” con piccoli gesti flessibili sostenibili.`,
+        handoutTitle: `Scheda 7.5 — Uscire dal Tutto o Nulla`,
+        handoutHtml: `
+          <p><strong>Dalla Fixed alla Flexible Mind:</strong> scegli una regola non essenziale e prova a variarla del 10%, tollerando un pizzico di imperfezione (“lasciar cadere le briciole dove cadono”).</p>
+          <p><strong>Dalla Fatalistic alla Flexible Mind:</strong> spezza l'impotenza con un micro-passo da 5 minuti invece di pretendere di risolvere tutto subito.</p>
+        `,
+        caption: `Scena 5: Elena (18 anni) ha pianificato lo studio del sabato al minuto, ma un imprevisto familiare fa saltare tutta la mattina.`,
+        prompt: `Qual è la mossa da Flexible Mind per uscire dal “tutto o nulla”?`,
+        choices: [
+          {
+            id: `s5_a`,
+            type: `fixed`,
+            text: `Decide che per recuperare lo schema esatto studierà tutta la notte senza mangiare né riposare: la tabella non si tocca.`,
+            mindLabel: `Fixed Mind (Tutto o Nulla rigido)`,
+            feedbackTitle: `La rigidità estrema genera esaurimento`,
+            feedbackText: `Pretendere di forzare la realtà dentro uno schema impossibile trasforma un piccolo imprevisto in un sovraccarico fisico ed emotivo.`,
+            feedbackTip: `Suggerimento: adattare un programma non significa fallire, significa saper navigare nella vita reale.`
+          },
+          {
+            id: `s5_b`,
+            type: `fatalistic`,
+            text: `Chiude tutti i libri e butta l'agenda: “Ormai il weekend è rovinato, non ha senso aprire pagina fino a lunedì”.`,
+            mindLabel: `Fatalistic Mind (Resa totale)`,
+            feedbackTitle: `Dalla rigidità alla resa completa`,
+            feedbackText: `È molto comune oscillare da “tutto perfetto” a “non faccio più nulla”. Ma buttare via tutto conferma solo il senso di impotenza.`,
+            feedbackTip: `Suggerimento: tra il 100% e lo 0% esiste un 30% o 50% assolutamente prezioso!`
+          },
+          {
+            id: `s5_c`,
+            type: `flexible`,
+            text: `Accetta la delusione dell'imprevisto, riorganizza due blocchi leggeri nel pomeriggio e si concede comunque una pausa con gli amici.`,
+            feedbackText: `Bravissimo/a! Elena riconosce che il piano è cambiato senza trasformarlo in una tragedia, salva ciò che è realistico e protegge anche il proprio benessere.`
+          }
+        ],
+        reflections: [
+          {
+            key: `q5_regola_da_allentare`,
+            type: `textarea`,
+            label: `10. Qual è una piccola regola rigida quotidiana (non vitale) che puoi provare ad allentare un po' questa settimana?`,
+            placeholder: `Es. Non controllare gli appunti dieci volte prima di inviarli, accettare un cambio di orario...`
+          },
+          {
+            key: `q5_micro_azione`,
+            type: `textarea`,
+            label: `11. Se dovesse arrivare la voglia di mollare tutto (Fatalistic Mind), quale micro-azione da 5 minuti puoi fare comunque?`,
+            placeholder: `Es. Mandare un messaggio breve a un amico, fare una passeggiata di 5 minuti...`
+          }
+        ]
+      },
+      {
+        id: `s6`,
+        shortLabel: `T6`,
+        title: `Il Mio Piano di Flessibilità Sociale (Scheda Finale)`,
+        intro: `Nell'ultima tappa integriamo tutti gli strumenti del Capitolo 7: riconoscere lo stato chiuso, attivare il corpo, ascoltare i propri valori e fare un passo concreto nel mondo reale.`,
+        handoutTitle: `Handout 7.6 — Checklist della Flexible Mind in Azione`,
+        handoutHtml: `
+          <p>1. <strong>Nota</strong> i segnali fisici e i pensieri di Fixed o Fatalistic Mind.</p>
+          <p>2. <strong>Attiva</strong> la sicurezza sociale (respiro lento, spalle giù, viso morbido).</p>
+          <p>3. <strong>Chiedi</strong> a te stesso cosa conta davvero (i tuoi valori, non la paura).</p>
+          <p>4. <strong>Agisci</strong> con un piccolo passo aperto verso gli altri.</p>
+        `,
+        caption: `Scena 6: Chiara (20 anni) è invitata a una gita fuori porta con gli amici. Teme di non avere il controllo completo su orari e pasti, ma desidera esserci.`,
+        prompt: `Quale scelta integra davvero la Flexible Mind nel piano personale?`,
+        choices: [
+          {
+            id: `s6_a`,
+            type: `flexible`,
+            text: `Si appoggia ai suoi valori (l'amicizia), prepara un accordo semplice con un'amica fidata e parte dandosi il permesso di non essere perfetta.`,
+            feedbackText: `Fantastico! Chiedere un piccolo supporto trasparente e restare ancorati ai propri valori permette di vivere esperienze nuove senza chiudersi nell'isolamento.`
+          },
+          {
+            id: `s6_b`,
+            type: `fixed`,
+            text: `Prepara in segreto regole rigidissime per ogni singolo minuto della giornata pur di non far vedere a nessuno che è preoccupata.`,
+            mindLabel: `Fixed Mind (Controllo solitario)`,
+            feedbackTitle: `Il controllo nascosto ti lascia solo/a`,
+            feedbackText: `Anche se partecipi alla gita, passare tutto il tempo a gestire regole rigide in silenzio impedisce di goderti davvero la compagnia degli altri.`,
+            feedbackTip: `Suggerimento: condividere una piccola fragilità con chi ti vuole bene alleggerisce il peso del controllo.`
+          },
+          {
+            id: `s6_c`,
+            type: `fatalistic`,
+            text: `Disdice all'ultimo minuto convinta che tanto starà sicuramente male e che non potrà mai divertirsi come gli altri.`,
+            mindLabel: `Fatalistic Mind (Rinuncia preventiva)`,
+            feedbackTitle: `La profezia che si autoavvera`,
+            feedbackText: `Rinunciare prima ancora di provare impedisce alla realtà di sorprenderti positivamente e mantiene intatta la paura.`,
+            feedbackTip: `Suggerimento: datti l'opportunità di fare un piccolo esperimento reale invece di decidere il finale in anticipo.`
+          }
+        ],
+        reflections: [
+          {
+            key: `q6_valore_guida`,
+            type: `textarea`,
+            label: `12. Quale valore personale vuoi mettere al centro questa settimana (es. amicizia, spontaneità, libertà, cura)?`,
+            placeholder: `Scrivi il valore che ti guida...`
+          },
+          {
+            key: `q6_piano_concreto`,
+            type: `textarea`,
+            label: `13. Descrivi una situazione concreta dei prossimi giorni in cui applicherai la Flexible Mind e il primo piccolo passo che farai:`,
+            placeholder: `Quando, con chi e quale piccolo passo...`
+          },
+          {
+            key: `q6_promemoria`,
+            type: `textarea`,
+            label: `14. Scrivi una frase-promemoria per te stesso/a da rileggere quando sentirai la mente chiudersi:`,
+            placeholder: `Es. “Posso respirare e provare un passo nuovo anche senza avere tutte le risposte”...`
+          }
+        ]
+      }
+    ];
+
+    let appState = {
+      clinicianPin: DEFAULT_PIN,
+      gasUrl: ``,
+      activePlayerId: null,
+      players: {}
+    };
+
+    let currentViewingStageIdx = 0;
+    let clinicianUnlocked = false;
+    let selectedDetailPlayerId = null;
+
+    function createEmptyPlayer(name) {
+      return {
+        id: normalizePlayerId(name),
+        name: name.trim(),
+        currentStageIdx: 0,
+        completedStages: [],
+        triedWrongByStage: {},
+        solvedStages: [],
+        reflections: {},
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function normalizePlayerId(name) {
+      return name.trim().toLowerCase().replace(/\s+/g, `_`);
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.error(`Errore salvataggio stato:`, err);
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = {
+              clinicianPin: loaded.clinicianPin || DEFAULT_PIN,
+              gasUrl: loaded.gasUrl || ``,
+              activePlayerId: loaded.activePlayerId || null,
+              players: loaded.players && typeof loaded.players === `object` ? loaded.players : {}
+            };
+          }
+        }
+      } catch (err) {
+        console.error(`Errore caricamento stato:`, err);
+      }
+
+      if (appState.activePlayerId && appState.players[appState.activePlayerId]) {
+        const p = appState.players[appState.activePlayerId];
+        currentViewingStageIdx = Math.min(p.currentStageIdx || 0, STAGES.length - 1);
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function getActivePlayer() {
+      if (!appState.activePlayerId) return null;
+      return appState.players[appState.activePlayerId] || null;
+    }
+
+    function renderAll() {
+      renderTopBar();
+      renderPlayerPanel();
+      renderStageStrip();
+      renderActiveStage();
+    }
+
+    function renderTopBar() {
+      const badge = document.getElementById(`active-player-badge`);
+      const nameEl = document.getElementById(`active-player-name`);
+      const player = getActivePlayer();
+      if (!badge || !nameEl) return;
+      if (player) {
+        badge.classList.remove(`hidden`);
+        nameEl.textContent = player.name;
+      } else {
+        badge.classList.add(`hidden`);
+      }
+    }
+
+    function renderPlayerPanel() {
+      const panel = document.getElementById(`player-panel`);
+      const existingWrap = document.getElementById(`existing-players-wrap`);
+      const existingList = document.getElementById(`existing-players-list`);
+      const titleEl = document.getElementById(`player-panel-title`);
+      const player = getActivePlayer();
+
+      if (!panel || !existingWrap || !existingList || !titleEl) return;
+
+      const playerKeys = Object.keys(appState.players);
+      if (playerKeys.length > 0) {
+        existingWrap.classList.remove(`hidden`);
+        existingList.innerHTML = playerKeys.map(pid => {
+          const p = appState.players[pid];
+          const doneCount = Array.isArray(p.completedStages) ? p.completedStages.length : 0;
+          const activeCls = pid === appState.activePlayerId ? ` is-active` : ``;
+          return `<button type="button" class="player-chip${activeCls}" onclick="selectExistingPlayer('${escapeHtml(pid)}')">
+            <span>${escapeHtml(p.name)}</span>
+            <span class="mono-label" style="color:inherit; opacity:0.85;">${doneCount}/${STAGES.length}</span>
+          </button>`;
+        }).join(``);
+      } else {
+        existingWrap.classList.add(`hidden`);
+        existingList.innerHTML = ``;
+      }
+
+      if (player) {
+        titleEl.textContent = `Partecipante attivo: ${player.name}`;
+      } else {
+        titleEl.textContent = `Chi sta giocando ora?`;
+        panel.classList.remove(`hidden`);
+      }
+    }
+
+    function togglePlayerSwitcher() {
+      const panel = document.getElementById(`player-panel`);
+      if (!panel) return;
+      panel.classList.toggle(`hidden`);
+      if (!panel.classList.contains(`hidden`)) {
+        const inp = document.getElementById(`player-name-input`);
+        if (inp) inp.focus();
+      }
+    }
+
+    async function startOrSwitchPlayer() {
+      const inp = document.getElementById(`player-name-input`);
+      const msg = document.getElementById(`player-login-msg`);
+      if (!inp || !msg) return;
+      const rawName = inp.value.trim();
+      if (rawName.length < 2) {
+        msg.innerHTML = `<span class="status-msg is-err">Inserisci almeno 2 caratteri per il nome o codice partecipante.</span>`;
+        return;
+      }
+      const pid = normalizePlayerId(rawName);
+      if (!appState.players[pid]) {
+        appState.players[pid] = createEmptyPlayer(rawName);
+      } else {
+        appState.players[pid].name = rawName;
+      }
+      appState.activePlayerId = pid;
+      appState.players[pid].updatedAt = new Date().toISOString();
+      currentViewingStageIdx = Math.min(appState.players[pid].currentStageIdx || 0, STAGES.length - 1);
+      inp.value = ``;
+      msg.innerHTML = ``;
+      const panel = document.getElementById(`player-panel`);
+      if (panel) panel.classList.add(`hidden`);
+      await persistState();
+      renderAll();
+    }
+
+    async function selectExistingPlayer(pid) {
+      if (!appState.players[pid]) return;
+      appState.activePlayerId = pid;
+      appState.players[pid].updatedAt = new Date().toISOString();
+      currentViewingStageIdx = Math.min(appState.players[pid].currentStageIdx || 0, STAGES.length - 1);
+      const panel = document.getElementById(`player-panel`);
+      if (panel) panel.classList.add(`hidden`);
+      await persistState();
+      renderAll();
+    }
+
+    function renderStageStrip() {
+      const host = document.getElementById(`stage-strip-cells`);
+      const label = document.getElementById(`progress-summary-label`);
+      if (!host || !label) return;
+
+      const player = getActivePlayer();
+      if (!player) {
+        label.textContent = `Inserisci nome o codice per iniziare`;
+        host.innerHTML = STAGES.map(s => `<span class="season-cell">${s.shortLabel}</span>`).join(``);
+        return;
+      }
+
+      const completed = Array.isArray(player.completedStages) ? player.completedStages : [];
+      label.textContent = `Tappa ${currentViewingStageIdx + 1} di ${STAGES.length} · ${completed.length}/${STAGES.length} completate`;
+
+      host.innerHTML = STAGES.map((s, idx) => {
+        const isDone = completed.includes(s.id);
+        const isCurrent = idx === currentViewingStageIdx;
+        const maxUnlocked = Math.min(completed.length, STAGES.length - 1);
+        const canVisit = idx <= maxUnlocked || isDone;
+        let cls = `season-cell`;
+        if (isCurrent) cls += ` is-prep`;
+        else if (isDone) cls += ` is-peak`;
+        return `<button type="button" class="${cls}" ${canVisit ? `` : `disabled`} onclick="jumpToStage(${idx})" aria-label="Vai alla tappa ${idx + 1}: ${escapeHtml(s.title)}">${s.shortLabel}</button>`;
+      }).join(``);
+    }
+
+    function jumpToStage(idx) {
+      const player = getActivePlayer();
+      if (!player) return;
+      const completed = Array.isArray(player.completedStages) ? player.completedStages : [];
+      const maxUnlocked = Math.min(completed.length, STAGES.length - 1);
+      if (idx <= maxUnlocked || completed.includes(STAGES[idx].id)) {
+        currentViewingStageIdx = idx;
+        renderStageStrip();
+        renderActiveStage();
+      }
+    }
+
+    function renderActiveStage() {
+      const mainEl = document.getElementById(`stage-main`);
+      const player = getActivePlayer();
+      if (!mainEl) return;
+
+      if (!player) {
+        mainEl.classList.add(`hidden`);
+        return;
+      }
+      mainEl.classList.remove(`hidden`);
+
+      const stage = STAGES[currentViewingStageIdx];
+      const completed = Array.isArray(player.completedStages) ? player.completedStages : [];
+      const solved = Array.isArray(player.solvedStages) ? player.solvedStages : [];
+      const isSolved = solved.includes(stage.id);
+      const isCompleted = completed.includes(stage.id);
+      const triedWrong = (player.triedWrongByStage && player.triedWrongByStage[stage.id]) || [];
+
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const titleEl = document.getElementById(`stage-title`);
+      const statusChip = document.getElementById(`stage-status-chip`);
+      const introEl = document.getElementById(`stage-intro`);
+      const handoutTitle = document.getElementById(`stage-handout-title`);
+      const handoutBody = document.getElementById(`stage-handout-body`);
+      const handoutDrawer = document.getElementById(`stage-handout-drawer`);
+      const comicHost = document.getElementById(`comic-svg-host`);
+      const captionEl = document.getElementById(`comic-caption-text`);
+      const promptEl = document.getElementById(`choices-prompt`);
+      const choicesHost = document.getElementById(`choices-container`);
+      const wrongBox = document.getElementById(`wrong-feedback-box`);
+      const correctBox = document.getElementById(`correct-feedback-box`);
+      const correctText = document.getElementById(`correct-feedback-text`);
+
+      if (kickerEl) kickerEl.textContent = `Tappa ${currentViewingStageIdx + 1} di ${STAGES.length}`;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (statusChip) {
+        statusChip.textContent = isCompleted ? `Completata` : (isSolved ? `Scelta superata` : `In corso`);
+      }
+      if (introEl) introEl.textContent = stage.intro;
+      if (handoutTitle) handoutTitle.textContent = stage.handoutTitle;
+      if (handoutBody) handoutBody.innerHTML = stage.handoutHtml;
+      if (handoutDrawer) handoutDrawer.open = false;
+      if (comicHost) comicHost.innerHTML = renderComicSvg(stage.id);
+      if (captionEl) captionEl.textContent = stage.caption;
+      if (promptEl) promptEl.textContent = stage.prompt;
+
+      if (wrongBox) wrongBox.classList.add(`hidden`);
+
+      const letters = [`A`, `B`, `C`];
+      if (choicesHost) {
+        choicesHost.innerHTML = stage.choices.map((ch, i) => {
+          const wasTriedWrong = triedWrong.includes(ch.id);
+          const isCorrectDone = isSolved && ch.type === `flexible`;
+          let cls = `choice-btn`;
+          if (wasTriedWrong) cls += ` is-tried-wrong`;
+          if (isCorrectDone) cls += ` is-correct-selected`;
+          const note = wasTriedWrong ? ` — Già esplorata (${ch.mindLabel})` : ``;
+          return `<button type="button" class="${cls}" onclick="handleChoiceSelect('${stage.id}', '${ch.id}')">
+            <span class="choice-letter">${letters[i]}</span>
+            <span>${escapeHtml(ch.text)}${note ? `<br><span class="mono-label">${escapeHtml(note)}</span>` : ``}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (correctBox && correctText) {
+        if (isSolved) {
+          const rightChoice = stage.choices.find(c => c.type === `flexible`);
+          correctText.textContent = rightChoice ? rightChoice.feedbackText : ``;
+          correctBox.classList.remove(`hidden`);
+        } else {
+          correctBox.classList.add(`hidden`);
+        }
+      }
+
+      renderReflectionFields(stage, player);
+
+      const prevBtn = document.getElementById(`btn-prev-stage`);
+      const nextBtn = document.getElementById(`btn-next-stage`);
+      if (prevBtn) prevBtn.disabled = currentViewingStageIdx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = !isSolved;
+        nextBtn.textContent = currentViewingStageIdx === STAGES.length - 1
+          ? `Concludi Livello 7 ✓`
+          : `Prosegui alla tappa successiva →`;
+      }
+
+      const compCard = document.getElementById(`completion-card`);
+      const compPreview = document.getElementById(`completion-plan-preview`);
+      if (compCard && compPreview) {
+        if (completed.length === STAGES.length) {
+          compCard.classList.remove(`hidden`);
+          const refs = player.reflections || {};
+          compPreview.innerHTML = `
+            <span class="mono-label">Il tuo promemoria del Capitolo 7</span>
+            <p><strong>Valore guida:</strong> ${escapeHtml(refs.q6_valore_guida || `Non ancora compilato nella Tappa 6`)}</p>
+            <p><strong>Primo passo flessibile:</strong> ${escapeHtml(refs.q6_piano_concreto || `Non ancora compilato nella Tappa 6`)}</p>
+            <p><strong>Frase promemoria:</strong> ${escapeHtml(refs.q6_promemoria || `Non ancora compilata nella Tappa 6`)}</p>
+          `;
+        } else {
+          compCard.classList.add(`hidden`);
+        }
+      }
+    }
+
+    async function handleChoiceSelect(stageId, choiceId) {
+      const player = getActivePlayer();
+      if (!player) return;
+      const stage = STAGES.find(s => s.id === stageId);
+      if (!stage) return;
+      const choice = stage.choices.find(c => c.id === choiceId);
+      if (!choice) return;
+
+      const choicesSection = document.getElementById(`choices-section`);
+      const wrongBox = document.getElementById(`wrong-feedback-box`);
+      const wrongBadge = document.getElementById(`wrong-mind-badge`);
+      const wrongTitle = document.getElementById(`wrong-feedback-title`);
+      const wrongText = document.getElementById(`wrong-feedback-text`);
+      const wrongTip = document.getElementById(`wrong-feedback-tip`);
+
+      if (choice.type === `flexible`) {
+        if (!Array.isArray(player.solvedStages)) player.solvedStages = [];
+        if (!player.solvedStages.includes(stageId)) {
+          player.solvedStages.push(stageId);
+        }
+        player.updatedAt = new Date().toISOString();
+        await persistState();
+        renderActiveStage();
+        renderStageStrip();
+        return;
+      }
+
+      // Wrong choice: record exploration, show psychoeducational help box, hide choices until "Torna alla scelta"
+      if (!player.triedWrongByStage || typeof player.triedWrongByStage !== `object`) {
+        player.triedWrongByStage = {};
+      }
+      if (!Array.isArray(player.triedWrongByStage[stageId])) {
+        player.triedWrongByStage[stageId] = [];
+      }
+      if (!player.triedWrongByStage[stageId].includes(choiceId)) {
+        player.triedWrongByStage[stageId].push(choiceId);
+      }
+      player.updatedAt = new Date().toISOString();
+      await persistState();
+
+      if (choicesSection) choicesSection.classList.add(`hidden`);
+      if (wrongBadge) wrongBadge.textContent = choice.mindLabel || `Stato chiuso`;
+      if (wrongTitle) wrongTitle.textContent = choice.feedbackTitle || `Approfondimento psicoeducativo`;
+      if (wrongText) wrongText.textContent = choice.feedbackText || ``;
+      if (wrongTip) wrongTip.textContent = choice.feedbackTip || ``;
+      if (wrongBox) wrongBox.classList.remove(`hidden`);
+    }
+
+    function returnToChoices() {
+      const choicesSection = document.getElementById(`choices-section`);
+      const wrongBox = document.getElementById(`wrong-feedback-box`);
+      if (wrongBox) wrongBox.classList.add(`hidden`);
+      if (choicesSection) choicesSection.classList.remove(`hidden`);
+      renderActiveStage();
+    }
+
+    function renderReflectionFields(stage, player) {
+      const host = document.getElementById(`reflection-fields-host`);
+      const statusEl = document.getElementById(`reflection-save-status`);
+      if (!host || !statusEl) return;
+
+      const refs = player.reflections || {};
+      statusEl.textContent = `Salvataggio automatico attivo`;
+
+      host.innerHTML = stage.reflections.map(field => {
+        const val = refs[field.key];
+        if (field.type === `pills`) {
+          return `<div class="field-group">
+            <label class="field-label">${escapeHtml(field.label)}</label>
+            <div class="option-pills">
+              ${field.options.map((opt, optIdx) => {
+                const selected = val === opt;
+                return `<button type="button" class="option-pill${selected ? ` is-selected` : ``}" onclick="selectReflectionPill('${field.key}', ${optIdx})">${escapeHtml(opt)}</button>`;
+              }).join(``)}
+            </div>
+          </div>`;
+        }
+        if (field.type === `checkboxes`) {
+          const arr = Array.isArray(val) ? val : [];
+          return `<div class="field-group">
+            <label class="field-label">${escapeHtml(field.label)}</label>
+            <div class="option-pills">
+              ${field.options.map((opt, optIdx) => {
+                const selected = arr.includes(opt);
+                return `<button type="button" class="option-pill${selected ? ` is-selected` : ``}" onclick="toggleReflectionCheckbox('${field.key}', ${optIdx})">${selected ? `✓ ` : ``}${escapeHtml(opt)}</button>`;
+              }).join(``)}
+            </div>
+          </div>`;
+        }
+        return `<div class="field-group">
+          <label for="ref-${field.key}" class="field-label">${escapeHtml(field.label)}</label>
+          <textarea id="ref-${field.key}" placeholder="${escapeHtml(field.placeholder || ``)}" oninput="onReflectionTextInput('${field.key}', this.value)">${escapeHtml(val || ``)}</textarea>
+        </div>`;
+      }).join(``);
+    }
+
+    async function selectReflectionPill(key, optIdx) {
+      const player = getActivePlayer();
+      if (!player) return;
+      const stage = STAGES[currentViewingStageIdx];
+      const field = stage && stage.reflections.find(f => f.key === key);
+      const option = field && field.options ? field.options[optIdx] : undefined;
+      if (option === undefined) return;
+      if (!player.reflections) player.reflections = {};
+      player.reflections[key] = option;
+      player.updatedAt = new Date().toISOString();
+      await persistState();
+      renderReflectionFields(stage, player);
+      const statusEl = document.getElementById(`reflection-save-status`);
+      if (statusEl) statusEl.textContent = `Salvato per ${player.name}`;
+    }
+
+    async function toggleReflectionCheckbox(key, optIdx) {
+      const player = getActivePlayer();
+      if (!player) return;
+      const stage = STAGES[currentViewingStageIdx];
+      const field = stage && stage.reflections.find(f => f.key === key);
+      const option = field && field.options ? field.options[optIdx] : undefined;
+      if (option === undefined) return;
+      if (!player.reflections) player.reflections = {};
+      const current = Array.isArray(player.reflections[key]) ? player.reflections[key] : [];
+      if (current.includes(option)) {
+        player.reflections[key] = current.filter(x => x !== option);
+      } else {
+        player.reflections[key] = current.concat([option]);
+      }
+      player.updatedAt = new Date().toISOString();
+      await persistState();
+      renderReflectionFields(stage, player);
+      const statusEl = document.getElementById(`reflection-save-status`);
+      if (statusEl) statusEl.textContent = `Salvato per ${player.name}`;
+    }
+
+    let textSaveTimer = null;
+    function onReflectionTextInput(key, value) {
+      const player = getActivePlayer();
+      if (!player) return;
+      if (!player.reflections) player.reflections = {};
+      player.reflections[key] = value;
+      player.updatedAt = new Date().toISOString();
+      const statusEl = document.getElementById(`reflection-save-status`);
+      if (statusEl) statusEl.textContent = `Salvataggio in corso…`;
+      clearTimeout(textSaveTimer);
+      textSaveTimer = setTimeout(async function() {
+        await persistState();
+        const st = document.getElementById(`reflection-save-status`);
+        if (st) st.textContent = `Salvato per ${player.name}`;
+      }, 300);
+    }
+
+    async function saveCurrentReflections(explicitClick) {
+      const player = getActivePlayer();
+      if (!player) return;
+      const stage = STAGES[currentViewingStageIdx];
+      if (!player.reflections) player.reflections = {};
+      stage.reflections.forEach(f => {
+        if (f.type === `textarea`) {
+          const el = document.getElementById(`ref-${f.key}`);
+          if (el) player.reflections[f.key] = el.value;
+        }
+      });
+      player.updatedAt = new Date().toISOString();
+      await persistState();
+      const statusEl = document.getElementById(`reflection-save-status`);
+      if (statusEl && explicitClick) {
+        statusEl.textContent = `Riflessioni salvate alle ${new Date().toLocaleTimeString(`it-IT`, { hour: `2-digit`, minute: `2-digit` })}`;
+      }
+    }
+
+    function goToPrevStage() {
+      if (currentViewingStageIdx > 0) {
+        currentViewingStageIdx--;
+        renderStageStrip();
+        renderActiveStage();
+      }
+    }
+
+    async function goToNextStage() {
+      const player = getActivePlayer();
+      if (!player) return;
+      const stage = STAGES[currentViewingStageIdx];
+      await saveCurrentReflections(false);
+
+      if (!Array.isArray(player.completedStages)) player.completedStages = [];
+      if (!player.completedStages.includes(stage.id)) {
+        player.completedStages.push(stage.id);
+      }
+
+      if (currentViewingStageIdx < STAGES.length - 1) {
+        currentViewingStageIdx++;
+        if ((player.currentStageIdx || 0) < currentViewingStageIdx) {
+          player.currentStageIdx = currentViewingStageIdx;
+        }
+      }
+      player.updatedAt = new Date().toISOString();
+      await persistState();
+      renderStageStrip();
+      renderActiveStage();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    /* Custom Static SVG Comic Scenes (Canopy Palette Tokens) */
+    function renderComicSvg(stageId) {
+      if (stageId === `s1`) {
+        return `<svg class="comic-svg" viewBox="0 0 640 280" role="img" aria-label="Fumetto scena 1: Sofia riceve un invito imprevisto dagli amici per una pizza">
+          <rect width="640" height="280" class="c-sky"/>
+          <rect y="205" width="640" height="75" class="c-floor"/>
+          <line x1="0" y1="205" x2="640" y2="205" class="c-ink"/>
+          <!-- Friends inviting -->
+          <g transform="translate(80,68)">
+            <circle cx="48" cy="42" r="24" class="c-skin c-ink"/>
+            <path d="M24,38 Q48,14 72,38" class="c-charcoal c-ink"/>
+            <path d="M22,126 L28,74 Q48,66 68,74 L74,126 Z" class="c-green c-ink"/>
+            <circle cx="40" cy="40" r="2.3" class="c-charcoal"/>
+            <circle cx="56" cy="40" r="2.3" class="c-charcoal"/>
+            <path d="M40,51 Q48,57 56,51" fill="none" class="c-ink-thin"/>
+            <rect x="6" y="-44" width="215" height="52" rx="14" class="c-bubble-flex"/>
+            <text x="20" y="-22" class="c-text-ink">“Ehi Sofia! Pizza adesso</text>
+            <text x="20" y="-5" class="c-text-ink">con tutto il gruppo, vieni?”</text>
+          </g>
+          <!-- Sofia tense with schedule -->
+          <g transform="translate(420,68)">
+            <circle cx="62" cy="42" r="24" class="c-skin c-ink"/>
+            <path d="M36,44 Q62,10 88,44 L90,62 Q82,42 62,40 Q42,42 34,62 Z" class="c-clay c-ink"/>
+            <path d="M34,126 L40,74 Q62,66 84,74 L90,126 Z" class="c-slate c-ink"/>
+            <!-- Tense eyebrows -->
+            <line x1="48" y1="34" x2="57" y2="37" class="c-ink-thin"/>
+            <line x1="76" y1="34" x2="67" y2="37" class="c-ink-thin"/>
+            <circle cx="53" cy="42" r="2.3" class="c-charcoal"/>
+            <circle cx="71" cy="42" r="2.3" class="c-charcoal"/>
+            <line x1="55" y1="53" x2="69" y2="53" class="c-ink-thin"/>
+            <!-- Planner in hand -->
+            <rect x="14" y="88" width="28" height="36" rx="4" class="c-bubble"/>
+            <line x1="19" y1="98" x2="36" y2="98" class="c-ink-thin"/>
+            <line x1="19" y1="106" x2="36" y2="106" class="c-ink-thin"/>
+            <rect x="-112" y="-44" width="248" height="52" rx="14" class="c-bubble-warn"/>
+            <text x="-96" y="-22" class="c-text-ink">“Aiuto… non era nel piano!</text>
+            <text x="-96" y="-5" class="c-text-ink">E se salto la scaletta oggi?”</text>
+          </g>
+          <text x="22" y="255" class="c-text-sub">SCENA 1 · SOFIA (17 ANNI) · IMPREVISTO SOCIALE</text>
+        </svg>`;
+      }
+      if (stageId === `s2`) {
+        return `<svg class="comic-svg" viewBox="0 0 640 280" role="img" aria-label="Fumetto scena 2: Luca riceve un suggerimento costruttivo su un progetto">
+          <rect width="640" height="280" class="c-sky"/>
+          <rect x="30" y="160" width="580" height="120" rx="10" class="c-wall"/>
+          <rect x="240" y="182" width="160" height="18" rx="4" class="c-bubble"/>
+          <!-- Mentor/Prof -->
+          <g transform="translate(88,62)">
+            <circle cx="52" cy="42" r="24" class="c-skin c-ink"/>
+            <path d="M28,34 Q52,16 76,34" class="c-slate c-ink"/>
+            <path d="M24,128 L30,74 Q52,66 74,74 L80,128 Z" class="c-ochre c-ink"/>
+            <circle cx="44" cy="40" r="2.3" class="c-charcoal"/>
+            <circle cx="60" cy="40" r="2.3" class="c-charcoal"/>
+            <path d="M44,50 Q52,55 60,50" fill="none" class="c-ink-thin"/>
+            <rect x="-10" y="-42" width="235" height="52" rx="14" class="c-bubble-flex"/>
+            <text x="4" y="-20" class="c-text-ink">“Ottima base, Luca! Proviamo</text>
+            <text x="4" y="-3" class="c-text-ink">a snellire questa parte insieme?”</text>
+          </g>
+          <!-- Luca reacting -->
+          <g transform="translate(430,62)">
+            <circle cx="56" cy="42" r="24" class="c-skin c-ink"/>
+            <path d="M32,36 Q56,12 80,36" class="c-charcoal c-ink"/>
+            <path d="M28,128 L34,74 Q56,66 78,74 L84,128 Z" class="c-green c-ink"/>
+            <circle cx="48" cy="41" r="2.3" class="c-charcoal"/>
+            <circle cx="64" cy="41" r="2.3" class="c-charcoal"/>
+            <path d="M49,53 Q56,50 63,53" fill="none" class="c-ink-thin"/>
+            <rect x="-92" y="-42" width="236" height="52" rx="14" class="c-bubble-warn"/>
+            <text x="-76" y="-20" class="c-text-ink">“O l'ho sbagliato tutto… o vuole</text>
+            <text x="-76" y="-3" class="c-text-ink">cambiare il mio metodo perfetto!”</text>
+          </g>
+          <text x="22" y="258" class="c-text-sub">SCENA 2 · LUCA (19 ANNI) · FEEDBACK SUL LAVORO</text>
+        </svg>`;
+      }
+      if (stageId === `s3`) {
+        return `<svg class="comic-svg" viewBox="0 0 640 280" role="img" aria-label="Fumetto scena 3: Giulia in cucina con i genitori dopo una giornata difficile">
+          <rect width="640" height="280" class="c-sky"/>
+          <rect y="196" width="640" height="84" class="c-floor"/>
+          <line x1="0" y1="196" x2="640" y2="196" class="c-ink"/>
+          <!-- Parent -->
+          <g transform="translate(95,60)">
+            <circle cx="52" cy="42" r="24" class="c-skin c-ink"/>
+            <path d="M28,36 Q52,14 76,36" class="c-ochre c-ink"/>
+            <path d="M24,136 L30,74 Q52,66 74,74 L80,136 Z" class="c-slate c-ink"/>
+            <circle cx="44" cy="40" r="2.3" class="c-charcoal"/>
+            <circle cx="60" cy="40" r="2.3" class="c-charcoal"/>
+            <path d="M44,50 Q52,55 60,50" fill="none" class="c-ink-thin"/>
+            <rect x="-12" y="-40" width="220" height="48" rx="14" class="c-bubble-flex"/>
+            <text x="4" y="-19" class="c-text-ink">“Ciao Giulia, com'è andata</text>
+            <text x="4" y="-2" class="c-text-ink">la giornata oggi a scuola?”</text>
+          </g>
+          <!-- Giulia -->
+          <g transform="translate(425,60)">
+            <circle cx="56" cy="42" r="24" class="c-skin c-ink"/>
+            <path d="M30,44 Q56,12 82,44 L84,72 Q72,46 56,42 Q40,46 28,72 Z" class="c-charcoal c-ink"/>
+            <path d="M28,136 L34,74 Q56,66 78,74 L84,136 Z" class="c-clay c-ink"/>
+            <circle cx="48" cy="41" r="2.3" class="c-charcoal"/>
+            <circle cx="64" cy="41" r="2.3" class="c-charcoal"/>
+            <line x1="49" y1="53" x2="63" y2="53" class="c-ink-thin"/>
+            <rect x="-105" y="-40" width="248" height="48" rx="14" class="c-bubble-warn"/>
+            <text x="-90" y="-19" class="c-text-ink">Spalle tese, nodo in gola…</text>
+            <text x="-90" y="-2" class="c-text-ink">“Che faccia faccio adesso?”</text>
+          </g>
+          <text x="22" y="258" class="c-text-sub">SCENA 3 · GIULIA (16 ANNI) · SEGNALI SOCIALI</text>
+        </svg>`;
+      }
+      if (stageId === `s4`) {
+        return `<svg class="comic-svg" viewBox="0 0 640 280" role="img" aria-label="Fumetto scena 4: Un amico fa notare a Marco che controlla sempre l'orologio">
+          <rect width="640" height="280" class="c-sky"/>
+          <rect y="200" width="640" height="80" class="c-wall"/>
+          <line x1="0" y1="200" x2="640" y2="200" class="c-ink"/>
+          <!-- Friend -->
+          <g transform="translate(90,62)">
+            <circle cx="52" cy="42" r="24" class="c-skin c-ink"/>
+            <path d="M28,36 Q52,16 76,36" class="c-clay c-ink"/>
+            <path d="M24,138 L30,74 Q52,66 74,74 L80,138 Z" class="c-green c-ink"/>
+            <circle cx="44" cy="40" r="2.3" class="c-charcoal"/>
+            <circle cx="60" cy="40" r="2.3" class="c-charcoal"/>
+            <path d="M45,52 Q52,48 59,52" fill="none" class="c-ink-thin"/>
+            <rect x="-12" y="-42" width="250" height="52" rx="14" class="c-bubble-flex"/>
+            <text x="4" y="-20" class="c-text-ink">“Ehi Marco, sembri distante e</text>
+            <text x="4" y="-3" class="c-text-ink">guardi l'orologio ogni 5 minuti…”</text>
+          </g>
+          <!-- Marco with watch -->
+          <g transform="translate(425,62)">
+            <circle cx="56" cy="42" r="24" class="c-skin c-ink"/>
+            <path d="M32,36 Q56,14 80,36" class="c-charcoal c-ink"/>
+            <path d="M28,138 L34,74 Q56,66 78,74 L84,138 Z" class="c-slate c-ink"/>
+            <circle cx="48" cy="41" r="2.3" class="c-charcoal"/>
+            <circle cx="64" cy="41" r="2.3" class="c-charcoal"/>
+            <circle cx="26" cy="108" r="11" class="c-bubble"/>
+            <line x1="26" y1="108" x2="26" y2="101" class="c-ink-thin"/>
+            <line x1="26" y1="108" x2="31" y2="108" class="c-ink-thin"/>
+            <rect x="-90" y="-42" width="232" height="52" rx="14" class="c-bubble-warn"/>
+            <text x="-74" y="-20" class="c-text-ink">“Oddio, mi sta giudicando!</text>
+            <text x="-74" y="-3" class="c-text-ink">O mi difendo o sparisco?”</text>
+          </g>
+          <text x="22" y="258" class="c-text-sub">SCENA 4 · MARCO (21 ANNI) · AUTO-INDAGINE E BORDO</text>
+        </svg>`;
+      }
+      if (stageId === `s5`) {
+        return `<svg class="comic-svg" viewBox="0 0 640 280" role="img" aria-label="Fumetto scena 5: Il piano di studio del sabato di Elena salta per un imprevisto">
+          <rect width="640" height="280" class="c-sky"/>
+          <rect x="60" y="168" width="520" height="112" rx="10" class="c-wall"/>
+          <!-- Crossed schedule -->
+          <g transform="translate(95,64)">
+            <rect x="0" y="10" width="140" height="120" rx="8" class="c-bubble"/>
+            <text x="16" y="34" class="c-text-sub">PIANO SABATO</text>
+            <line x1="16" y1="50" x2="122" y2="50" class="c-ink-thin"/>
+            <line x1="16" y1="72" x2="122" y2="72" class="c-ink-thin"/>
+            <line x1="16" y1="94" x2="122" y2="94" class="c-ink-thin"/>
+            <line x1="12" y1="42" x2="128" y2="108" stroke="var(--error)" stroke-width="3"/>
+          </g>
+          <!-- Elena -->
+          <g transform="translate(380,60)">
+            <circle cx="62" cy="42" r="24" class="c-skin c-ink"/>
+            <path d="M36,42 Q62,10 88,42 L92,70 Q76,44 62,40 Q48,44 32,70 Z" class="c-ochre c-ink"/>
+            <path d="M34,132 L40,74 Q62,66 84,74 L90,132 Z" class="c-green c-ink"/>
+            <circle cx="54" cy="41" r="2.3" class="c-charcoal"/>
+            <circle cx="70" cy="41" r="2.3" class="c-charcoal"/>
+            <path d="M54,54 Q62,50 70,54" fill="none" class="c-ink-thin"/>
+            <rect x="-126" y="-40" width="286" height="52" rx="14" class="c-bubble-warn"/>
+            <text x="-110" y="-18" class="c-text-ink">“La mattina è saltata! Studio tutta la</text>
+            <text x="-110" y="-1" class="c-text-ink">notte o butto via tutti i libri?”</text>
+          </g>
+          <text x="22" y="258" class="c-text-sub">SCENA 5 · ELENA (18 ANNI) · USCIRE DAL TUTTO O NULLA</text>
+        </svg>`;
+      }
+      return `<svg class="comic-svg" viewBox="0 0 640 280" role="img" aria-label="Fumetto scena 6: Chiara e i suoi amici preparano una gita fuori porta">
+        <rect width="640" height="280" class="c-sky"/>
+        <path d="M0,210 Q180,170 360,200 T640,185 L640,280 L0,280 Z" class="c-leaf"/>
+        <circle cx="555" cy="54" r="28" class="c-ochre" opacity="0.45"/>
+        <!-- Chiara -->
+        <g transform="translate(120,68)">
+          <circle cx="52" cy="42" r="24" class="c-skin c-ink"/>
+          <path d="M26,44 Q52,12 78,44 L80,68 Q66,44 52,42 Q38,44 24,68 Z" class="c-clay c-ink"/>
+          <path d="M24,134 L30,74 Q52,66 74,74 L80,134 Z" class="c-green c-ink"/>
+          <circle cx="44" cy="41" r="2.3" class="c-charcoal"/>
+          <circle cx="60" cy="41" r="2.3" class="c-charcoal"/>
+          <path d="M44,51 Q52,56 60,51" fill="none" class="c-ink-thin"/>
+          <rect x="-38" y="-44" width="265" height="52" rx="14" class="c-bubble-flex"/>
+          <text x="-22" y="-22" class="c-text-ink">“Ho un po' di ansia per la gita, ma</text>
+          <text x="-22" y="-5" class="c-text-ink">voglio esserci per i miei amici.”</text>
+        </g>
+        <!-- Friend waving -->
+        <g transform="translate(430,74)">
+          <circle cx="48" cy="40" r="22" class="c-skin c-ink"/>
+          <path d="M26,34 Q48,14 70,34" class="c-charcoal c-ink"/>
+          <path d="M22,126 L28,70 Q48,62 68,70 L74,126 Z" class="c-slate c-ink"/>
+          <circle cx="41" cy="38" r="2.2" class="c-charcoal"/>
+          <circle cx="55" cy="38" r="2.2" class="c-charcoal"/>
+          <path d="M41,49 Q48,54 55,49" fill="none" class="c-ink-thin"/>
+          <rect x="-42" y="-36" width="185" height="44" rx="14" class="c-bubble"/>
+          <text x="-26" y="-10" class="c-text-ink">“Partiamo insieme sabato?”</text>
+        </g>
+        <text x="22" y="258" class="c-text-sub">SCENA 6 · CHIARA (20 ANNI) · PIANO PERSONALE</text>
+      </svg>`;
+    }
+
+    /* ================= CLINICIAN AREA ================= */
+    function openClinicianArea() {
+      const overlay = document.getElementById(`clinician-overlay`);
+      const pinGate = document.getElementById(`clinician-pin-gate`);
+      const dash = document.getElementById(`clinician-dashboard`);
+      const pinInput = document.getElementById(`clinician-pin-input`);
+      const pinMsg = document.getElementById(`clinician-pin-msg`);
+      if (!overlay) return;
+      overlay.classList.remove(`hidden`);
+      if (pinMsg) pinMsg.innerHTML = ``;
+      if (clinicianUnlocked) {
+        if (pinGate) pinGate.classList.add(`hidden`);
+        if (dash) dash.classList.remove(`hidden`);
+        renderClinicianDashboard();
+      } else {
+        if (pinGate) pinGate.classList.remove(`hidden`);
+        if (dash) dash.classList.add(`hidden`);
+        if (pinInput) {
+          pinInput.value = ``;
+          pinInput.focus();
+        }
+      }
+    }
+
+    function closeClinicianArea() {
+      const overlay = document.getElementById(`clinician-overlay`);
+      if (overlay) overlay.classList.add(`hidden`);
+    }
+
+    function unlockClinicianArea() {
+      const pinInput = document.getElementById(`clinician-pin-input`);
+      const pinMsg = document.getElementById(`clinician-pin-msg`);
+      const pinGate = document.getElementById(`clinician-pin-gate`);
+      const dash = document.getElementById(`clinician-dashboard`);
+      if (!pinInput || !pinMsg) return;
+
+      const entered = pinInput.value.trim();
+      const expected = appState.clinicianPin || DEFAULT_PIN;
+      if (entered !== expected) {
+        pinMsg.innerHTML = `<span class="status-msg is-err">PIN non corretto. Riprova (predefinito: 1234).</span>`;
+        return;
+      }
+      clinicianUnlocked = true;
+      pinInput.value = ``;
+      pinMsg.innerHTML = ``;
+      if (pinGate) pinGate.classList.add(`hidden`);
+      if (dash) dash.classList.remove(`hidden`);
+      renderClinicianDashboard();
+    }
+
+    async function updateClinicianPin() {
+      const newInp = document.getElementById(`new-pin-input`);
+      const msg = document.getElementById(`pin-change-msg`);
+      if (!newInp || !msg) return;
+      const val = newInp.value.trim();
+      if (val.length < 4) {
+        msg.innerHTML = `<span class="status-msg is-err">Il nuovo PIN deve avere almeno 4 caratteri.</span>`;
+        return;
+      }
+      appState.clinicianPin = val;
+      await persistState();
+      newInp.value = ``;
+      msg.innerHTML = `<span class="status-msg is-ok">PIN clinico aggiornato con successo.</span>`;
+    }
+
+    function renderClinicianDashboard() {
+      const playerKeys = Object.keys(appState.players);
+      const totalPlayersEl = document.getElementById(`stat-total-players`);
+      const completedEl = document.getElementById(`stat-completed-players`);
+      const totalRefEl = document.getElementById(`stat-total-reflections`);
+      const gasInput = document.getElementById(`gas-url-input`);
+      const tableHost = document.getElementById(`clinician-players-table-host`);
+
+      let completedCount = 0;
+      let refCount = 0;
+      playerKeys.forEach(pid => {
+        const p = appState.players[pid];
+        if (Array.isArray(p.completedStages) && p.completedStages.length === STAGES.length) {
+          completedCount++;
+        }
+        const refs = p.reflections || {};
+        Object.keys(refs).forEach(k => {
+          const v = refs[k];
+          if (Array.isArray(v) ? v.length > 0 : String(v || ``).trim().length > 0) {
+            refCount++;
+          }
+        });
+      });
+
+      if (totalPlayersEl) totalPlayersEl.textContent = String(playerKeys.length);
+      if (completedEl) completedEl.textContent = String(completedCount);
+      if (totalRefEl) totalRefEl.textContent = String(refCount);
+      if (gasInput) gasInput.value = appState.gasUrl || ``;
+
+      if (!tableHost) return;
+      if (playerKeys.length === 0) {
+        tableHost.innerHTML = `<p class="field-hint">Nessun partecipante ha ancora salvato risposte su questo profilo.</p>`;
+        return;
+      }
+
+      tableHost.innerHTML = `<div class="table-wrap"><table class="data-table">
+        <thead>
+          <tr>
+            <th>Partecipante</th>
+            <th>Tappe completate</th>
+            <th>Ultimo aggiornamento</th>
+            <th>Azioni</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${playerKeys.map(pid => {
+            const p = appState.players[pid];
+            const done = Array.isArray(p.completedStages) ? p.completedStages.length : 0;
+            const dt = p.updatedAt ? new Date(p.updatedAt).toLocaleString(`it-IT`) : `—`;
+            return `<tr>
+              <td><strong>${escapeHtml(p.name)}</strong></td>
+              <td>${done} / ${STAGES.length}</td>
+              <td>${escapeHtml(dt)}</td>
+              <td style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="inspectPlayer('${escapeHtml(pid)}')">Vedi risposte</button>
+                <button type="button" class="btn btn-danger-soft btn-sm" data-armed="false" onclick="deletePlayerInline(this, '${escapeHtml(pid)}')">Elimina</button>
+              </td>
+            </tr>`;
+          }).join(``)}
+        </tbody>
+      </table></div>`;
+
+      if (selectedDetailPlayerId && appState.players[selectedDetailPlayerId]) {
+        inspectPlayer(selectedDetailPlayerId);
+      }
+    }
+
+    function inspectPlayer(pid) {
+      const host = document.getElementById(`clinician-player-detail-host`);
+      const p = appState.players[pid];
+      if (!host || !p) return;
+      selectedDetailPlayerId = pid;
+      host.classList.remove(`hidden`);
+
+      const refs = p.reflections || {};
+      const rows = [];
+      STAGES.forEach((s, idx) => {
+        s.reflections.forEach(f => {
+          const val = refs[f.key];
+          const formatted = Array.isArray(val) ? val.join(`, `) : String(val || ``);
+          rows.push(`<tr>
+            <td><strong>T${idx + 1}</strong> · ${escapeHtml(f.label)}</td>
+            <td>${formatted ? escapeHtml(formatted) : `<span style="color:var(--on-surface-variant);">—</span>`}</td>
+          </tr>`);
+        });
+      });
+
+      host.innerHTML = `<div style="display:grid; gap:var(--space-sm); margin-top:var(--space-sm);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <h4>Risposte di ${escapeHtml(p.name)}</h4>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeInspectPlayer()">Nascondi dettaglio</button>
+        </div>
+        <div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Domanda / Riflessione</th><th>Risposta</th></tr></thead>
+          <tbody>${rows.join(``)}</tbody>
+        </table></div>
+      </div>`;
+    }
+
+    function closeInspectPlayer() {
+      selectedDetailPlayerId = null;
+      const host = document.getElementById(`clinician-player-detail-host`);
+      if (host) {
+        host.classList.add(`hidden`);
+        host.innerHTML = ``;
+      }
+    }
+
+    async function deletePlayerInline(btn, pid) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Conferma elimina`;
+        return;
+      }
+      delete appState.players[pid];
+      if (appState.activePlayerId === pid) {
+        appState.activePlayerId = null;
+      }
+      if (selectedDetailPlayerId === pid) {
+        selectedDetailPlayerId = null;
+        closeInspectPlayer();
+      }
+      await persistState();
+      renderAll();
+      renderClinicianDashboard();
+    }
+
+    /* ================= EXCEL MATRIX (Nomi sulle colonne, Domande sulle righe) ================= */
+    function buildChapter7Matrix() {
+      const playerKeys = Object.keys(appState.players);
+      const players = playerKeys.map(k => appState.players[k]);
+      const headers = [`Domanda / Riflessione`].concat(players.map(p => p.name));
+      const rows = [];
+
+      rows.push([`Tappe completate (su ${STAGES.length})`].concat(players.map(p => {
+        const done = Array.isArray(p.completedStages) ? p.completedStages.length : 0;
+        return `${done}/${STAGES.length}`;
+      })));
+
+      rows.push([`Ultimo aggiornamento`].concat(players.map(p => {
+        return p.updatedAt ? new Date(p.updatedAt).toLocaleString(`it-IT`) : ``;
+      })));
+
+      STAGES.forEach((stage, sIdx) => {
+        rows.push([`Tappa ${sIdx + 1} (${stage.title}) — Errori esplorati prima di Flexible Mind`].concat(players.map(p => {
+          const wrongs = (p.triedWrongByStage && p.triedWrongByStage[stage.id]) || [];
+          return wrongs.map(cid => {
+            const c = stage.choices.find(x => x.id === cid);
+            return c ? c.mindLabel : cid;
+          }).join(`; `) || `Nessuno`;
+        })));
+
+        stage.reflections.forEach(field => {
+          rows.push([`T${sIdx + 1} — ${field.label}`].concat(players.map(p => {
+            const val = p.reflections ? p.reflections[field.key] : ``;
+            return Array.isArray(val) ? val.join(`, `) : String(val || ``);
+          })));
+        });
+      });
+
+      return { sheetName: `Capitolo 7`, headers, rows };
+    }
+
+    function xmlEscape(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&apos;`);
+    }
+
+    function colIndexToLetter(colIdx) {
+      let s = ``;
+      let n = colIdx + 1;
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        s = String.fromCharCode(65 + rem) + s;
+        n = Math.floor((n - 1) / 26);
+      }
+      return s;
+    }
+
+    function makeCrc32Table() {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[i] = c >>> 0;
+      }
+      return table;
+    }
+    const CRC32_TABLE = makeCrc32Table();
+
+    function crc32(bytes) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipUint8Array(files) {
+      const encoder = new TextEncoder();
+      const localChunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      files.forEach(file => {
+        const nameBytes = encoder.encode(file.name);
+        const dataBytes = encoder.encode(file.content);
+        const crc = crc32(dataBytes);
+
+        // Local file header (30 bytes + name)
+        const lh = new ArrayBuffer(30 + nameBytes.length);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8 flag
+        lv.setUint16(8, 0, true); // STORE
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        new Uint8Array(lh, 30).set(nameBytes);
+
+        // Central directory header (46 bytes + name)
+        const ch = new ArrayBuffer(46 + nameBytes.length);
+        const cv = new DataView(ch);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        new Uint8Array(ch, 46).set(nameBytes);
+
+        localChunks.push(new Uint8Array(lh), dataBytes);
+        centralChunks.push(new Uint8Array(ch));
+        offset += 30 + nameBytes.length + dataBytes.length;
+      });
+
+      const centralSize = centralChunks.reduce((acc, c) => acc + c.length, 0);
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const totalLen = offset + centralSize + 22;
+      const out = new Uint8Array(totalLen);
+      let pos = 0;
+      localChunks.forEach(c => { out.set(c, pos); pos += c.length; });
+      centralChunks.forEach(c => { out.set(c, pos); pos += c.length; });
+      out.set(new Uint8Array(eocd), pos);
+      return out;
+    }
+
+    function exportToExcelXlsx() {
+      const msg = document.getElementById(`export-status-msg`);
+      const playerKeys = Object.keys(appState.players);
+      if (playerKeys.length === 0) {
+        if (msg) msg.innerHTML = `<span class="status-msg is-warn">Nessun partecipante registrato da esportare.</span>`;
+        return;
+      }
+
+      const matrix = buildChapter7Matrix();
+      const allRows = [matrix.headers].concat(matrix.rows);
+
+      const rowsXml = allRows.map((row, rIdx) => {
+        const rNum = rIdx + 1;
+        const cellsXml = row.map((cell, cIdx) => {
+          const ref = `${colIndexToLetter(cIdx)}${rNum}`;
+          const styleAttr = rIdx === 0 ? ` s="1"` : ``;
+          return `<c r="${ref}" t="inlineStr"${styleAttr}><is><t xml:space="preserve">${xmlEscape(cell)}</t></is></c>`;
+        }).join(``);
+        return `<row r="${rNum}">${cellsXml}</row>`;
+      }).join(``);
+
+      const colWidthsXml = matrix.headers.map((_, cIdx) => {
+        const w = cIdx === 0 ? 52 : 28;
+        return `<col min="${cIdx + 1}" max="${cIdx + 1}" width="${w}" customWidth="1"/>`;
+      }).join(``);
+
+      const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+        + `<cols>${colWidthsXml}</cols>`
+        + `<sheetData>${rowsXml}</sheetData>`
+        + `</worksheet>`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">`
+        + `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>`
+        + `<Default Extension="xml" ContentType="application/xml"/>`
+        + `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>`
+        + `<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
+        + `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>`
+        + `</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`
+        + `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>`
+        + `</Relationships>`;
+
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`
+        + `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>`
+        + `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`
+        + `</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
+        + `<sheets><sheet name="${xmlEscape(matrix.sheetName)}" sheetId="1" r:id="rId1"/></sheets>`
+        + `</workbook>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+        + `<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>`
+        + `<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD8EFE0"/></patternFill></fill></fills>`
+        + `<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>`
+        + `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>`
+        + `<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="1" fillId="1" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs>`
+        + `</styleSheet>`;
+
+      const zipBytes = buildZipUint8Array([
+        { name: `[Content_Types].xml`, content: contentTypesXml },
+        { name: `_rels/.rels`, content: rootRelsXml },
+        { name: `xl/workbook.xml`, content: workbookXml },
+        { name: `xl/_rels/workbook.xml.rels`, content: workbookRelsXml },
+        { name: `xl/styles.xml`, content: stylesXml },
+        { name: `xl/worksheets/sheet1.xml`, content: sheetXml }
+      ]);
+
+      const blob = new Blob([zipBytes], {
+        type: `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `RO-DBT_Capitolo7_Risposte.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      if (msg) {
+        msg.innerHTML = `<span class="status-msg is-ok">File Excel (.xlsx) con scheda “Capitolo 7” generato e scaricato.</span>`;
+      }
+    }
+
+    function exportToCsvFallback() {
+      const msg = document.getElementById(`export-status-msg`);
+      const playerKeys = Object.keys(appState.players);
+      if (playerKeys.length === 0) {
+        if (msg) msg.innerHTML = `<span class="status-msg is-warn">Nessun partecipante registrato da esportare.</span>`;
+        return;
+      }
+      const matrix = buildChapter7Matrix();
+      const allRows = [matrix.headers].concat(matrix.rows);
+      const csv = `\uFEFF` + allRows.map(row => row.map(cell => {
+        const s = String(cell || ``).replace(/"/g, `""`);
+        return `"${s}"`;
+      }).join(`;`)).join(`\r\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `RO-DBT_Capitolo7_Risposte.csv`
+        });
+      } else {
+        const blob = new Blob([csv], { type: `text/csv;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `RO-DBT_Capitolo7_Risposte.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+      if (msg) {
+        msg.innerHTML = `<span class="status-msg is-ok">File CSV esportato con nomi sulle colonne e domande sulle righe.</span>`;
+      }
+    }
+
+    async function saveGasUrl() {
+      const inp = document.getElementById(`gas-url-input`);
+      const msg = document.getElementById(`gas-status-msg`);
+      if (!inp || !msg) return;
+      const val = inp.value.trim();
+      appState.gasUrl = val;
+      await persistState();
+      msg.innerHTML = val
+        ? `<span class="status-msg is-ok">URL Google Apps Script salvato.</span>`
+        : `<span class="status-msg is-warn">URL rimosso.</span>`;
+    }
+
+    async function sendDataToGas() {
+      const inp = document.getElementById(`gas-url-input`);
+      const msg = document.getElementById(`gas-status-msg`);
+      if (!inp || !msg) return;
+      let endpoint = inp.value.trim();
+      if (!endpoint) {
+        msg.innerHTML = `<span class="status-msg is-err">Inserisci prima l'URL della Web App Google Apps Script.</span>`;
+        return;
+      }
+      if (!endpoint.startsWith(`https://`) && !endpoint.startsWith(`http://`)) {
+        endpoint = `https://` + endpoint;
+      }
+      appState.gasUrl = endpoint;
+      await persistState();
+
+      const playerKeys = Object.keys(appState.players);
+      if (playerKeys.length === 0) {
+        msg.innerHTML = `<span class="status-msg is-warn">Non ci sono risposte salvate da inviare.</span>`;
+        return;
+      }
+
+      const matrix = buildChapter7Matrix();
+      const payload = JSON.stringify({
+        sheetName: matrix.sheetName,
+        exportedAt: new Date().toISOString(),
+        headers: matrix.headers,
+        rows: matrix.rows
+      });
+
+      msg.innerHTML = `<span class="status-msg is-warn">Invio in corso…</span>`;
+      try {
+        const res = await fetch(endpoint, {
+          method: `POST`,
+          headers: { 'Content-Type': `text/plain;charset=utf-8` },
+          body: payload
+        });
+        if (res.ok) {
+          msg.innerHTML = `<span class="status-msg is-ok">Risposte inviate online con successo alla scheda “Capitolo 7”.</span>`;
+        } else {
+          msg.innerHTML = `<span class="status-msg is-err">Il server ha risposto con stato ${res.status}. Verifica i permessi della Web App (“Chiunque”).</span>`;
+        }
+      } catch (err) {
+        try {
+          await fetch(endpoint, {
+            method: `POST`,
+            mode: `no-cors`,
+            headers: { 'Content-Type': `text/plain;charset=utf-8` },
+            body: payload
+          });
+          msg.innerHTML = `<span class="status-msg is-ok">Richiesta inviata in modalità no-cors. Controlla il Foglio Google (“Capitolo 7”) per verificare l'arrivo dei dati.</span>`;
+        } catch (err2) {
+          msg.innerHTML = `<span class="status-msg is-err">Impossibile completare l'invio online dal browser corrente (possibile restrizione di rete o URL non valido). Puoi comunque usare “Esporta in Excel (.xlsx)”.</span>`;
+        }
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

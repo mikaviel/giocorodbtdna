@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>RO-DBT Livello 9 — Confronto Sociale, Invidia, Amarezza e Giudizi Severi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f9e1e0;
+      --on-error-container: #7a1c1b;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Shared tokens */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.03rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-md) var(--space-2xl);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.18;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      display: block;
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    /* Top Header Navigation */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-link-home {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-link-home:hover {
+      background: var(--surface-container-high);
+    }
+
+    .chapter-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .player-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 0.625rem 1.125rem;
+      border-radius: var(--rounded);
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-ochre:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-danger[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Canopy Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h2,
+    .card.is-leaf-highlight h3 {
+      color: var(--on-primary-container);
+    }
+
+    /* Almanac Cycle Strip (9 Stages) */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+    .season-cell:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Forms & Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .input-row .field-group {
+      flex: 1 1 220px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    textarea {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: 0.75rem 0.9rem;
+      width: 100%;
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="url"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-glow);
+    }
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Comic Frame */
+    .comic-stage-wrap {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .comic-panel-box {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .comic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+
+    .comic-caption {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Choice Cards */
+    .choices-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      line-height: 1.45;
+      box-shadow: var(--shadow-soft);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(-1px);
+    }
+    .choice-btn.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .choice-btn.is-explored-wrong {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      opacity: 0.82;
+    }
+
+    .choice-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .choice-btn.is-correct .choice-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Psychoeducational Insight Box */
+    .psycho-box {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border-left: 4px solid var(--tertiary);
+      display: grid;
+      gap: var(--space-sm);
+      animation: fadeUp var(--dur-short) var(--ease-out) both;
+    }
+    .psycho-box h3 {
+      color: var(--on-tertiary-container);
+    }
+
+    .success-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 4px solid var(--primary);
+      display: grid;
+      gap: var(--space-xs);
+      animation: fadeUp var(--dur-short) var(--ease-out) both;
+    }
+    .success-box h3 {
+      color: var(--on-primary-container);
+    }
+
+    /* Reflection Box */
+    .reflection-section {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeUp var(--dur-short) var(--ease-out) both;
+    }
+
+    /* Tension 1-5 Selector (Worksheet 9.8) */
+    .tension-scale {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tension-btn {
+      flex: 1 1 52px;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--border-soft);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .tension-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Saved Player Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .player-card {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Inline status / feedback messages */
+    .inline-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .inline-msg.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .inline-msg.is-ok {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .inline-msg.is-warn {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Clinician KPIs & Table */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+    }
+    .kpi-caption {
+      font-size: 0.82rem;
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+    }
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    table.matrix-table thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      white-space: nowrap;
+    }
+    table.matrix-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      min-width: 170px;
+      max-width: 280px;
+      color: var(--on-surface);
+    }
+    table.matrix-table tbody td:first-child {
+      font-weight: 700;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      min-width: 220px;
+    }
+
+    /* Code block for Apps Script */
+    details.script-guide {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+    details.script-guide summary {
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    pre.code-block {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: var(--space-sm) 0;
+    }
+
+    .stage-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .card, .reflection-section, .psycho-box {
+        padding: var(--space-md);
+      }
+      .topbar {
+        padding: var(--space-sm);
+      }
+      .stage-footer-actions button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Static Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="index.html" class="nav-link-home" aria-label="Torna al menu principale">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m12 19-7-7 7-7"></path>
+          </svg>
+          Menu Principale
+        </a>
+        <span class="chapter-badge">RO-DBT · LIVELLO 9</span>
+      </div>
+      <div class="topbar-right">
+        <div id="top-player-pill" class="player-pill hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="top-player-name"></span>
+        </div>
+        <button type="button" id="btn-switch-player" class="btn-secondary hidden" onclick="showLobby()">
+          Cambia Giocatore
+        </button>
+        <button type="button" id="btn-open-clinician" class="btn-ochre" onclick="openClinicianView()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Area Clinico
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: MULTI-PLAYER NON-CONCURRENT LOBBY -->
+    <main id="view-lobby">
+      <section class="card is-interactive">
+        <span class="kicker">Capitolo 9 · Percorso Terapeutico Interattivo</span>
+        <h1 style="margin-top: var(--space-xs);">Confronto Sociale, Invidia, Amarezza e Giudizi Severi</h1>
+        <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">
+          Benvenuto o benvenuta nel Livello 9 del percorso RO-DBT. Attraverso 9 tappe a fumetti allenerai la <strong>Mente Flessibile</strong> per trasformare l'invidia in guida ai tuoi valori, sciogliere l'amarezza e i giudizi severi, dare il beneficio del dubbio e praticare il perdono.
+        </p>
+
+        <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--border-soft);">
+          <div class="input-row">
+            <div class="field-group">
+              <label for="input-player-code" class="field-label">Inserisci il tuo Nome o Codice Giocatore</label>
+              <input type="text" id="input-player-code" placeholder="Es. Giulia R. oppure PZ-014" autocomplete="off" onkeydown="if(event.key==='Enter') startOrResumePlayer()">
+            </div>
+            <button type="button" class="btn-primary" onclick="startOrResumePlayer()">
+              Inizia / Riprendi Tappa
+            </button>
+          </div>
+          <p class="field-hint" style="margin-top: var(--space-xs);">
+            Ogni giocatore ha il proprio salvataggio indipendente su questo dispositivo. Puoi uscire e riprendere in un secondo momento inserendo lo stesso nome o codice.
+          </p>
+          <div id="lobby-message" class="inline-msg is-error hidden" style="margin-top: var(--space-sm);"></div>
+        </div>
+      </section>
+
+      <section id="saved-players-section" class="card hidden" style="margin-top: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker">Modalità Multi-Giocatore Non Contemporanea</span>
+            <h2>Profili salvati su questo dispositivo</h2>
+          </div>
+          <span class="mono-label">Seleziona un profilo per continuare</span>
+        </div>
+        <div id="saved-players-list" class="card-grid"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: STAGE-BY-STAGE GAME -->
+    <section id="view-game" class="hidden" aria-live="polite">
+      <!-- Almanac Step Strip (Canopy Defining Treatment) -->
+      <div class="season-strip" role="navigation" aria-label="Mappa delle 9 tappe del Capitolo 9">
+        <span id="progress-strip-label" class="mono-label">Tappe Capitolo 9 · 0/9 completate</span>
+        <div id="progress-strip-cells" class="season-cells"></div>
+      </div>
+
+      <!-- Active Stage Content -->
+      <div id="stage-container" style="margin-top: var(--space-md);"></div>
+    </section>
+
+    <!-- VIEW 3: LEVEL 9 COMPLETION SUMMARY -->
+    <section id="view-summary" class="hidden">
+      <div class="card is-leaf-highlight">
+        <span class="kicker" style="color: var(--on-primary-container);">Livello 9 Completato</span>
+        <h2 style="margin-top: var(--space-xs);">Ottimo lavoro, <span id="summary-player-name"></span></h2>
+        <p style="margin-top: var(--space-sm);">
+          Hai attraversato tutte le 9 tappe del Capitolo 9 RO-DBT, esercitando l'apertura sociale al posto del confronto distruttivo, del ritiro e dell'amarezza.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg);">
+          <button type="button" class="btn-primary" onclick="backToStagesFromSummary()">
+            Rivedi le Tappe
+          </button>
+          <button type="button" class="btn-secondary" onclick="downloadPersonalSummary()">
+            Scarica le mie Riflessioni (.txt)
+          </button>
+          <a href="index.html" class="nav-link-home">
+            Torna al Menu Principale
+          </a>
+        </div>
+      </div>
+
+      <div id="summary-stats-grid" class="kpi-grid" style="margin-top: var(--space-lg);"></div>
+
+      <section class="card" style="margin-top: var(--space-lg);">
+        <span class="kicker">Diario del Livello 9</span>
+        <h2 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Riepilogo delle tue riflessioni personali</h2>
+        <div id="summary-reflections-list" style="display: grid; gap: var(--space-md);"></div>
+      </section>
+    </section>
+
+    <!-- VIEW 4: CLINICIAN AREA (PIN 1234) -->
+    <section id="view-clinician" class="hidden">
+      <!-- PIN Lock -->
+      <div id="clinician-lock-panel" class="card is-interactive">
+        <span class="kicker">Accesso Riservato</span>
+        <h2 style="margin-top: var(--space-xs);">Area Clinico — Capitolo 9</h2>
+        <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+          Inserisci il PIN clinico per visualizzare la matrice delle risposte di tutti i pazienti, esportare il file Excel (.xlsx) o inviare i dati a Google Sheets.
+        </p>
+        <div class="input-row" style="margin-top: var(--space-md); max-width: 440px;">
+          <div class="field-group">
+            <label for="input-clinician-pin" class="field-label">PIN Clinico</label>
+            <input type="password" id="input-clinician-pin" inputmode="numeric" maxlength="8" placeholder="Inserisci PIN (1234)" onkeydown="if(event.key==='Enter') verifyClinicianPin()">
+          </div>
+          <button type="button" class="btn-primary" onclick="verifyClinicianPin()">Sblocca Area</button>
+        </div>
+        <div id="pin-error-msg" class="inline-msg is-error hidden" style="margin-top: var(--space-sm);"></div>
+        <div style="margin-top: var(--space-md);">
+          <button type="button" class="btn-secondary" onclick="exitClinicianView()">Torna al Gioco</button>
+        </div>
+      </div>
+
+      <!-- Clinician Dashboard -->
+      <div id="clinician-dashboard-panel" class="hidden" style="display: grid; gap: var(--space-lg);">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <div>
+              <span class="kicker">Dashboard Clinica · RO-DBT</span>
+              <h2>Report Capitolo 9 e Esportazione Dati</h2>
+            </div>
+            <button type="button" class="btn-secondary" onclick="exitClinicianView()">Chiudi Area Clinico</button>
+          </div>
+
+          <div class="kpi-grid" style="margin-top: var(--space-lg);">
+            <div class="kpi-card">
+              <span class="mono-label">Giocatori Registrati</span>
+              <div id="clinician-kpi-players" class="kpi-value">0</div>
+              <span class="kpi-caption">Profili salvati</span>
+            </div>
+            <div class="kpi-card">
+              <span class="mono-label">Tappe Completate</span>
+              <div id="clinician-kpi-completed" class="kpi-value">0</div>
+              <span class="kpi-caption">Totale tappe concluse</span>
+            </div>
+            <div class="kpi-card">
+              <span class="mono-label">Precisione 1° Tentativo</span>
+              <div id="clinician-kpi-first-try" class="kpi-value">—</div>
+              <span class="kpi-caption">Scelte immediate corrette</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export .xlsx & CSV -->
+        <div class="card">
+          <span class="kicker">Esportazione Strutturata</span>
+          <h3 style="margin-top: var(--space-xs);">Foglio Excel "Capitolo 9" (Nomi in ascissa · Risposte in ordinata)</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            Il file <code>.xlsx</code> generato contiene il foglio denominato <strong>Capitolo 9</strong> con i nomi/codici dei pazienti lungo le colonne (ascissa) e tutte le domande, esiti e riflessioni lungo le righe (ordinata).
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn-primary" onclick="exportToXlsx()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
+              Esporta Excel (.xlsx)
+            </button>
+            <button type="button" class="btn-secondary" onclick="exportToCsv()">
+              Scarica CSV (Alternativa)
+            </button>
+          </div>
+          <div id="clinician-export-msg" class="inline-msg is-ok hidden" style="margin-top: var(--space-sm);"></div>
+        </div>
+
+        <!-- Google Sheets via Apps Script -->
+        <div class="card">
+          <span class="kicker">Sincronizzazione Cloud</span>
+          <h3 style="margin-top: var(--space-xs);">Invio a Google Sheets via Apps Script</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+            Incolla l'URL della tua Web App Google Apps Script per inviare automaticamente la matrice del foglio <strong>Capitolo 9</strong> nel tuo Google Sheet clinico.
+          </p>
+          <div class="input-row" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label for="input-apps-script-url" class="field-label">URL Web App Google Apps Script</label>
+              <input type="url" id="input-apps-script-url" placeholder="https://script.google.com/macros/s/.../exec" oninput="saveAppsScriptUrl(this.value)">
+            </div>
+            <button type="button" class="btn-primary" onclick="sendToGoogleSheets()">
+              Invia a Google Sheets
+            </button>
+          </div>
+          <div id="apps-script-status" class="inline-msg hidden" style="margin-top: var(--space-sm);"></div>
+
+          <details class="script-guide" style="margin-top: var(--space-md);">
+            <summary>Mostra codice Google Apps Script (Code.gs) per il foglio "Capitolo 9"</summary>
+            <pre id="apps-script-code-pre" class="code-block">function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetName = data.sheetName || 'Capitolo 9';
+  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+  sheet.clear();
+  if (data.headers &amp;&amp; data.headers.length) {
+    sheet.appendRow(data.headers);
+    sheet.getRange(1, 1, 1, data.headers.length).setFontWeight('bold');
+  }
+  if (data.rows &amp;&amp; data.rows.length) {
+    sheet.getRange(2, 1, data.rows.length, data.rows[0].length).setValues(data.rows);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            <button type="button" id="btn-copy-script" class="btn-secondary" onclick="copyAppsScriptCode()">
+              Copia Codice Apps Script
+            </button>
+          </details>
+        </div>
+
+        <!-- Matrix Preview -->
+        <div class="card">
+          <span class="kicker">Anteprima Matrice</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Foglio "Capitolo 9" (Ascissa: Pazienti · Ordinata: Domande e Risposte)</h3>
+          <div id="clinician-matrix-wrap"></div>
+        </div>
+
+        <!-- Player Management & Reset -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="kicker">Gestione Archivi</span>
+              <h3>Eliminazione Profili</h3>
+            </div>
+            <button type="button" id="btn-reset-all-data" class="btn-danger" data-armed="false" onclick="resetAllData(this)">
+              Cancella Tutti i Dati
+            </button>
+          </div>
+          <div id="clinician-players-manage" class="card-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="text-align: center; color: var(--on-surface-variant); font-size: 0.82rem; padding-top: var(--space-sm);">
+      Basato sul protocollo clinico <em>The Radically Open DBT Workbook for Eating Disorders</em> (Capitolo 9 e Schede 9.7–9.8, Hall, Astrachan-Fletcher &amp; Simic).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CLINICIAN_PIN = '1234';
+
+    const STAGES = [
+      {
+        id: 1,
+        shortLabel: `T1`,
+        subtopic: `Confronto Sociale · Invidia Distruttiva vs Utile`,
+        title: `Quando il confronto ti fa sentire "meno"`,
+        caption: `Sofia guarda sullo smartphone una foto della compagna Elena a una festa. Sente subito una stretta allo stomaco: "Perché lei è così serena e io no? Devo saltare la merenda."`,
+        svgLabel: `Fumetto a due riquadri: Sofia guarda una foto sui social e pensa con invidia che Elena sia più felice di lei.`,
+        svg: `<svg class="comic-svg" viewBox="0 0 480 250" role="img" aria-label="Fumetto Tappa 1: Sofia confronta se stessa con una foto sui social di Elena">
+          <rect x="6" y="6" width="228" height="238" rx="10" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <rect x="246" y="6" width="228" height="238" rx="10" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Panel 1: Phone showing photo -->
+          <rect x="52" y="28" width="136" height="192" rx="14" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <rect x="64" y="46" width="112" height="118" rx="6" fill="var(--primary-container)"/>
+          <circle cx="96" cy="92" r="16" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M89 94 Q96 101 103 94" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="142" cy="96" r="15" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M135 98 Q142 105 149 98" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M74 164 Q96 122 118 164" fill="var(--primary)" opacity="0.85"/>
+          <path d="M120 164 Q142 126 164 164" fill="var(--data-4)" opacity="0.85"/>
+          <text x="120" y="192" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">Elena · 42 like</text>
+          <!-- Panel 2: Sofia slumped -->
+          <ellipse cx="360" cy="186" rx="46" ry="38" fill="var(--data-4)" opacity="0.25"/>
+          <path d="M322 224 C322 175 398 175 398 224" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="360" cy="144" r="24" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M342 132 Q360 112 378 132" fill="var(--on-surface)"/>
+          <path d="M350 144 L356 146 M364 146 L370 144" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M353 156 Q360 151 367 156" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Thought bubble -->
+          <rect x="260" y="18" width="200" height="74" rx="16" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="352" cy="102" r="5" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="356" cy="113" r="3.5" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="360" y="45" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--on-tertiary-container)">Perché lei è felice</text>
+          <text x="360" y="65" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--on-tertiary-container)">e io no? Salto la</text>
+          <text x="360" y="83" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--on-tertiary-container)">merenda oggi.</text>
+        </svg>`,
+        correctIndex: 1,
+        options: [
+          {
+            text: `Ha ragione a sentirsi inferiore: usare regole alimentari più rigide la aiuterà a diventare sicura come Elena.`,
+            isCorrect: false,
+            feedbackTitle: `Invidia distruttiva rivolta verso sé`,
+            feedbackBody: `Quando il confronto sociale ti spinge a punire il tuo corpo o a restringere il cibo, stai cadendo nell'<strong>invidia distruttiva verso te stesso/a</strong>. Nella RO-DBT questo rinforza il sistema di minaccia e il disturbo alimentare, allontanandoti dalla vera libertà che vorresti vivere.`
+          },
+          {
+            text: `Riconoscere l'invidia come un segnale utile dei propri valori (connessione e spontaneità) e fare un piccolo passo verso di essi, senza punirsi.`,
+            isCorrect: true,
+            feedbackTitle: `Invidia Utile e Orientamento ai Valori`,
+            feedbackBody: `Esatto! In RO-DBT l'<strong>invidia utile</strong> trasforma il confronto in una bussola: invece di svalutare te o l'altro, ascolta ciò che desideri coltivare nella tua vita (legami, leggerezza, presenza) e scegli un passo concreto coerente con i tuoi valori.`
+          },
+          {
+            text: `Convincersi che Elena in realtà sia superficiale e che quella foto sui social sia sicuramente falsa.`,
+            isCorrect: false,
+            feedbackTitle: `Invidia distruttiva rivolta verso l'altro`,
+            feedbackBody: `Sminuire Elena ("è superficiale, è tutto finto") può dare un sollievo momentaneo, ma è una forma di <strong>invidia distruttiva</strong> che alimenta amarezza e chiusura sociale. Non ti aiuta a capire cosa conta davvero per il tuo benessere.`
+          }
+        ],
+        reflections: [
+          `In quali momenti recenti (es. sui social o tra coetanei) il confronto sociale ti ha fatto sentire "meno" o in competizione?`,
+          `Dietro l'ultima volta che hai provato invidia, quale valore o desiderio personale importante si nascondeva?`
+        ]
+      },
+      {
+        id: 2,
+        shortLabel: `T2`,
+        subtopic: `Going Opposite · Invidia Rabbiosa`,
+        title: `Quando il successo altrui fa salire la rabbia`,
+        caption: `Nel gruppo studio, Luca annuncia entusiasta di aver ottenuto il tirocinio che desiderava anche Matteo. Matteo stringe i pugni sotto il tavolo: "È solo stato raccomandato, non se lo merita."`,
+        svg: `<svg class="comic-svg" viewBox="0 0 480 250" role="img" aria-label="Fumetto Tappa 2: Luca esulta per il tirocinio mentre Matteo reagisce con invidia rabbiosa">
+          <rect x="6" y="6" width="228" height="238" rx="10" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <rect x="246" y="6" width="228" height="238" rx="10" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Panel 1: Luca excited -->
+          <path d="M78 224 C78 168 162 168 162 224" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="120" cy="142" r="24" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="112" cy="138" r="2.5" fill="var(--on-surface)"/>
+          <circle cx="128" cy="138" r="2.5" fill="var(--on-surface)"/>
+          <path d="M110 150 Q120 160 130 150" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="150" y="138" width="44" height="32" rx="4" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" transform="rotate(-10 172 154)"/>
+          <rect x="30" y="22" width="180" height="58" rx="14" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="120" y="47" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--on-surface)">Mi hanno preso</text>
+          <text x="120" y="67" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--primary)">al tirocinio!</text>
+          <!-- Panel 2: Matteo angry envy -->
+          <path d="M318 224 C318 172 402 172 402 224" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="360" cy="146" r="24" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M346 135 L356 141 M374 135 L364 141" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="350" y1="158" x2="370" y2="158" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Jagged bubble -->
+          <polygon points="262,22 458,22 458,86 385,86 368,108 360,86 262,86" fill="var(--error-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="360" y="49" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--on-error-container)">Non è giusto! È solo</text>
+          <text x="360" y="70" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--on-error-container)">stato raccomandato.</text>
+        </svg>`,
+        correctIndex: 2,
+        options: [
+          {
+            text: `Rispondere con una battuta sarcastica: "Beato te che hai avuto fortuna, certi posti li danno a caso."`,
+            isCorrect: false,
+            feedbackTitle: `Sarcasmo e chiusura nell'invidia rabbiosa`,
+            feedbackBody: `Il sarcasmo e la svalutazione mascherata sono segnali sociali ostili tipici dell'<strong>invidia rabbiosa</strong>. Proteggono temporaneamente l'orgoglio ma danneggiano la fiducia con Luca e ti lasciano più solo.`
+          },
+          {
+            text: `Restare in silenzio glaciale, cambiare subito discorso o alzarsi dal tavolo senza congratularsi.`,
+            isCorrect: false,
+            feedbackTitle: `Silenzio punitivo e ritiro`,
+            feedbackBody: `Trattenere la rabbia dietro un muro di gelo invia comunque un segnale di chiusura e distanza. In RO-DBT, reprimere rigidamente l'emozione mantiene alta la tensione fisiologica e spezza la connessione.`
+          },
+          {
+            text: `Attivare la sicurezza sociale (rilassare mascella e spalle), accogliere la propria delusione e fare a Luca complimenti sinceri.`,
+            isCorrect: true,
+            feedbackTitle: `Going Opposite all'Invidia Rabbiosa`,
+            feedbackBody: `Ottima scelta! Il <strong>Going Opposite all'invidia rabbiosa</strong> consiste nell'ammorbidire il corpo, riconoscere dentro di sé la delusione senza scaricarla fuori, e praticare generosità celebrando apertamente il successo dell'altro.`
+          }
+        ],
+        reflections: [
+          `Come riconosci nel tuo corpo e nel tuo tono di voce l'invidia rabbiosa (es. mascella tesa, sarcasmo, frecciatine)?`,
+          `Quale piccolo gesto di Going Opposite (es. un complimento genuino o un gesto generoso) vuoi provare la prossima volta che qualcuno raggiunge un obiettivo?`
+        ]
+      },
+      {
+        id: 3,
+        shortLabel: `T3`,
+        subtopic: `Going Opposite · Invidia Vergognosa`,
+        title: `Nascondersi quando ci si sente "difettosi"`,
+        caption: `A mensa i compagni raccontano progetti e vacanze. Chiara abbassa la testa sul vassoio e incrocia le braccia: "Sono così inadeguata rispetto a loro. Meglio sparire e non dire niente."`,
+        svg: `<svg class="comic-svg" viewBox="0 0 480 250" role="img" aria-label="Fumetto Tappa 3: Chiara si chiude in disparte con invidia vergognosa mentre i compagni parlano">
+          <rect x="6" y="6" width="468" height="238" rx="10" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Peers talking on right -->
+          <rect x="260" y="24" width="194" height="62" rx="16" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="357" y="51" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">"Che bello il viaggio!"</text>
+          <text x="357" y="70" text-anchor="middle" font-family="var(--font-body)" font-size="14" fill="var(--on-surface-variant)">"E tu che fai ad agosto?"</text>
+          <path d="M292 224 C292 172 356 172 356 224" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="324" cy="148" r="21" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M316 152 Q324 159 332 152" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M372 224 C372 172 436 172 436 224" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="404" cy="148" r="21" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M396 152 Q404 159 412 152" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Chiara shrinking on left -->
+          <path d="M54 226 C54 182 134 182 134 226" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="94" cy="164" r="22" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M84 166 L90 169 M98 169 L104 166" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M88 177 Q94 173 100 177" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <rect x="24" y="24" width="192" height="68" rx="16" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="120" y="51" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-tertiary-container)">Non valgo quanto loro.</text>
+          <text x="120" y="72" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-tertiary-container)">Meglio sparire...</text>
+        </svg>`,
+        correctIndex: 0,
+        options: [
+          {
+            text: `Raddrizzare le spalle, alzare lo sguardo, fare un respiro lento e condividere con curiosità un proprio pensiero o ammirazione.`,
+            isCorrect: true,
+            feedbackTitle: `Going Opposite all'Invidia Vergognosa`,
+            feedbackBody: `Bravissimo/a! L'<strong>invidia vergognosa</strong> spinge a nascondersi, curvarsi e tacere. Il Going Opposite richiede di aprire la postura (sicurezza sociale), mantenere il contatto visivo e partecipare apertamente invece di rendersi invisibili.`
+          },
+          {
+            text: `Alzarsi inventando una scusa e chiudersi in bagno fino alla fine della pausa per non farsi vedere a disagio.`,
+            isCorrect: false,
+            feedbackTitle: `Fuga e conferma della vergogna`,
+            feedbackBody: `Scappare conferma al cervello che c'è qualcosa di sbagliato da nascondere. Isolarti proprio quando vorresti appartenere al gruppo aumenta il senso di solitudine e vulnerabilità verso i sintomi alimentari.`
+          },
+          {
+            text: `Ridere forzatamente di sé dicendo "Tanto io sono la solita incapace", così gli altri non possono criticarla per primi.`,
+            isCorrect: false,
+            feedbackTitle: `Autosvalutazione difensiva`,
+            feedbackBody: `Sminuirsi preventivamente per evitare il giudizio non è apertura autentica: è un segnale sociale di sottomissione e vergogna che mette distanza tra te e gli altri e rafforza la convinzione di non valere.`
+          }
+        ],
+        reflections: [
+          `Quando provi vergogna nel confronto con i coetanei, qual è la prima cosa che vorresti nascondere o evitare?`,
+          `Quale segnale corporeo di apertura (sguardo, postura, parola) puoi provare la prossima volta al posto di "sparire"?`
+        ]
+      },
+      {
+        id: 4,
+        shortLabel: `T4`,
+        subtopic: `Amarezza e Commonalities Script · Scheda 9.7`,
+        title: `Sciogliere l'amarezza con ciò che ci accomuna`,
+        caption: `Dopo una giornata difficile, Marco aspetta il bus e osserva un ragazzo dall'aspetto molto diverso dal suo che ride al telefono: "Nessuno ha problemi veri come i miei. Sono tutti superficiali."`,
+        svg: `<svg class="comic-svg" viewBox="0 0 480 250" role="img" aria-label="Fumetto Tappa 4: Marco alla fermata del bus giudica con amarezza un passante diverso da lui">
+          <rect x="6" y="6" width="468" height="238" rx="10" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Bus stop sign -->
+          <line x1="240" y1="36" x2="240" y2="232" stroke="var(--outline)" stroke-width="4"/>
+          <circle cx="240" cy="40" r="16" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="240" y="45" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-primary)">BUS</text>
+          <!-- Marco bitter on bench left -->
+          <rect x="44" y="196" width="150" height="14" rx="4" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M84 196 C84 148 154 148 154 196" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="119" cy="126" r="22" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M108 122 L116 125 M122 125 L130 122" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M111 136 Q119 131 127 136" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="24" y="18" width="194" height="68" rx="14" fill="var(--error-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="121" y="44" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-error-container)">Nessuno capisce cosa</text>
+          <text x="121" y="64" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-error-container)">passo. Tutti superficiali.</text>
+          <!-- Passerby on right -->
+          <path d="M322 224 C322 162 396 162 396 224" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="359" cy="138" r="22" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M351 142 Q359 149 367 142" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <rect x="276" y="24" width="176" height="58" rx="14" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="364" y="48" text-anchor="middle" font-family="var(--font-body)" font-size="13.5" font-weight="700" fill="var(--on-primary-container)">Ponte umano:</text>
+          <text x="364" y="68" text-anchor="middle" font-family="var(--font-body)" font-size="13.5" fill="var(--on-primary-container)">Anche lui ha paure e sogni.</text>
+        </svg>`,
+        correctIndex: 2,
+        options: [
+          {
+            text: `Mettere le cuffie al massimo e confermarsi che "solo chi soffre come me può capire il mondo".`,
+            isCorrect: false,
+            feedbackTitle: `Il guscio dell'amarezza`,
+            feedbackBody: `L'amarezza nasce quando la sofferenza si trasforma in cinismo ("gli altri sono tutti superficiali"). Sembra proteggerti dalle delusioni, ma in realtà ti chiude fuori da ogni possibile sostegno umano.`
+          },
+          {
+            text: `Forzarsi a ripetere "Devo essere sempre felice e positivo, è vietato avere pensieri tristi".`,
+            isCorrect: false,
+            feedbackTitle: `Positività forzata`,
+            feedbackBody: `In RO-DBT non si nega la fatica con slogan ottimistici irreali. Riconosciamo il dolore con onestà, ma usiamo intenzionalmente strumenti di compassione per ricordare la nostra comune umanità.`
+          },
+          {
+            text: `Praticare il Commonalities Script (Scheda 9.7): "Anche lui, a modo suo, conosce la paura di non bastare e cerca connessione, proprio come me."`,
+            isCorrect: true,
+            feedbackTitle: `Commonalities Script e Compassione`,
+            feedbackBody: `Perfetto! Il <strong>Commonalities Script</strong> e le pratiche della Scheda 9.7 (cercare notizie di altruismo, aprirsi a chi veste o pensa diversamente da noi) sciolgono l'amarezza collegandoti all'umanità condivisa.`
+          }
+        ],
+        reflections: [
+          `Scrivi un tuo breve "Commonalities Script" per una persona da cui oggi ti senti distante o verso cui provi amarezza.`,
+          `Quale pratica della Scheda 9.7 (es. cercare notizie di altruismo, parlare con apertura a chi ha un'idea diversa) vuoi provare questa settimana?`
+        ]
+      },
+      {
+        id: 5,
+        shortLabel: `T5`,
+        subtopic: `Giudizi Severi · Scheda 9.8`,
+        title: `Gestire i giudizi severi e la tensione corporea`,
+        caption: `In casa il coinquilino ha dimenticato ancora di comprare il latte. Elena sente lo stomaco chiudersi e le spalle rigide (tensione 4/5): "È un egoista irresponsabile, devo fare tutto io!"`,
+        svg: `<svg class="comic-svg" viewBox="0 0 480 250" role="img" aria-label="Fumetto Tappa 5: Elena davanti al frigo prova tensione 4 su 5 e un giudizio severo">
+          <rect x="6" y="6" width="468" height="238" rx="10" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Fridge -->
+          <rect x="34" y="34" width="110" height="186" rx="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <line x1="34" y1="108" x2="144" y2="108" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="124" y="66" width="6" height="24" rx="2" fill="var(--outline)"/>
+          <rect x="124" y="130" width="6" height="32" rx="2" fill="var(--outline)"/>
+          <text x="89" y="76" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--tertiary)">LATTE: 0</text>
+          <!-- Elena tense -->
+          <path d="M236 224 C236 168 320 168 320 224" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="278" cy="144" r="24" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M264 134 L274 139 M292 134 L282 139" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="268" y1="156" x2="288" y2="156" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Tension Meter Badge -->
+          <rect x="346" y="128" width="112" height="58" rx="10" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="402" y="150" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-tertiary-container)">TENSIONE CORPO</text>
+          <text x="402" y="174" text-anchor="middle" font-family="var(--font-headline)" font-size="22" font-weight="700" fill="var(--tertiary)">4 / 5</text>
+          <!-- Speech/Thought -->
+          <rect x="176" y="20" width="276" height="72" rx="14" fill="var(--error-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="314" y="48" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--on-error-container)">"È un egoista irresponsabile!</text>
+          <text x="314" y="69" text-anchor="middle" font-family="var(--font-body)" font-size="15" font-weight="700" fill="var(--on-error-container)">Non ci si può fidare di nessuno!"</text>
+        </svg>`,
+        hasTensionScale: true,
+        correctIndex: 1,
+        options: [
+          {
+            text: `Sbattere lo sportello del frigo e dire con tono tagliente: "Ovviamente pensi solo a te stesso, come sempre!"`,
+            isCorrect: false,
+            feedbackTitle: `Segnalazione sociale guidata dal giudizio`,
+            feedbackBody: `Trasformare un giudizio severo ("egoista come sempre") in un attacco verbale mette l'altra persona sulla difensiva e allontana dai tuoi valori di rispetto e collaborazione.`
+          },
+          {
+            text: `Notare la tensione (4/5), etichettare il pensiero come "giudizio severo, non fatto", abbassare le spalle e parlarne con calma secondo i propri valori.`,
+            isCorrect: true,
+            feedbackTitle: `Gestione dei Giudizi Severi (Scheda 9.8)`,
+            feedbackBody: `Ottimo! La <strong>Scheda 9.8</strong> ci insegna a osservare la tensione corporea (1–5), riconoscere il giudizio severo senza obbedirgli e verificare se la nostra segnalazione sociale rispecchia davvero i nostri valori.`
+          },
+          {
+            text: `Non dire nulla ma tenere il broncio tutta la sera, lasciando che la tensione salga e si scarichi poi sul controllo del cibo.`,
+            isCorrect: false,
+            feedbackTitle: `Soppressione e segnale di gelo`,
+            feedbackBody: `Tenere il broncio mantiene alta la tensione corporea e comunica comunque ostilità silenziosa. Spesso l'ipercontrollo non espresso nelle relazioni ricade proprio sulle regole alimentari.`
+          }
+        ],
+        reflections: [
+          `Pensa a un tuo giudizio severo recente (verso te stesso/a o altri): qual era il pensiero esatto e quanta tensione corporea hai avvertito?`,
+          `Come hai segnalato socialmente quel giudizio (tono, postura, parole) e quanto era in linea con i tuoi valori?`
+        ]
+      },
+      {
+        id: 6,
+        shortLabel: `T6`,
+        subtopic: `Awareness Continuum`,
+        title: `Separare i fatti presenti dai giudizi della mente`,
+        caption: `Davanti allo specchio prima di uscire, Davide sente il cuore accelerare e la mente ripetere: "Ho mangiato troppo, si vede subito, tutti mi fisseranno."`,
+        svg: `<svg class="comic-svg" viewBox="0 0 480 250" role="img" aria-label="Fumetto Tappa 6: Davide davanti allo specchio pratica l Awareness Continuum">
+          <rect x="6" y="6" width="468" height="238" rx="10" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Mirror -->
+          <rect x="34" y="24" width="134" height="196" rx="64" fill="var(--background)" stroke="var(--on-surface)" stroke-width="3"/>
+          <path d="M62 218 C62 170 140 170 140 218" fill="var(--data-4)" opacity="0.5"/>
+          <circle cx="101" cy="146" r="20" fill="var(--tertiary-container)" opacity="0.7"/>
+          <!-- Davide real -->
+          <path d="M188 224 C188 172 268 172 268 224" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="228" cy="148" r="22" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="221" cy="145" r="2.5" fill="var(--on-surface)"/>
+          <circle cx="235" cy="145" r="2.5" fill="var(--on-surface)"/>
+          <line x1="220" y1="158" x2="236" y2="158" stroke="var(--on-surface)" stroke-width="2"/>
+          <!-- Swirling thought vs grounded present -->
+          <rect x="292" y="24" width="164" height="72" rx="14" fill="var(--error-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="374" y="49" text-anchor="middle" font-family="var(--font-body)" font-size="13.5" font-weight="700" fill="var(--on-error-container)">Giudizio mente:</text>
+          <text x="374" y="70" text-anchor="middle" font-family="var(--font-body)" font-size="13.5" fill="var(--on-error-container)">"Tutti mi fisseranno!"</text>
+          <rect x="292" y="132" width="164" height="82" rx="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="374" y="157" text-anchor="middle" font-family="var(--font-body)" font-size="13.5" font-weight="700" fill="var(--on-primary-container)">Realtà presente:</text>
+          <text x="374" y="177" text-anchor="middle" font-family="var(--font-body)" font-size="13.5" fill="var(--on-primary-container)">Piedi a terra, respiro,</text>
+          <text x="374" y="196" text-anchor="middle" font-family="var(--font-body)" font-size="13.5" fill="var(--on-primary-container)">rumore dalla strada.</text>
+        </svg>`,
+        correctIndex: 2,
+        options: [
+          {
+            text: `Continuare a controllarsi allo specchio cercando conferme al pensiero "tutti mi fisseranno" finché decide di non uscire.`,
+            isCorrect: false,
+            feedbackTitle: `Fusione col pensiero critico`,
+            feedbackBody: `Quando tratti una previsione spaventata della mente ("tutti mi fisseranno") come un fatto reale, il controllo allo specchio aumenta l'ansia e porta all'evitamento sociale.`
+          },
+          {
+            text: `Ripetersi con rabbia "Non devo pensare al mio corpo! Smettila subito di avere questi pensieri!"`,
+            isCorrect: false,
+            feedbackTitle: `Lotta contro i pensieri`,
+            feedbackBody: `Più cerchiamo di sopprimere con la forza un pensiero indesiderato, più quello torna forte. In RO-DBT osserviamo il pensiero senza combatterlo né obbedirgli.`
+          },
+          {
+            text: `Usare l'Awareness Continuum: "Sento il pavimento sotto i piedi e il battito veloce; noto che la mia mente produce il pensiero che mi fisseranno — è solo un evento mentale."`,
+            isCorrect: true,
+            feedbackTitle: `Awareness Continuum in Azione`,
+            feedbackBody: `Esatto! L'<strong>Awareness Continuum</strong> allena la mente a fluire tra sensazioni fisiche, ambiente e pensieri etichettandoli per ciò che sono ("sto notando il pensiero che..."), restituendoti libertà d'azione.`
+          }
+        ],
+        reflections: [
+          `In un momento difficile di questa settimana, quali sensazioni fisiche o ambientali reali avresti potuto notare con l'Awareness Continuum?`,
+          `Quale formula di "etichettatura" (es. "Sto notando il pensiero che...") ti aiuta di più a non fonderti con i giudizi severi?`
+        ]
+      },
+      {
+        id: 7,
+        shortLabel: `T7`,
+        subtopic: `Il Beneficio del Dubbio`,
+        title: `Sospendere la lettura del pensiero ostile`,
+        caption: `Ore 19:30: Giulia vede che la sua amica Sara ha visualizzato il messaggio alle 16:00 senza rispondere. Giulia fissa lo schermo: "Ecco, è arrabbiata con me e non mi vuole più vedere."`,
+        svg: `<svg class="comic-svg" viewBox="0 0 480 250" role="img" aria-label="Fumetto Tappa 7: Giulia fissa una spunta blu sul telefono temendo un rifiuto">
+          <rect x="6" y="6" width="468" height="238" rx="10" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Phone closeup -->
+          <rect x="44" y="28" width="164" height="194" rx="16" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <rect x="58" y="54" width="136" height="54" rx="10" fill="var(--primary-container)"/>
+          <text x="126" y="77" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-primary-container)">Ci vediamo stasera?</text>
+          <text x="126" y="97" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--data-4)">Visualizzato 16:00</text>
+          <text x="126" y="148" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--tertiary)">ORA: 19:30</text>
+          <text x="126" y="172" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="var(--on-surface-variant)">Nessuna risposta...</text>
+          <!-- Giulia anxious -->
+          <path d="M270 224 C270 168 358 168 358 224" fill="var(--data-2)" opacity="0.85" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="314" cy="146" r="23" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="306" cy="143" r="2.5" fill="var(--on-surface)"/>
+          <circle cx="322" cy="143" r="2.5" fill="var(--on-surface)"/>
+          <path d="M306 158 Q314 152 322 158" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <!-- Thought bubble -->
+          <rect x="242" y="22" width="212" height="72" rx="14" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="348" y="49" text-anchor="middle" font-family="var(--font-body)" font-size="14.5" font-weight="700" fill="var(--on-tertiary-container)">"Ce l'ha con me!</text>
+          <text x="348" y="70" text-anchor="middle" font-family="var(--font-body)" font-size="14.5" font-weight="700" fill="var(--on-tertiary-container)">Mi sta ignorando apposta."</text>
+        </svg>`,
+        correctIndex: 1,
+        options: [
+          {
+            text: `Silenziare la chat per orgoglio, decidere di non scriverle più e prepararsi a chiudere l'amicizia.`,
+            isCorrect: false,
+            feedbackTitle: `Ritiro preventivo per paura del rifiuto`,
+            feedbackBody: `Prendere un segnale ambiguo (un messaggio letto senza risposta) come prova certa di ostilità spinge a rompere il legame per primi, creando distanza reale dove prima c'era solo un dubbio.`
+          },
+          {
+            text: `Dare il beneficio del dubbio: ipotizzare 2–3 spiegazioni benigne ("era di corsa, scarica o stanca") e attendere con calma prima di concludere.`,
+            isCorrect: true,
+            feedbackTitle: `Beneficio del Dubbio e Apertura`,
+            feedbackBody: `Ottimo! Dare il <strong>beneficio del dubbio</strong> significa riconoscere che non conosciamo l'intero contesto dell'altro e generare spiegazioni alternative neutre o benevole, proteggendo sia la tua calma che la relazione.`
+          },
+          {
+            text: `Inviare subito tre messaggi accusatori: "Ho capito che ti sto antipatica, almeno abbi il coraggio di dirmelo!"`,
+            isCorrect: false,
+            feedbackTitle: `Reazione accusatoria`,
+            feedbackBody: `Attaccare sulla base di un'ipotesi spaventa e mette sulla difensiva l'altra persona, trasformando una semplice dimenticanza o un imprevisto in un conflitto vero.`
+          }
+        ],
+        reflections: [
+          `Racconta un episodio recente in cui hai interpretato un silenzio o un gesto ambiguo come un rifiuto personale.`,
+          `Ripensandoci adesso con il beneficio del dubbio, quali due spiegazioni alternative benigne potrebbero essere vere?`
+        ]
+      },
+      {
+        id: 8,
+        shortLabel: `T8`,
+        subtopic: `Elaborazione delle Delusioni`,
+        title: `Attraversare una delusione senza chiudere il cuore`,
+        caption: `Anna aveva preparato un tè per parlare con suo fratello, ma lui annulla all'ultimo per una partita. Anna stringe la tazza: "Sapevo che non dovevo contare su nessuno. Mai più!"`,
+        svg: `<svg class="comic-svg" viewBox="0 0 480 250" role="img" aria-label="Fumetto Tappa 8: Anna delusa sul divano con due tazze di tè dopo la disdetta del fratello">
+          <rect x="6" y="6" width="468" height="238" rx="10" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Couch & table -->
+          <rect x="34" y="154" width="210" height="68" rx="12" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M98 190 C98 144 176 144 176 190" fill="var(--primary)" opacity="0.85" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="137" cy="126" r="22" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M129 134 Q137 128 145 134" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <!-- Table with two cups -->
+          <rect x="278" y="176" width="166" height="44" rx="6" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <rect x="306" y="150" width="26" height="26" rx="4" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="386" y="150" width="26" height="26" rx="4" fill="var(--background)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- Message & Thought -->
+          <rect x="262" y="22" width="194" height="48" rx="10" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="359" y="51" text-anchor="middle" font-family="var(--font-body)" font-size="13.5" font-weight="700" fill="var(--on-surface)">"Scusa, vado a giocare!"</text>
+          <rect x="24" y="20" width="216" height="68" rx="14" fill="var(--error-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="132" y="47" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-error-container)">"Non chiederò mai più</text>
+          <text x="132" y="68" text-anchor="middle" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-error-container)">niente a nessuno!"</text>
+        </svg>`,
+        correctIndex: 0,
+        options: [
+          {
+            text: `Accogliere la tristezza senza vergogna, ricordare che un episodio non cancella tutto il legame ed esprimere con calma il proprio dispiacere.`,
+            isCorrect: true,
+            feedbackTitle: `Elaborazione Flessibile della Delusione`,
+            feedbackBody: `Esatto! Elaborare una delusione in RO-DBT significa dare spazio alla tristezza reale ("ci tenevo") senza trasformarla in una regola rigida ("mai più fidarsi"), restando aperti al dialogo e a una nuova occasione.`
+          },
+          {
+            text: `Giurare a se stessa di non mostrare mai più entusiasmo o aspettative verso gli altri, così nessuno potrà deluderla.`,
+            isCorrect: false,
+            feedbackTitle: `Corazza cinica ("Mai più")`,
+            feedbackBody: `Chiudere il cuore per paura di soffrire sembra sicuro, ma toglie vitalità alle relazioni e trasforma le normali imperfezioni umane in solitudine cronica.`
+          },
+          {
+            text: `Rispondere "Tranquillo, non ci tenevo comunque" e buttarsi in ore di esercizio fisico o studio compulsivo per non sentire dolore.`,
+            isCorrect: false,
+            feedbackTitle: `Falsa indifferenza e iperattività`,
+            feedbackBody: `Negare il dispiacere e anestetizzarlo con l'ipercontrollo congela la delusione invece di elaborarla: prima o poi quella tristezza non detta riemerge come amarezza o sintomo.`
+          }
+        ],
+        reflections: [
+          `Quando provi una delusione, tendi più a fingere che "non ti importi" o a prometterti "non mi fiderò mai più"?`,
+          `Come potresti comunicare una delusione in modo onesto ma rispettoso verso una persona a cui tieni?`
+        ]
+      },
+      {
+        id: 9,
+        shortLabel: `T9`,
+        subtopic: `Il Perdono e Chiusura Livello 9`,
+        title: `Lasciare andare il rancore per la propria pace`,
+        caption: `Pietro ripensa a un commento ferente ricevuto mesi fa da un ex compagno sul suo fisico. Ogni volta che ci ripensa si irrigidisce, ma ora guarda avanti: "Questo peso mi sta togliendo energia per guarire."`,
+        svg: `<svg class="comic-svg" viewBox="0 0 480 250" role="img" aria-label="Fumetto Tappa 9: Pietro posa a terra la pietra del rancore per camminare verso i propri valori">
+          <rect x="6" y="6" width="468" height="238" rx="10" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Path & trees -->
+          <path d="M0 205 Q240 185 480 210 L480 250 L0 250 Z" fill="var(--surface-container-low)"/>
+          <circle cx="400" cy="96" r="46" fill="var(--primary)" opacity="0.28"/>
+          <circle cx="428" cy="112" r="32" fill="var(--primary)" opacity="0.4"/>
+          <rect x="406" y="132" width="12" height="62" rx="4" fill="var(--tertiary)"/>
+          <!-- Stone left behind -->
+          <ellipse cx="106" cy="198" rx="44" ry="26" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <text x="106" y="203" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-surface)">RANCORE</text>
+          <!-- Pietro walking forward open posture -->
+          <path d="M214 212 C214 150 284 150 284 212" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="249" cy="126" r="23" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="242" cy="123" r="2.5" fill="var(--on-surface)"/>
+          <circle cx="256" cy="123" r="2.5" fill="var(--on-surface)"/>
+          <path d="M241 134 Q249 141 257 134" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Bubble -->
+          <rect x="34" y="22" width="286" height="68" rx="14" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="177" y="49" text-anchor="middle" font-family="var(--font-body)" font-size="14.5" font-weight="700" fill="var(--on-surface)">Non giustifico chi mi ha ferito,</text>
+          <text x="177" y="70" text-anchor="middle" font-family="var(--font-body)" font-size="14.5" font-weight="700" fill="var(--primary)">ma scelgo di posare questo peso.</text>
+        </svg>`,
+        correctIndex: 2,
+        options: [
+          {
+            text: `Convincersi che "in fondo quel commento non era così grave e forse aveva ragione lui" per riuscire a perdonarlo.`,
+            isCorrect: false,
+            feedbackTitle: `Perdono non significa giustificare`,
+            feedbackBody: `Perdonare non vuol dire minimizzare il torto né dare ragione a chi ti ha ferito! Puoi riconoscere con chiarezza che una frase è stata ingiusta e sbagliata, mantenendo saldi i tuoi confini.`
+          },
+          {
+            text: `Tenere stretto il rancore perché "se smetto di essere arrabbiato è come fargliela passare liscia".`,
+            isCorrect: false,
+            feedbackTitle: `La prigione del risentimento`,
+            feedbackBody: `Restare aggrappato alla rabbia non cambia il passato né punisce l'altro: toglie invece spazio, serenità ed energia vitale al tuo presente e al tuo percorso di guarigione.`
+          },
+          {
+            text: `Riconoscere che la ferita è stata reale, ma scegliere intenzionalmente di lasciare andare il desiderio di rivalsa per proteggere i propri valori presenti.`,
+            isCorrect: true,
+            feedbackTitle: `Perdono RO-DBT e Libertà Presente`,
+            feedbackBody: `Meraviglioso! Nella RO-DBT il <strong>perdono</strong> (verso gli altri e verso te stesso/a) è un atto di cura verso il proprio futuro: lasci andare il risentimento per investire energie in ciò che ami oggi.`
+          }
+        ],
+        reflections: [
+          `C'è un vecchio rancore (verso qualcun altro o verso te stesso/a per il passato) che oggi ti sta togliendo energia?`,
+          `Quale passo concreto di auto-perdono o di "lasciar andare" vuoi portare con te alla fine di questo Livello 9?`
+        ]
+      }
+    ];
+
+    // State model persisted via window.notebookAppApi
+    let appState = {
+      players: {},
+      activePlayerKey: null,
+      clinicianConfig: {
+        appsScriptUrl: ''
+      }
+    };
+
+    let currentView = 'lobby';
+    let currentStageIdx = 0;
+    let clinicianUnlocked = false;
+    let currentFeedback = null; // { optionIdx, isCorrect, title, body }
+
+    function normalizePlayerKey(raw) {
+      return String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function getActivePlayer() {
+      if (!appState.activePlayerKey || !appState.players[appState.activePlayerKey]) {
+        return null;
+      }
+      return appState.players[appState.activePlayerKey];
+    }
+
+    function createEmptyPlayer(displayName) {
+      const stagesData = {};
+      STAGES.forEach((s) => {
+        stagesData[s.id] = {
+          completed: false,
+          attempts: 0,
+          wrongExplored: [],
+          selectedCorrect: false,
+          tensionLevel: null,
+          reflections: ['', '']
+        };
+      });
+      return {
+        name: displayName.trim(),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        currentStageIndex: 0,
+        stages: stagesData
+      };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore transient save errors in preview
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === 'object') {
+            appState = {
+              players: loaded.players && typeof loaded.players === 'object' ? loaded.players : {},
+              activePlayerKey: loaded.activePlayerKey || null,
+              clinicianConfig: loaded.clinicianConfig && typeof loaded.clinicianConfig === 'object'
+                ? loaded.clinicianConfig
+                : { appsScriptUrl: '' }
+            };
+          }
+        }
+      } catch (err) {
+        // Start with clean empty state
+      }
+
+      const urlInput = document.getElementById('input-apps-script-url');
+      if (urlInput && appState.clinicianConfig && appState.clinicianConfig.appsScriptUrl) {
+        urlInput.value = appState.clinicianConfig.appsScriptUrl;
+      }
+
+      renderLobby();
+      if (appState.activePlayerKey && appState.players[appState.activePlayerKey]) {
+        enterGameForPlayer(appState.activePlayerKey);
+      } else {
+        showLobby();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      const views = ['view-lobby', 'view-game', 'view-summary', 'view-clinician'];
+      views.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === 'view-' + viewName) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    function updateTopBar() {
+      const player = getActivePlayer();
+      const pill = document.getElementById('top-player-pill');
+      const nameSpan = document.getElementById('top-player-name');
+      const switchBtn = document.getElementById('btn-switch-player');
+      if (player && currentView !== 'lobby') {
+        if (pill) pill.classList.remove('hidden');
+        if (nameSpan) nameSpan.textContent = player.name;
+        if (switchBtn) switchBtn.classList.remove('hidden');
+      } else {
+        if (pill) pill.classList.add('hidden');
+        if (switchBtn) switchBtn.classList.add('hidden');
+      }
+    }
+
+    function showLobby() {
+      switchView('lobby');
+      renderLobby();
+      updateTopBar();
+    }
+
+    function renderLobby() {
+      const section = document.getElementById('saved-players-section');
+      const list = document.getElementById('saved-players-list');
+      const msg = document.getElementById('lobby-message');
+      if (msg) msg.classList.add('hidden');
+
+      if (!section || !list) return;
+      const keys = Object.keys(appState.players);
+      if (keys.length === 0) {
+        section.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
+      section.classList.remove('hidden');
+      keys.sort((a, b) => {
+        const ta = appState.players[a].updatedAt || '';
+        const tb = appState.players[b].updatedAt || '';
+        return tb.localeCompare(ta);
+      });
+
+      list.innerHTML = keys.map((key) => {
+        const p = appState.players[key];
+        const doneCount = countCompletedStages(p);
+        const dateStr = formatDateShort(p.updatedAt);
+        return `
+          <div class="player-card">
+            <div>
+              <span class="mono-label">${doneCount}/9 tappe completate</span>
+              <h3 style="margin-top: var(--space-xs);">${escapeHtml(p.name)}</h3>
+              <p class="field-hint" style="margin-top: var(--space-xs);">Ultimo accesso: ${escapeHtml(dateStr)}</p>
+            </div>
+            <button type="button" class="btn-primary" onclick="resumePlayerByKey('${escapeAttr(key)}')">
+              ${doneCount === 9 ? 'Rivedi Percorso' : 'Riprendi da Tappa ' + (Math.min(doneCount + 1, 9))}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function countCompletedStages(player) {
+      if (!player || !player.stages) return 0;
+      return STAGES.filter((s) => player.stages[s.id] && player.stages[s.id].completed).length;
+    }
+
+    function startOrResumePlayer() {
+      const input = document.getElementById('input-player-code');
+      const msg = document.getElementById('lobby-message');
+      if (!input) return;
+      const rawName = input.value.trim();
+      if (rawName.length < 2) {
+        if (msg) {
+          msg.textContent = `Inserisci un nome o codice di almeno 2 caratteri per iniziare.`;
+          msg.classList.remove('hidden');
+        }
+        return;
+      }
+      if (msg) msg.classList.add('hidden');
+
+      const key = normalizePlayerKey(rawName);
+      if (!appState.players[key]) {
+        appState.players[key] = createEmptyPlayer(rawName);
+      } else {
+        appState.players[key].name = rawName;
+      }
+      appState.activePlayerKey = key;
+      input.value = '';
+      persistState();
+      enterGameForPlayer(key);
+    }
+
+    function resumePlayerByKey(key) {
+      if (!appState.players[key]) return;
+      appState.activePlayerKey = key;
+      persistState();
+      enterGameForPlayer(key);
+    }
+
+    function enterGameForPlayer(key) {
+      const player = appState.players[key];
+      if (!player) return;
+      // Ensure backward compatibility for all 9 stages
+      STAGES.forEach((s) => {
+        if (!player.stages[s.id]) {
+          player.stages[s.id] = {
+            completed: false,
+            attempts: 0,
+            wrongExplored: [],
+            selectedCorrect: false,
+            tensionLevel: null,
+            reflections: ['', '']
+          };
+        }
+      });
+
+      const firstIncomplete = STAGES.findIndex((s) => !player.stages[s.id].completed);
+      currentStageIdx = firstIncomplete === -1 ? 8 : firstIncomplete;
+      currentFeedback = null;
+
+      if (firstIncomplete === -1 && player.justFinished) {
+        showSummaryView();
+        return;
+      }
+
+      switchView('game');
+      updateTopBar();
+      renderStageView();
+    }
+
+    function getHighestUnlockedIndex(player) {
+      let idx = 0;
+      for (let i = 0; i < STAGES.length; i++) {
+        if (player.stages[STAGES[i].id].completed) {
+          idx = Math.min(STAGES.length - 1, i + 1);
+        } else {
+          break;
+        }
+      }
+      return idx;
+    }
+
+    function goToStage(idx) {
+      const player = getActivePlayer();
+      if (!player) return;
+      const maxUnlocked = getHighestUnlockedIndex(player);
+      if (idx < 0 || idx > maxUnlocked) return;
+      currentStageIdx = idx;
+      currentFeedback = null;
+      renderStageView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStageView() {
+      const player = getActivePlayer();
+      if (!player) {
+        showLobby();
+        return;
+      }
+      const stage = STAGES[currentStageIdx];
+      const stageState = player.stages[stage.id];
+      const doneCount = countCompletedStages(player);
+      const maxUnlocked = getHighestUnlockedIndex(player);
+
+      // Progress strip
+      const stripLabel = document.getElementById('progress-strip-label');
+      const stripCells = document.getElementById('progress-strip-cells');
+      if (stripLabel) {
+        stripLabel.textContent = `Tappe Capitolo 9 · ${doneCount}/9 completate`;
+      }
+      if (stripCells) {
+        stripCells.innerHTML = STAGES.map((s, idx) => {
+          const st = player.stages[s.id];
+          let cls = 'season-cell';
+          if (idx === currentStageIdx) {
+            cls += ' is-prep';
+          } else if (st.completed) {
+            cls += ' is-peak';
+          }
+          const locked = idx > maxUnlocked;
+          return `
+            <button type="button" class="${cls}" ${locked ? 'disabled' : ''} onclick="goToStage(${idx})" aria-label="Tappa ${s.id}: ${escapeAttr(s.subtopic)}" aria-current="${idx === currentStageIdx ? 'step' : 'false'}">
+              ${s.shortLabel}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const container = document.getElementById('stage-container');
+      if (!container) return;
+
+      const letters = ['A', 'B', 'C'];
+      const isUnlockedForReflection = stageState.selectedCorrect || stageState.completed;
+
+      // Decide what feedback panel to show
+      let feedbackHtml = '';
+      if (currentFeedback && !currentFeedback.isCorrect) {
+        feedbackHtml = `
+          <div class="psycho-box" role="region" aria-label="Approfondimento psicoeducativo">
+            <span class="mono-label" style="color: var(--on-tertiary-container);">Approfondimento Psicoeducativo RO-DBT</span>
+            <h3>${escapeHtml(currentFeedback.title)}</h3>
+            <p>${currentFeedback.body}</p>
+            <div>
+              <button type="button" class="btn-primary" onclick="dismissPsychoFeedback()">
+                Torna alla scelta e riprova
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (isUnlockedForReflection) {
+        const opt = stage.options[stage.correctIndex];
+        feedbackHtml = `
+          <div class="success-box" role="status">
+            <span class="mono-label" style="color: var(--on-primary-container);">Risposta in Mente Flessibile</span>
+            <h3>${escapeHtml(opt.feedbackTitle)}</h3>
+            <p>${opt.feedbackBody}</p>
+          </div>
+        `;
+      }
+
+      // Tension selector for Stage 5 (Worksheet 9.8)
+      let tensionHtml = '';
+      if (stage.hasTensionScale) {
+        const tVal = stageState.tensionLevel;
+        tensionHtml = `
+          <div class="field-group">
+            <span class="field-label">Scala Scheda 9.8 — Quanta tensione corporea hai sentito in quel momento? (1 = minima, 5 = massima)</span>
+            <div class="tension-scale" role="radiogroup" aria-label="Livello di tensione corporea da 1 a 5">
+              ${[1, 2, 3, 4, 5].map((num) => `
+                <button type="button" class="tension-btn ${tVal === num ? 'is-selected' : ''}" onclick="setStageTension(${num})" aria-pressed="${tVal === num ? 'true' : 'false'}">
+                  ${num}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Personal Reflection Section (shown once correct option is chosen)
+      let reflectionHtml = '';
+      if (isUnlockedForReflection) {
+        const nextBtnLabel = currentStageIdx < STAGES.length - 1
+          ? `Salva e vai alla Tappa ${currentStageIdx + 2} →`
+          : `Completa il Livello 9 e vedi il riepilogo`;
+
+        reflectionHtml = `
+          <div class="reflection-section">
+            <div>
+              <span class="kicker">Riflessione Personale · Tappa ${stage.id}</span>
+              <h3 style="margin-top: var(--space-xs);">Porta l'abilità nella tua vita</h3>
+            </div>
+            ${tensionHtml}
+            ${stage.reflections.map((q, rIdx) => `
+              <div class="field-group">
+                <label class="field-label" for="refl-ta-${stage.id}-${rIdx}">${rIdx + 1}. ${escapeHtml(q)}</label>
+                <textarea id="refl-ta-${stage.id}-${rIdx}" placeholder="Scrivi qui la tua riflessione personale..." oninput="updateReflection(${rIdx}, this.value)">${escapeHtml(stageState.reflections[rIdx] || '')}</textarea>
+              </div>
+            `).join('')}
+            <div data-role="reflection-error" class="inline-msg is-error hidden"></div>
+            <div class="stage-footer-actions">
+              <button type="button" class="btn-secondary" onclick="goToStage(${Math.max(0, currentStageIdx - 1)})" ${currentStageIdx === 0 ? 'disabled' : ''}>
+                ← Tappa precedente
+              </button>
+              <button type="button" class="btn-primary" onclick="completeCurrentStage()">
+                ${nextBtnLabel}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Options list (hidden when viewing wrong-answer psychoeducational deep dive so user reads & returns to choice)
+      const hideChoicesDuringInsight = Boolean(currentFeedback && !currentFeedback.isCorrect);
+
+      container.innerHTML = `
+        <article class="comic-stage-wrap">
+          <div class="card is-interactive">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-xs);">
+              <span class="kicker">Tappa ${stage.id} di 9 · ${escapeHtml(stage.subtopic)}</span>
+              ${stageState.completed ? `<span class="chapter-badge" style="background: var(--primary-container); color: var(--on-primary-container);">Completata</span>` : ''}
+            </div>
+            <h2 style="margin-top: var(--space-xs);">${escapeHtml(stage.title)}</h2>
+
+            <div class="comic-panel-box" style="margin-top: var(--space-md);">
+              ${stage.svg}
+              <p class="comic-caption">${escapeHtml(stage.caption)}</p>
+            </div>
+
+            <div style="margin-top: var(--space-lg); ${hideChoicesDuringInsight ? 'display:none;' : ''}">
+              <span class="field-label" style="display: block; margin-bottom: var(--space-sm);">
+                Cosa sarebbe più utile secondo l'approccio RO-DBT? Scegli un'opzione:
+              </span>
+              <div class="choices-list">
+                ${stage.options.map((opt, oIdx) => {
+                  const isExploredWrong = stageState.wrongExplored.includes(oIdx);
+                  const isChosenCorrect = isUnlockedForReflection && opt.isCorrect;
+                  let btnCls = 'choice-btn';
+                  if (isChosenCorrect) btnCls += ' is-correct';
+                  else if (isExploredWrong) btnCls += ' is-explored-wrong';
+                  return `
+                    <button type="button" class="${btnCls}" onclick="handleOptionSelect(${oIdx})">
+                      <span class="choice-badge">${letters[oIdx]}</span>
+                      <span>${escapeHtml(opt.text)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-md);">
+              ${feedbackHtml}
+            </div>
+          </div>
+
+          ${reflectionHtml}
+
+          ${doneCount === 9 && !isUnlockedForReflection ? `
+            <div style="text-align: right;">
+              <button type="button" class="btn-secondary" onclick="showSummaryView()">Vai al Riepilogo Finale</button>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function handleOptionSelect(optIdx) {
+      const player = getActivePlayer();
+      if (!player) return;
+      const stage = STAGES[currentStageIdx];
+      const stageState = player.stages[stage.id];
+      const option = stage.options[optIdx];
+      if (!option) return;
+
+      if (!stageState.selectedCorrect) {
+        stageState.attempts += 1;
+      }
+
+      if (option.isCorrect) {
+        stageState.selectedCorrect = true;
+        currentFeedback = {
+          optionIdx: optIdx,
+          isCorrect: true,
+          title: option.feedbackTitle,
+          body: option.feedbackBody
+        };
+      } else {
+        if (!stageState.wrongExplored.includes(optIdx)) {
+          stageState.wrongExplored.push(optIdx);
+        }
+        currentFeedback = {
+          optionIdx: optIdx,
+          isCorrect: false,
+          title: option.feedbackTitle,
+          body: option.feedbackBody
+        };
+      }
+
+      player.updatedAt = new Date().toISOString();
+      persistState();
+      renderStageView();
+    }
+
+    function dismissPsychoFeedback() {
+      currentFeedback = null;
+      renderStageView();
+    }
+
+    function setStageTension(val) {
+      const player = getActivePlayer();
+      if (!player) return;
+      const stage = STAGES[currentStageIdx];
+      player.stages[stage.id].tensionLevel = val;
+      player.updatedAt = new Date().toISOString();
+      persistState();
+      renderStageView();
+    }
+
+    function updateReflection(rIdx, value) {
+      const player = getActivePlayer();
+      if (!player) return;
+      const stage = STAGES[currentStageIdx];
+      player.stages[stage.id].reflections[rIdx] = value;
+      player.updatedAt = new Date().toISOString();
+      persistState();
+    }
+
+    function completeCurrentStage() {
+      const player = getActivePlayer();
+      if (!player) return;
+      const stage = STAGES[currentStageIdx];
+      const stageState = player.stages[stage.id];
+      const container = document.getElementById('stage-container');
+      const errBox = container ? container.querySelector('[data-role="reflection-error"]') : null;
+
+      const r0 = (stageState.reflections[0] || '').trim();
+      const r1 = (stageState.reflections[1] || '').trim();
+      if (r0.length < 3 || r1.length < 3) {
+        if (errBox) {
+          errBox.textContent = `Scrivi almeno una breve risposta personale a entrambe le domande prima di proseguire.`;
+          errBox.classList.remove('hidden');
+        }
+        return;
+      }
+      if (stage.hasTensionScale && !stageState.tensionLevel) {
+        if (errBox) {
+          errBox.textContent = `Seleziona un valore da 1 a 5 sulla scala della tensione corporea (Scheda 9.8).`;
+          errBox.classList.remove('hidden');
+        }
+        return;
+      }
+      if (errBox) errBox.classList.add('hidden');
+
+      stageState.completed = true;
+      player.updatedAt = new Date().toISOString();
+
+      if (currentStageIdx < STAGES.length - 1) {
+        currentStageIdx += 1;
+        currentFeedback = null;
+        persistState();
+        renderStageView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        player.justFinished = true;
+        persistState();
+        showSummaryView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function showSummaryView() {
+      const player = getActivePlayer();
+      if (!player) {
+        showLobby();
+        return;
+      }
+      switchView('summary');
+      updateTopBar();
+
+      const nameEl = document.getElementById('summary-player-name');
+      if (nameEl) nameEl.textContent = player.name;
+
+      let firstTryCount = 0;
+      let totalInsights = 0;
+      STAGES.forEach((s) => {
+        const st = player.stages[s.id];
+        if (st && st.completed) {
+          if (st.wrongExplored.length === 0) firstTryCount += 1;
+          totalInsights += st.wrongExplored.length;
+        }
+      });
+
+      const kpiGrid = document.getElementById('summary-stats-grid');
+      if (kpiGrid) {
+        kpiGrid.innerHTML = `
+          <div class="kpi-card">
+            <span class="mono-label">Tappe Completate</span>
+            <div class="kpi-value">${countCompletedStages(player)} / 9</div>
+            <span class="kpi-caption">Capitolo 9 RO-DBT</span>
+          </div>
+          <div class="kpi-card">
+            <span class="mono-label">Al 1° Tentativo</span>
+            <div class="kpi-value">${firstTryCount}</div>
+            <span class="kpi-caption">Scelte immediate flessibili</span>
+          </div>
+          <div class="kpi-card">
+            <span class="mono-label">Approfondimenti Letti</span>
+            <div class="kpi-value">${totalInsights}</div>
+            <span class="kpi-caption">Spunti psicoeducativi esplorati</span>
+          </div>
+        `;
+      }
+
+      const reflList = document.getElementById('summary-reflections-list');
+      if (reflList) {
+        reflList.innerHTML = STAGES.map((s) => {
+          const st = player.stages[s.id];
+          return `
+            <div style="padding: var(--space-md); background: var(--background); border-radius: var(--rounded); border: var(--border-soft);">
+              <span class="kicker">Tappa ${s.id} · ${escapeHtml(s.subtopic)}</span>
+              <h3 style="margin-top: var(--space-xs);">${escapeHtml(s.title)}</h3>
+              ${s.hasTensionScale ? `<p style="margin-top: var(--space-xs); font-size: 0.9rem;"><strong>Tensione corporea (1–5):</strong> ${st.tensionLevel || '—'}/5</p>` : ''}
+              <p style="margin-top: var(--space-sm); font-size: 0.9rem; color: var(--on-surface-variant);"><strong>1. ${escapeHtml(s.reflections[0])}</strong></p>
+              <p style="margin-top: 2px;">${escapeHtml(st.reflections[0] || '—')}</p>
+              <p style="margin-top: var(--space-sm); font-size: 0.9rem; color: var(--on-surface-variant);"><strong>2. ${escapeHtml(s.reflections[1])}</strong></p>
+              <p style="margin-top: 2px;">${escapeHtml(st.reflections[1] || '—')}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function backToStagesFromSummary() {
+      const player = getActivePlayer();
+      if (!player) return;
+      player.justFinished = false;
+      currentStageIdx = 0;
+      currentFeedback = null;
+      switchView('game');
+      updateTopBar();
+      renderStageView();
+    }
+
+    function downloadPersonalSummary() {
+      const player = getActivePlayer();
+      if (!player) return;
+      const lines = [
+        `RO-DBT LIVELLO 9 — RIEPILOGO PERSONALE`,
+        `Giocatore: ${player.name}`,
+        `Data: ${formatDateShort(player.updatedAt)}`,
+        `==================================================`,
+        ``
+      ];
+      STAGES.forEach((s) => {
+        const st = player.stages[s.id];
+        lines.push(`TAPPA ${s.id}: ${s.title} (${s.subtopic})`);
+        if (s.hasTensionScale) {
+          lines.push(`Tensione corporea (Scheda 9.8): ${st.tensionLevel || '-'}/5`);
+        }
+        lines.push(`1) ${s.reflections[0]}`);
+        lines.push(`   Risposta: ${st.reflections[0] || '-'}`);
+        lines.push(`2) ${s.reflections[1]}`);
+        lines.push(`   Risposta: ${st.reflections[1] || '-'}`);
+        lines.push(``);
+      });
+      const textContent = lines.join('\n');
+      const safeName = player.name.replace(/[^a-zA-Z0-9_-]+/g, '_');
+      const filename = `RO-DBT_Livello9_${safeName}.txt`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: filename
+        });
+      } else {
+        triggerBlobDownload(new Blob([textContent], { type: 'text/plain;charset=utf-8' }), filename);
+      }
+    }
+
+    // ==================== CLINICIAN AREA ====================
+
+    function openClinicianView() {
+      switchView('clinician');
+      updateTopBar();
+      const lockPanel = document.getElementById('clinician-lock-panel');
+      const dashPanel = document.getElementById('clinician-dashboard-panel');
+      const pinErr = document.getElementById('pin-error-msg');
+      const pinInput = document.getElementById('input-clinician-pin');
+      if (pinErr) pinErr.classList.add('hidden');
+
+      if (clinicianUnlocked) {
+        if (lockPanel) lockPanel.classList.add('hidden');
+        if (dashPanel) dashPanel.classList.remove('hidden');
+        renderClinicianDashboard();
+      } else {
+        if (lockPanel) lockPanel.classList.remove('hidden');
+        if (dashPanel) dashPanel.classList.add('hidden');
+        if (pinInput) {
+          pinInput.value = '';
+          pinInput.focus();
+        }
+      }
+    }
+
+    function verifyClinicianPin() {
+      const pinInput = document.getElementById('input-clinician-pin');
+      const pinErr = document.getElementById('pin-error-msg');
+      if (!pinInput) return;
+      if (pinInput.value.trim() === CLINICIAN_PIN) {
+        clinicianUnlocked = true;
+        if (pinErr) pinErr.classList.add('hidden');
+        openClinicianView();
+      } else {
+        if (pinErr) {
+          pinErr.textContent = `PIN non valido. Inserisci il codice clinico a 4 cifre (predefinito: 1234).`;
+          pinErr.classList.remove('hidden');
+        }
+      }
+    }
+
+    function exitClinicianView() {
+      if (getActivePlayer()) {
+        switchView('game');
+        renderStageView();
+      } else {
+        showLobby();
+      }
+      updateTopBar();
+    }
+
+    function buildExportMatrix() {
+      const keys = Object.keys(appState.players);
+      keys.sort((a, b) => appState.players[a].name.localeCompare(appState.players[b].name, 'it'));
+      const players = keys.map((k) => appState.players[k]);
+
+      // Headers: Names along X-axis (ascissa)
+      const headers = [`Domanda / Voce (Capitolo 9)`].concat(players.map((p) => p.name));
+      const rows = [];
+
+      // Metadata rows
+      rows.push([`Ultimo aggiornamento`].concat(players.map((p) => formatDateShort(p.updatedAt))));
+      rows.push([`Tappe completate (su 9)`].concat(players.map((p) => `${countCompletedStages(p)}/9`)));
+
+      // Stage rows along Y-axis (ordinata)
+      STAGES.forEach((s) => {
+        // Outcome row
+        rows.push([`Tappa ${s.id} (${s.subtopic}) - Esito Scelta Multipla`].concat(players.map((p) => {
+          const st = p.stages[s.id];
+          if (!st || !st.completed) {
+            if (st && st.selectedCorrect) return `Scelta corretta (riflessione in corso)`;
+            return `Non completata`;
+          }
+          return st.wrongExplored.length === 0
+            ? `Corretta al 1° tentativo`
+            : `Corretta dopo ${st.attempts} tentativi (${st.wrongExplored.length} approfondimenti)`;
+        })));
+
+        if (s.hasTensionScale) {
+          rows.push([`Tappa ${s.id} (Scheda 9.8) - Tensione Corporea (1-5)`].concat(players.map((p) => {
+            const st = p.stages[s.id];
+            return st && st.tensionLevel ? `${st.tensionLevel}/5` : `—`;
+          })));
+        }
+
+        s.reflections.forEach((q, rIdx) => {
+          rows.push([`Tappa ${s.id} - Riflessione ${rIdx + 1}: ${q}`].concat(players.map((p) => {
+            const st = p.stages[s.id];
+            const ans = st && st.reflections && st.reflections[rIdx] ? st.reflections[rIdx].trim() : '';
+            return ans || `—`;
+          })));
+        });
+      });
+
+      return { headers, rows, players, keys };
+    }
+
+    function renderClinicianDashboard() {
+      const { headers, rows, players, keys } = buildExportMatrix();
+
+      const kpiPlayers = document.getElementById('clinician-kpi-players');
+      const kpiCompleted = document.getElementById('clinician-kpi-completed');
+      const kpiFirstTry = document.getElementById('clinician-kpi-first-try');
+
+      let totalDone = 0;
+      let totalFirstTry = 0;
+      players.forEach((p) => {
+        STAGES.forEach((s) => {
+          const st = p.stages[s.id];
+          if (st && st.completed) {
+            totalDone += 1;
+            if (st.wrongExplored.length === 0) totalFirstTry += 1;
+          }
+        });
+      });
+
+      if (kpiPlayers) kpiPlayers.textContent = String(players.length);
+      if (kpiCompleted) kpiCompleted.textContent = String(totalDone);
+      if (kpiFirstTry) {
+        kpiFirstTry.textContent = totalDone > 0 ? Math.round((totalFirstTry / totalDone) * 100) + '%' : '—';
+      }
+
+      const matrixWrap = document.getElementById('clinician-matrix-wrap');
+      if (matrixWrap) {
+        if (players.length === 0) {
+          matrixWrap.innerHTML = `<p style="color: var(--on-surface-variant);">Nessun giocatore registrato al momento. Avvia una sessione giocatore dalla schermata iniziale per popolare la matrice.</p>`;
+        } else {
+          matrixWrap.innerHTML = `
+            <div class="table-scroll">
+              <table class="matrix-table">
+                <thead>
+                  <tr>${headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr>
+                </thead>
+                <tbody>
+                  ${rows.map((r) => `<tr>${r.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+      }
+
+      const manageWrap = document.getElementById('clinician-players-manage');
+      if (manageWrap) {
+        if (keys.length === 0) {
+          manageWrap.innerHTML = `<p style="color: var(--on-surface-variant);">Nessun profilo da gestire.</p>`;
+        } else {
+          manageWrap.innerHTML = keys.map((key) => {
+            const p = appState.players[key];
+            return `
+              <div class="player-card">
+                <div>
+                  <span class="mono-label">${countCompletedStages(p)}/9 tappe</span>
+                  <h3 style="margin-top: var(--space-xs);">${escapeHtml(p.name)}</h3>
+                </div>
+                <button type="button" class="btn-danger" data-armed="false" onclick="deleteSinglePlayer('${escapeAttr(key)}', this)">
+                  Elimina Profilo
+                </button>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function deleteSinglePlayer(key, btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Clicca ancora per confermare`;
+        return;
+      }
+      delete appState.players[key];
+      if (appState.activePlayerKey === key) {
+        appState.activePlayerKey = null;
+      }
+      persistState();
+      renderClinicianDashboard();
+      renderLobby();
+    }
+
+    function resetAllData(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Conferma cancellazione totale`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Cancella Tutti i Dati`;
+      appState.players = {};
+      appState.activePlayerKey = null;
+      persistState();
+      renderClinicianDashboard();
+      renderLobby();
+    }
+
+    function saveAppsScriptUrl(val) {
+      if (!appState.clinicianConfig) appState.clinicianConfig = {};
+      appState.clinicianConfig.appsScriptUrl = val.trim();
+      persistState();
+    }
+
+    async function sendToGoogleSheets() {
+      const urlInput = document.getElementById('input-apps-script-url');
+      const statusEl = document.getElementById('apps-script-status');
+      if (!urlInput || !statusEl) return;
+
+      const url = urlInput.value.trim();
+      if (!url || !url.startsWith('https://')) {
+        statusEl.className = 'inline-msg is-error';
+        statusEl.textContent = `Inserisci un URL HTTPS valido della Web App Google Apps Script prima di inviare.`;
+        statusEl.classList.remove('hidden');
+        return;
+      }
+
+      const { headers, rows } = buildExportMatrix();
+      if (headers.length <= 1) {
+        statusEl.className = 'inline-msg is-warn';
+        statusEl.textContent = `Non ci sono ancora giocatori salvati da inviare al foglio Google.`;
+        statusEl.classList.remove('hidden');
+        return;
+      }
+
+      statusEl.className = 'inline-msg is-warn';
+      statusEl.textContent = `Invio in corso verso Google Sheets...`;
+      statusEl.classList.remove('hidden');
+
+      const payload = {
+        sheetName: 'Capitolo 9',
+        exportedAt: new Date().toISOString(),
+        headers: headers,
+        rows: rows
+      };
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        statusEl.className = 'inline-msg is-ok';
+        statusEl.textContent = `Richiesta inviata a Google Sheets (foglio "Capitolo 9"). Verifica il foglio di calcolo per confermare l'aggiornamento.`;
+      } catch (err) {
+        statusEl.className = 'inline-msg is-error';
+        statusEl.textContent = `Invio di rete bloccato dall'ambiente anteprima o offline. Apri l'app nel browser clinico oppure usa "Esporta Excel (.xlsx)".`;
+      }
+    }
+
+    function copyAppsScriptCode() {
+      const pre = document.getElementById('apps-script-code-pre');
+      const btn = document.getElementById('btn-copy-script');
+      if (!pre || !btn) return;
+      const code = pre.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = `Codice copiato!`;
+          setTimeout(() => { btn.textContent = `Copia Codice Apps Script`; }, 2000);
+        }).catch(() => {
+          btn.textContent = `Seleziona e copia manualmente`;
+        });
+      }
+    }
+
+    // ==================== PURE-JS XLSX GENERATOR (Sheet: "Capitolo 9") ====================
+
+    function exportToCsv() {
+      const { headers, rows } = buildExportMatrix();
+      const exportMsg = document.getElementById('clinician-export-msg');
+      if (headers.length <= 1) {
+        if (exportMsg) {
+          exportMsg.className = 'inline-msg is-warn';
+          exportMsg.textContent = `Nessun dato paziente presente da esportare.`;
+          exportMsg.classList.remove('hidden');
+        }
+        return;
+      }
+      const csvLines = [headers].concat(rows).map((row) =>
+        row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(';')
+      );
+      const csvContent = '\uFEFF' + csvLines.join('\r\n');
+      const filename = `RO-DBT_Capitolo9_Report.csv`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: filename
+        });
+      } else {
+        triggerBlobDownload(new Blob([csvContent], { type: 'text/csv;charset=utf-8' }), filename);
+      }
+      if (exportMsg) {
+        exportMsg.className = 'inline-msg is-ok';
+        exportMsg.textContent = `File CSV esportato (${headers.length - 1} giocatori).`;
+        exportMsg.classList.remove('hidden');
+      }
+    }
+
+    function exportToXlsx() {
+      const { headers, rows } = buildExportMatrix();
+      const exportMsg = document.getElementById('clinician-export-msg');
+      if (headers.length <= 1) {
+        if (exportMsg) {
+          exportMsg.className = 'inline-msg is-warn';
+          exportMsg.textContent = `Nessun dato paziente presente da esportare in Excel.`;
+          exportMsg.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const allRows = [headers].concat(rows);
+      const sheetXml = buildWorksheetXml(allRows);
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="Capitolo 9" sheetId="1" r:id="rId1"/>
+  </sheets>
+</workbook>`;
+
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF1F4D30"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="3">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFD8EFE0"/></patternFill></fill>
+  </fills>
+  <borders count="1">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="2">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      const zipBytes = buildZipArchive([
+        { name: '[Content_Types].xml', data: utf8Bytes(contentTypesXml) },
+        { name: '_rels/.rels', data: utf8Bytes(rootRelsXml) },
+        { name: 'xl/workbook.xml', data: utf8Bytes(workbookXml) },
+        { name: 'xl/_rels/workbook.xml.rels', data: utf8Bytes(workbookRelsXml) },
+        { name: 'xl/styles.xml', data: utf8Bytes(stylesXml) },
+        { name: 'xl/worksheets/sheet1.xml', data: utf8Bytes(sheetXml) }
+      ]);
+
+      const blob = new Blob([zipBytes], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+      triggerBlobDownload(blob, 'RO-DBT_Capitolo9_Report.xlsx');
+
+      if (exportMsg) {
+        exportMsg.className = 'inline-msg is-ok';
+        exportMsg.textContent = `File Excel (.xlsx) generato sul foglio "Capitolo 9" con ${headers.length - 1} giocatori in ascissa e ${rows.length} righe in ordinata.`;
+        exportMsg.classList.remove('hidden');
+      }
+    }
+
+    function buildWorksheetXml(allRows) {
+      const colCount = allRows[0] ? allRows[0].length : 1;
+      const colsXml = `<cols><col min="1" max="1" width="46" customWidth="1"/>` +
+        (colCount > 1 ? `<col min="2" max="${colCount}" width="32" customWidth="1"/>` : '') +
+        `</cols>`;
+
+      const rowsXml = allRows.map((row, rIdx) => {
+        const rowNum = rIdx + 1;
+        const styleIdx = rIdx === 0 ? '1' : '0';
+        const cellsXml = row.map((val, cIdx) => {
+          const ref = colLetter(cIdx) + rowNum;
+          const safe = escapeXmlText(val);
+          return `<c r="${ref}" t="inlineStr" s="${styleIdx}"><is><t xml:space="preserve">${safe}</t></is></c>`;
+        }).join('');
+        return `<row r="${rowNum}">${cellsXml}</row>`;
+      }).join('');
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  ${colsXml}
+  <sheetData>${rowsXml}</sheetData>
+</worksheet>`;
+    }
+
+    function colLetter(idx) {
+      let n = idx;
+      let s = '';
+      while (n >= 0) {
+        s = String.fromCharCode((n % 26) + 65) + s;
+        n = Math.floor(n / 26) - 1;
+      }
+      return s;
+    }
+
+    function escapeXmlText(val) {
+      return String(val == null ? '' : val)
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function utf8Bytes(str) {
+      return new TextEncoder().encode(str);
+    }
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= bytes[i];
+        for (let j = 0; j < 8; j++) {
+          crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+        }
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function buildZipArchive(files) {
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      files.forEach((file) => {
+        const nameBytes = utf8Bytes(file.name);
+        const data = file.data;
+        const crc = crc32(data);
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localParts.push(localHeader, data);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.length + data.length;
+      });
+
+      const centralSize = centralParts.reduce((acc, p) => acc + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const totalLength = offset + centralSize + eocd.length;
+      const out = new Uint8Array(totalLength);
+      let pos = 0;
+      localParts.forEach((p) => { out.set(p, pos); pos += p.length; });
+      centralParts.forEach((p) => { out.set(p, pos); pos += p.length; });
+      out.set(eocd, pos);
+      return out;
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    // ==================== HELPERS ====================
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/\\/g, '\\\\');
+    }
+
+    function formatDateShort(iso) {
+      if (!iso) return '—';
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch (e) {
+        return iso;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
