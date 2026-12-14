@@ -1,0 +1,2545 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Livello 11 — Costruire Legami Personali Stretti | RO-DBT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (earth strata - Canopy) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #fbe8e7;
+      --on-error-container: #7c1f1d;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Comic illustration semantic tones */
+      --comic-paper: #fdfaf4;
+      --skin-warm: #ebd1b8;
+      --skin-light: #f3dfd0;
+      --hair-dark: #383532;
+      --hair-ochre: #7d4e2d;
+      --shirt-sage: #5c8a6b;
+      --shirt-slate: #4b6b78;
+      --shirt-ochre: #b57b45;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-primary: 2px solid var(--primary);
+      --border-tertiary: 2px solid var(--tertiary);
+      --border-error: 2px solid var(--error);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Shared semantic tokens */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.1rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Top utility bar inside static header */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+
+    .top-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .back-link:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Canopy Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      animation: fadeSlideUp var(--dur-long) var(--ease-out) both;
+    }
+
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h2,
+    .card.is-leaf-highlight h3 {
+      color: var(--on-primary-container);
+    }
+
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    /* Almanac / Stage Cycle Strip (Canopy Signature) */
+    .stage-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .stage-strip-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .stage-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .stage-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .stage-cell:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: var(--surface-container);
+    }
+    .stage-cell.is-current {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+    }
+    .stage-cell.is-done {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .stage-cell.is-done.is-current {
+      box-shadow: inset 0 0 0 2px var(--on-primary), 0 0 0 2px var(--primary);
+    }
+    .stage-cell:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: 0.96875rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .badge-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge-leaf {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .input-box, .textarea-box, .select-box {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .textarea-box {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .input-row .field-group {
+      flex: 1 1 240px;
+    }
+
+    /* Participant Switcher Pills */
+    .player-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .player-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background: var(--background);
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .player-pill:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .player-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Comic Stage Container */
+    .comic-frame {
+      background: var(--comic-paper);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-soft);
+      margin-block: var(--space-md);
+    }
+    .comic-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--rounded);
+    }
+    .comic-caption {
+      margin: var(--space-sm) 0 0 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      border-top: var(--border-soft);
+      padding-top: var(--space-sm);
+    }
+
+    /* Multiple Choice Options */
+    .choices-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      min-height: 54px;
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      background: var(--background);
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+      background: var(--surface-container-low);
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+    .choice-btn.is-correct {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .choice-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .choice-btn.is-correct .choice-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .choice-btn.is-wrong .choice-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Psychoeducational Feedback Panels */
+    .feedback-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      animation: fadeSlideUp var(--dur-short) var(--ease-out) both;
+    }
+    .feedback-panel.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-left: 4px solid var(--error);
+    }
+    .feedback-panel.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--primary);
+    }
+    .feedback-panel h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+    }
+    .feedback-panel p {
+      margin: 0;
+    }
+
+    /* Pre-training Theory Collapsible / Box */
+    .theory-box {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      margin-bottom: var(--space-md);
+    }
+    .theory-box p {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Intimacy Thermometer Interactive Simulator */
+    .thermo-widget {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      margin-block: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .thermo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .thermo-sliders {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .slider-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .slider-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .thermo-visual-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: center;
+    }
+
+    /* Reflection Box */
+    .reflection-box {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .reflection-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Metrics / Summary Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-tile.is-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.85rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .metric-tile.is-highlight .metric-caption {
+      color: var(--on-primary-container);
+    }
+
+    /* Clinician Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      min-width: 160px;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    details.script-guide {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    details.script-guide summary {
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    pre.code-block {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .status-msg {
+      min-height: 1.5em;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .status-msg.is-ok { color: var(--positive); }
+    .status-msg.is-err { color: var(--error); }
+
+    .stage-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+
+    .site-footer {
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .is-hidden { display: none !important; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-md);
+      }
+      .card {
+        padding: var(--space-md);
+      }
+      .thermo-grid {
+        grid-template-columns: 1fr;
+      }
+      .stage-cell {
+        min-width: 40px;
+        height: 40px;
+      }
+      .choice-btn {
+        gap: var(--space-sm);
+        padding: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="site-header">
+      <div class="top-nav-row">
+        <a href="index.html" class="back-link" aria-label="Torna al menu principale">
+          <span aria-hidden="true">&#8592;</span> Menu Principale
+        </a>
+        <div class="nav-actions">
+          <button type="button" id="btn-toggle-player" class="btn btn-secondary" onclick="togglePlayerPanel()">
+            Partecipante: <span id="header-player-name">Seleziona</span>
+          </button>
+          <button type="button" id="btn-toggle-clinician" class="btn btn-tertiary" onclick="toggleClinicianPanel()">
+            Area Clinico
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <p class="kicker">Percorso RO-DBT · Capitolo 11</p>
+        <h1>Costruire Legami Personali Stretti</h1>
+        <p class="lede">
+          Un percorso interattivo a tappe su comunicazione e feedback: calibra l’apertura emotiva con <strong>Match+1</strong>, orientati con il <strong>Termometro dell’Intimità</strong>, resta aperto al feedback e impara dai segnali relazionali.
+        </p>
+      </div>
+    </header>
+
+    <!-- Multi-player Identification Panel -->
+    <section id="player-panel" class="card is-leaf-highlight" aria-labelledby="player-panel-title">
+      <p class="kicker">Identificazione Partecipante (Multi-Giocatore)</p>
+      <h2 id="player-panel-title">Chi sta giocando in questa sessione?</h2>
+      <p>
+        Ogni partecipante ha il proprio percorso salvato in modo indipendente, così più persone possono utilizzare il livello in momenti diversi sullo stesso dispositivo.
+      </p>
+
+      <div id="existing-players-wrap" class="is-hidden">
+        <span class="mono-label">Riprendi un profilo esistente</span>
+        <div id="existing-players-list" class="player-pill-grid"></div>
+      </div>
+
+      <div class="input-row" style="margin-top: var(--space-md);">
+        <div class="field-group">
+          <label for="new-player-input" class="field-label">Nuovo partecipante (Nome o Pseudonimo)</label>
+          <input type="text" id="new-player-input" class="input-box" maxlength="40" placeholder="Es. Giulia R. oppure Codice P04" onkeydown="if(event.key===`Enter`){createOrSelectPlayer();}">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="createOrSelectPlayer()">Inizia / Seleziona</button>
+      </div>
+      <p id="player-panel-msg" class="status-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Clinician Panel (PIN 1234) -->
+    <section id="clinician-panel" class="card is-interactive is-hidden" aria-labelledby="clinician-title">
+      <div class="top-nav-row" style="margin-bottom: var(--space-md);">
+        <div>
+          <p class="kicker">Area Riservata</p>
+          <h2 id="clinician-title">Area Clinico — Monitoraggio ed Esportazione</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="closeClinicianPanel()">Chiudi Area Clinico</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="clinician-pin-gate">
+        <p>Inserisci il PIN clinico per visualizzare le risposte di tutti i partecipanti, esportare il foglio Excel (.xlsx) o inviare i dati a Google Sheets.</p>
+        <div class="input-row">
+          <div class="field-group">
+            <label for="clinician-pin-input" class="field-label">PIN Clinico</label>
+            <input type="password" id="clinician-pin-input" class="input-box" inputmode="numeric" maxlength="10" placeholder="Inserisci PIN (4 cifre)" onkeydown="if(event.key===`Enter`){verifyClinicianPin();}">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="verifyClinicianPin()">Sblocca Area Clinico</button>
+        </div>
+        <p id="clinician-pin-msg" class="status-msg" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Clinician Unlocked Content -->
+      <div id="clinician-content" class="is-hidden" style="display: grid; gap: var(--space-lg);">
+        <div class="metrics-grid" id="clinician-metrics"></div>
+
+        <!-- Export & Google Sheets Controls -->
+        <div class="theory-box" style="display: grid; gap: var(--space-md); margin-bottom: 0;">
+          <div>
+            <h3>Esportazione Excel e Invio Automatico Google Sheets</h3>
+            <p>
+              Il file <strong>.xlsx</strong> genera un foglio dedicato al capitolo (<code>Capitolo 11</code>) con i <strong>nomi dei partecipanti in ascissa (colonne)</strong> e le <strong>domande di riflessione in ordinata (righe)</strong>.
+            </p>
+          </div>
+
+          <div class="nav-actions">
+            <button type="button" class="btn btn-primary" onclick="exportExcelXlsx()">
+              Scarica Excel (.xlsx) — Capitolo 11
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportCsvFallback()">
+              Scarica copia CSV
+            </button>
+          </div>
+
+          <div class="input-row">
+            <div class="field-group">
+              <label for="apps-script-url" class="field-label">URL Web App Google Apps Script (invio automatico a Google Sheets)</label>
+              <input type="text" id="apps-script-url" class="input-box" placeholder="Incolla URL Web App Apps Script (termina con /exec)" oninput="saveAppsScriptConfig()">
+            </div>
+            <button type="button" class="btn btn-tertiary" onclick="sendToGoogleSheets(false)">
+              Invia ora a Google Sheets
+            </button>
+          </div>
+
+          <label style="display: flex; align-items: center; gap: var(--space-sm); cursor: pointer; font-weight: 600;">
+            <input type="checkbox" id="apps-script-auto" onchange="saveAppsScriptConfig()" style="width: 20px; height: 20px; accent-color: var(--primary);">
+            <span>Invia automaticamente a Google Sheets ogni volta che un partecipante salva una riflessione</span>
+          </label>
+
+          <p id="clinician-export-msg" class="status-msg" role="status" aria-live="polite"></p>
+
+          <details class="script-guide">
+            <summary>Mostra codice Google Apps Script pronto per il tuo Foglio Google (doPost)</summary>
+            <p class="field-hint" style="margin-top: var(--space-sm);">
+              Nel tuo Foglio Google apri <strong>Estensioni &gt; Apps Script</strong>, incolla questo codice, distribuisci come <strong>App web</strong> (accesso: Chiunque) e incolla l’URL <code>/exec</code> nel campo qui sopra.
+            </p>
+            <pre class="code-block" id="apps-script-snippet"></pre>
+          </details>
+        </div>
+
+        <!-- Matrix Preview Table -->
+        <div>
+          <h3>Anteprima Matrice Riflessioni (Colonne: Partecipanti · Righe: Riflessioni)</h3>
+          <div class="table-wrap" id="clinician-matrix-wrap"></div>
+        </div>
+
+        <!-- Danger zone: reset single or all with 2-step confirmation -->
+        <div class="nav-actions">
+          <button type="button" id="btn-reset-all" class="btn btn-danger" onclick="handleResetAll(this)">
+            Azzera tutti i dati locali
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Game Area -->
+    <main id="game-workspace" class="is-hidden" style="display: grid; gap: var(--space-lg);">
+      <!-- Canopy Almanac / Stage Rhythm Strip -->
+      <nav class="stage-strip" aria-label="Avanzamento tappe del Livello 11">
+        <div class="stage-strip-meta">
+          <span class="mono-label" id="strip-player-label">Partecipante attivo</span>
+          <span id="strip-progress-text" style="font-weight: 700;">Tappa 1 di 5</span>
+        </div>
+        <div class="stage-cells" id="stage-cells-container"></div>
+      </nav>
+
+      <!-- Stage Content Card -->
+      <section id="stage-card" class="card is-interactive" aria-live="polite"></section>
+
+      <!-- Final Summary Card (shown when viewing summary) -->
+      <section id="summary-card" class="card is-hidden" aria-live="polite"></section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Adattato dai principi clinici di <em>The Radically Open DBT Workbook for Eating Disorders</em> (Cap. 11: Building Close Personal Bonds).</span>
+      <a href="index.html" class="back-link">
+        <span aria-hidden="true">&#8592;</span> Torna al Menu Principale
+      </a>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA MODEL & PSYCHOEDUCATIONAL CONTENT (CAPITOLO 11 RO-DBT)
+       ========================================================================= */
+
+    const CLINICIAN_PIN = `1234`;
+    const CHAPTER_SHEET_NAME = `Capitolo 11`;
+
+    const STAGES = [
+      {
+        id: `tappa1`,
+        shortCode: `T1`,
+        title: `La Regola del Match+1`,
+        kicker: `Tappa 1 di 5 · Calibrare l’apertura emotiva`,
+        theoryTitle: `Cos’è Match+1 in RO-DBT?`,
+        theoryText: `Nell’ipercontrollo oscilliamo spesso tra la chiusura totale (parlare solo di fatti neutri, livello 0–1) e sfoghi improvvisi (livello 9–10). La regola del Match+1 ci invita a sintonizzarci sul livello di apertura dell’altra persona e aggiungere un solo piccolo passo (+1): abbastanza autentico da creare vicinanza, abbastanza graduale da proteggere la sicurezza reciproca.`,
+        comicCaption: `Al tavolino dopo il laboratorio di ceramica, Marco condivide un lieve stato di stress (livello 3). Giulia deve decidere quanto aprirsi.`,
+        comicSvg: function () {
+          return `
+            <svg viewBox="0 0 720 260" class="comic-svg" role="img" aria-label="Fumetto Tappa 1: Marco al tavolino dice di essere sotto pressione; Giulia riflette sulla risposta">
+              <rect x="0" y="0" width="720" height="260" rx="12" fill="var(--surface-container-low)"/>
+              <!-- Panel 1 -->
+              <rect x="14" y="14" width="338" height="232" rx="10" fill="var(--comic-paper)" stroke="var(--outline-variant)" stroke-width="2"/>
+              <text x="28" y="36" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">SCENA 1 · APERTURA LIVELLO 3</text>
+              <!-- Table -->
+              <rect x="40" y="196" width="286" height="50" rx="6" fill="var(--surface-container)"/>
+              <ellipse cx="145" cy="192" rx="18" ry="6" fill="var(--outline-variant)"/>
+              <rect x="135" y="172" width="20" height="20" rx="4" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <!-- Marco Character -->
+              <circle cx="108" cy="122" r="28" fill="var(--skin-warm)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M80 116 Q108 82 136 114 Q130 94 108 92 Q86 94 80 116 Z" fill="var(--hair-dark)"/>
+              <circle cx="98" cy="120" r="2.5" fill="var(--on-surface)"/>
+              <circle cx="118" cy="120" r="2.5" fill="var(--on-surface)"/>
+              <path d="M100 135 Q108 131 116 136" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M74 196 C74 160 142 160 142 196 Z" fill="var(--shirt-slate)" stroke="var(--on-surface)" stroke-width="2"/>
+              <!-- Speech bubble Marco -->
+              <rect x="150" y="54" width="188" height="92" rx="12" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <polygon points="150,118 136,126 156,130" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <line x1="150" y1="117" x2="155" y2="131" stroke="var(--background)" stroke-width="3"/>
+              <text x="164" y="78" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">«Questa settimana al lavoro</text>
+              <text x="164" y="96" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">sono stato sotto pressione:</text>
+              <text x="164" y="114" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">faccio fatica a staccare</text>
+              <text x="164" y="132" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">la sera.»</text>
+
+              <!-- Panel 2 -->
+              <rect x="368" y="14" width="338" height="232" rx="10" fill="var(--comic-paper)" stroke="var(--outline-variant)" stroke-width="2"/>
+              <text x="382" y="36" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">SCENA 2 · IL TURNO DI GIULIA</text>
+              <rect x="394" y="196" width="286" height="50" rx="6" fill="var(--surface-container)"/>
+              <!-- Giulia Character -->
+              <circle cx="594" cy="122" r="28" fill="var(--skin-light)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M564 126 Q564 88 594 88 Q624 88 624 126 L628 154 L616 146 Q594 102 572 146 L560 154 Z" fill="var(--hair-ochre)"/>
+              <circle cx="584" cy="120" r="2.5" fill="var(--on-surface)"/>
+              <circle cx="604" cy="120" r="2.5" fill="var(--on-surface)"/>
+              <path d="M586 135 Q594 137 602 135" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M560 196 C560 160 628 160 628 196 Z" fill="var(--shirt-sage)" stroke="var(--on-surface)" stroke-width="2"/>
+              <!-- Thought bubble -->
+              <rect x="384" y="60" width="166" height="84" rx="16" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle cx="556" cy="122" r="5" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <circle cx="566" cy="126" r="3" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="398" y="84" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="var(--on-primary-container)">Come rispondo?</text>
+              <text x="398" y="104" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">Resto chiusa sui fatti,</text>
+              <text x="398" y="122" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">faccio Match+1 (liv. 4),</text>
+              <text x="398" y="138" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">o svuoto tutto?</text>
+            </svg>`;
+        },
+        question: `Quale risposta applica la regola del Match+1 (sintonizzarsi sul livello 3 di Marco e fare un passo graduale al livello 4)?`,
+        choices: [
+          {
+            id: `A`,
+            text: `«Ah, capisco. Comunque hai visto che bella giornata oggi? A proposito, sai se la prossima settimana cambiano gli orari del corso?»`,
+            isCorrect: false,
+            feedbackTitle: `Chiusura protettiva (Livello 0–1: deviazione sui fatti)`,
+            feedbackText: `Nell’ipercontrollo cambiare discorso verso argomenti neutri serve spesso a evitare il disagio della vulnerabilità o la paura di "non sapere cosa dire". Tuttavia, ignorare un’apertura di livello 3 manda all’altro il segnale implicito di chiusura emotiva e raffredda la connessione.`
+          },
+          {
+            id: `B`,
+            text: `«Ti capisco, anch’io in questi giorni mi sento piuttosto tesa. Ieri sera ero così preoccupata per un errore al lavoro che ho faticato a prendere sonno: tu come fai a staccare?»`,
+            isCorrect: true,
+            feedbackTitle: `Match+1 riuscito (Mente Flessibile)`,
+            feedbackText: `Giulia valida lo stato di Marco (Match al livello 3) e condivide un piccolo dettaglio autentico sulla propria vulnerabilità quotidiana (livello 4: preoccupazione per un errore e difficoltà a dormire), restituendo la parola con curiosità. Questo invito graduale costruisce fiducia passo dopo passo.`
+          },
+          {
+            id: `C`,
+            text: `«Guarda, non parlarmene: io sono completamente a pezzi, ho pianto tutta la notte pensando che la mia vita non abbia senso e che nessuno possa capirmi davvero.»`,
+            isCorrect: false,
+            feedbackTitle: `Salto eccessivo (Livello 9–10: sovra-esposizione improvvisa)`,
+            feedbackText: `Condividere un dolore profondo ha grande valore quando la relazione è già pronta e c’è un accordo implicito o esplicito. Saltare di colpo dal livello 3 al livello 9–10 può però sovraccaricare l’interlocutore e generare imbarazzo o distanza anziché vicinanza.`
+          }
+        ],
+        reflectionPrompt: `Pensa a una conversazione recente con una persona a cui vorresti avvicinarti: in quale momento sei rimasto su fatti neutri per proteggerti, e quale piccolo "+1" (un’emozione lieve, una piccola preoccupazione o preferenza personale) potresti condividere la prossima volta?`
+      },
+      {
+        id: `tappa2`,
+        shortCode: `T2`,
+        title: `Il Termometro dell’Intimità`,
+        kicker: `Tappa 2 di 5 · Diversi bisogni di intimità`,
+        theoryTitle: `Temperatura confortevole e differenze individuali`,
+        theoryText: `Sul Termometro dell’Intimità (da 0 = distanza formale a 10 = vulnerabilità profonda), ogni persona ha una propria fascia di comfort, che cambia anche in base a stanchezza e stress. Quando due bisogni non coincidono, l’ipercontrollo interpreta la differenza come rifiuto ("non le importo") o invadenza. La Mente Flessibile riconosce la legittimità di entrambi i bisogni e negozia con chiarezza.`,
+        hasThermometer: true,
+        comicCaption: `Giulia vorrebbe sfogarsi al telefono (bisogno attuale: 7/10). Sofia risponde al messaggio dicendo che stasera è molto stanca (bisogno attuale: 3/10).`,
+        comicSvg: function () {
+          return `
+            <svg viewBox="0 0 720 260" class="comic-svg" role="img" aria-label="Fumetto Tappa 2: Sofia chiede spazio stasera con termometro a 3, Giulia si sente a 7">
+              <rect x="0" y="0" width="720" height="260" rx="12" fill="var(--surface-container-low)"/>
+              <!-- Left Panel: Sofia -->
+              <rect x="14" y="14" width="338" height="232" rx="10" fill="var(--comic-paper)" stroke="var(--outline-variant)" stroke-width="2"/>
+              <text x="28" y="36" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">SOFIA · TERMOMETRO OGGI: 3/10</text>
+              <circle cx="92" cy="132" r="27" fill="var(--skin-warm)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M65 126 Q92 94 119 126 L124 162 L110 154 L74 154 L60 162 Z" fill="var(--hair-dark)"/>
+              <path d="M80 128 Q85 132 90 128" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M96 128 Q101 132 106 128" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M85 144 Q92 142 99 144" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M58 214 C58 174 126 174 126 214 Z" fill="var(--shirt-ochre)" stroke="var(--on-surface)" stroke-width="2"/>
+              <!-- Speech bubble Sofia -->
+              <rect x="134" y="54" width="204" height="104" rx="12" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <polygon points="134,122 120,130 140,134" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <line x1="134" y1="121" x2="140" y2="135" stroke="var(--background)" stroke-width="3"/>
+              <text x="148" y="78" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">«Ti voglio bene, ma stasera</text>
+              <text x="148" y="96" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">ho la testa fusa e ho bisogno</text>
+              <text x="148" y="114" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">di un po’ di silenzio da sola.</text>
+              <text x="148" y="132" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Ci sentiamo domani?»</text>
+              <!-- Mini thermometer bar Sofia -->
+              <rect x="148" y="180" width="160" height="14" rx="7" fill="var(--surface-container-high)"/>
+              <rect x="148" y="180" width="48" height="14" rx="7" fill="var(--data-4)"/>
+              <text x="148" y="212" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Bisogno attuale di spazio</text>
+
+              <!-- Right Panel: Giulia -->
+              <rect x="368" y="14" width="338" height="232" rx="10" fill="var(--comic-paper)" stroke="var(--outline-variant)" stroke-width="2"/>
+              <text x="382" y="36" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">GIULIA · TERMOMETRO OGGI: 7/10</text>
+              <circle cx="620" cy="132" r="27" fill="var(--skin-light)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M590 136 Q590 98 620 98 Q650 98 650 136 L654 162 L640 154 Q620 112 600 154 L586 162 Z" fill="var(--hair-ochre)"/>
+              <circle cx="610" cy="130" r="2.5" fill="var(--on-surface)"/>
+              <circle cx="630" cy="130" r="2.5" fill="var(--on-surface)"/>
+              <path d="M612 145 Q620 140 628 145" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M586 214 C586 174 654 174 654 214 Z" fill="var(--shirt-sage)" stroke="var(--on-surface)" stroke-width="2"/>
+              <!-- Thought bubble Giulia -->
+              <rect x="384" y="54" width="194" height="96" rx="14" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="398" y="78" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="var(--on-tertiary-container)">Io cercavo vicinanza (7),</text>
+              <text x="398" y="96" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="var(--on-tertiary-container)">lei ha bisogno di spazio (3).</text>
+              <text x="398" y="118" font-family="var(--font-body)" font-size="12" fill="var(--on-tertiary-container)">Significa che mi rifiuta o è</text>
+              <text x="398" y="134" font-family="var(--font-body)" font-size="12" fill="var(--on-tertiary-container)">solo una differenza di oggi?</text>
+              <!-- Mini thermometer bar Giulia -->
+              <rect x="398" y="180" width="160" height="14" rx="7" fill="var(--surface-container-high)"/>
+              <rect x="398" y="180" width="112" height="14" rx="7" fill="var(--tertiary)"/>
+              <text x="398" y="212" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Bisogno attuale di contatto</text>
+            </svg>`;
+        },
+        question: `Quale risposta gestisce in modo sano la differenza sul Termometro dell’Intimità?`,
+        choices: [
+          {
+            id: `A`,
+            text: `«Tranquilla, non importa. Non ti disturbo più, me la cavo da sola come faccio sempre.»`,
+            isCorrect: false,
+            feedbackTitle: `Ritiro punitivo e lettura di rifiuto`,
+            feedbackText: `Interpretare il bisogno di spazio altrui come disinteresse personale attiva il ritiro silenzioso (stonewalling) o frasi passivo-aggressive come "me la cavo da sola". Questo punisce l’onestà di Sofia e rende più difficile negoziare in futuro.`
+          },
+          {
+            id: `B`,
+            text: `«Ma ci vogliono solo dieci minuti! Se fossimo davvero amiche non mi lasceresti sola proprio quando ho bisogno di sfogarmi.»`,
+            isCorrect: false,
+            feedbackTitle: `Pressione sui confini e colpevolizzazione`,
+            feedbackText: `Spingere l’altra persona a salire subito al proprio livello sul Termometro dell’Intimità compromette la sicurezza sociale. L’intimità non nasce dall’obbligo, ma dalla scelta libera e dal rispetto reciproco dei limiti.`
+          },
+          {
+            id: `C`,
+            text: `«Grazie per avermelo detto con sincerità. Stasera avevo voglia di parlare un po’, ma capisco che tu sia scarica: riposati e ci sentiamo domani alle 18?»`,
+            isCorrect: true,
+            feedbackTitle: `Accettazione dei bisogni diversi e ponte relazionale`,
+            feedbackText: `Giulia riconosce il limite di Sofia senza prenderlo come un rifiuto, esprime con semplicità il proprio bisogno senza colpevolizzare e propone un momento concreto per ritrovarsi. È così che il Termometro resta sicuro per entrambe.`
+          }
+        ],
+        reflectionPrompt: `Dove si colloca di solito la tua "temperatura confortevole" sul Termometro dell’Intimità (0–10)? Come reagisci interiormente (pensieri e sensazioni fisiche) quando una persona cara chiede più distanza — o più vicinanza — rispetto a te?`
+      },
+      {
+        id: `tappa3`,
+        shortCode: `T3`,
+        title: `Rimanere Aperti al Feedback`,
+        kicker: `Tappa 3 di 5 · Stay Open to Feedback`,
+        theoryTitle: `Disattivare la difesa e attivare la sicurezza sociale`,
+        theoryText: `Quando riceviamo un’osservazione scomoda, il sistema di minaccia si attiva in automatico: mascella tesa, respiro corto, bisogno di giustificarsi o chiudersi. In RO-DBT, "Stay Open to Feedback" significa regolare prima i segnali corporei (spalle morbide, espiro lento, sguardo aperto) e rispondere con curiosità anziché con un muro difensivo.`,
+        comicCaption: `Durante una passeggiata, Marco offre a Giulia un feedback sincero su come la percepisce quando parlano di lavoro.`,
+        comicSvg: function () {
+          return `
+            <svg viewBox="0 0 720 260" class="comic-svg" role="img" aria-label="Fumetto Tappa 3: Marco dà un feedback sincero a Giulia, che nota la propria tensione corporea">
+              <rect x="0" y="0" width="720" height="260" rx="12" fill="var(--surface-container-low)"/>
+              <!-- Panel 1 -->
+              <rect x="14" y="14" width="366" height="232" rx="10" fill="var(--comic-paper)" stroke="var(--outline-variant)" stroke-width="2"/>
+              <text x="28" y="36" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">SCENA 1 · IL FEEDBACK</text>
+              <circle cx="88" cy="142" r="27" fill="var(--skin-warm)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M61 136 Q88 102 115 134 Q109 114 88 112 Q67 114 61 136 Z" fill="var(--hair-dark)"/>
+              <circle cx="78" cy="140" r="2.5" fill="var(--on-surface)"/>
+              <circle cx="98" cy="140" r="2.5" fill="var(--on-surface)"/>
+              <path d="M80 155 Q88 152 96 155" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M54 224 C54 182 122 182 122 224 Z" fill="var(--shirt-slate)" stroke="var(--on-surface)" stroke-width="2"/>
+              <!-- Speech bubble Marco -->
+              <rect x="130" y="54" width="234" height="114" rx="12" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <polygon points="130,130 116,138 136,142" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <line x1="130" y1="129" x2="136" y2="143" stroke="var(--background)" stroke-width="3"/>
+              <text x="144" y="78" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">«Posso dirti una cosa? Quando</text>
+              <text x="144" y="96" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">parliamo di lavoro sembri sempre</text>
+              <text x="144" y="114" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">così impeccabile che non capisco</text>
+              <text x="144" y="132" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">come stai davvero, e mi sento</text>
+              <text x="144" y="150" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">un po’ distante da te.»</text>
+
+              <!-- Panel 2: Giulia somatic alert -->
+              <rect x="394" y="14" width="312" height="232" rx="10" fill="var(--comic-paper)" stroke="var(--outline-variant)" stroke-width="2"/>
+              <text x="408" y="36" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--error)">SCENA 2 · ALLERTA NEL CORPO</text>
+              <circle cx="622" cy="142" r="27" fill="var(--skin-light)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M592 146 Q592 108 622 108 Q652 108 652 146 L656 172 L642 164 Q622 122 602 164 L588 172 Z" fill="var(--hair-ochre)"/>
+              <circle cx="612" cy="140" r="2.5" fill="var(--on-surface)"/>
+              <circle cx="632" cy="140" r="2.5" fill="var(--on-surface)"/>
+              <line x1="613" y1="155" x2="631" y2="155" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M588 224 C588 182 656 182 656 224 Z" fill="var(--shirt-sage)" stroke="var(--on-surface)" stroke-width="2"/>
+              <!-- Tension zigzag lines -->
+              <polyline points="578,162 568,154 576,148" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round"/>
+              <polyline points="666,162 676,154 668,148" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round"/>
+              <rect x="408" y="58" width="166" height="96" rx="12" fill="var(--error-container)" stroke="var(--error)" stroke-width="1.6"/>
+              <text x="420" y="80" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-error-container)">Impulso automatico:</text>
+              <text x="420" y="100" font-family="var(--font-body)" font-size="12" fill="var(--on-error-container)">Spalle rigide, cuore rapido.</text>
+              <text x="420" y="118" font-family="var(--font-body)" font-size="12" fill="var(--on-error-container)">"Devo difendermi subito</text>
+              <text x="420" y="136" font-family="var(--font-body)" font-size="12" fill="var(--on-error-container)">o sparire nel silenzio!"</text>
+            </svg>`;
+        },
+        question: `Come può Giulia mettere in pratica "Stay Open to Feedback" in questo istante?`,
+        choices: [
+          {
+            id: `A`,
+            text: `«Ma non è vero, io non voglio sembrare impeccabile! È che tu non sai quanto è dura nel mio ufficio, cerco solo di non lamentarmi sempre.»`,
+            isCorrect: false,
+            feedbackTitle: `Difensività immediata (protezione dell’immagine)`,
+            feedbackText: `Giustificarsi di slancio blocca l’ascolto e invalida la percezione di Marco. Anche se la nostra intenzione era buona, rispondere sulla difensiva segnala che offrire un feedback onesto non è sicuro e scoraggia future aperture.`
+          },
+          {
+            id: `B`,
+            text: `«Hai ragione, scusa, sbaglio sempre tutto. Prometto che d’ora in poi non parlerò più di lavoro.» (Abbassa lo sguardo e cambia discorso).`,
+            isCorrect: false,
+            feedbackTitle: `Compiacenza passiva (appeasement) e chiusura`,
+            feedbackText: `Dare subito ragione in modo assoluto per far finire il disagio non è vera apertura: è una strategia di sottomissione o evitamento che alimenta vergogna e impedisce di capire cosa sia realmente accaduto.`
+          },
+          {
+            id: `C`,
+            text: `(Rilassa le spalle, espira lentamente e mantiene lo sguardo morbido) «Grazie per avermelo detto, anche se all’inizio mi fa un po’ effetto. Mi fai un esempio concreto così capisco meglio?»`,
+            isCorrect: true,
+            feedbackTitle: `Sicurezza sociale attivata e apertura curiosa`,
+            feedbackText: `Giulia regola prima la propria fisiologia (disattivando l’allarme), riconosce con onestà il proprio disagio lieve senza chiudersi e chiede un esempio con genuina curiosità. È la base di "Stay Open to Feedback".`
+          }
+        ],
+        reflectionPrompt: `Quando qualcuno ti offre un feedback o una critica costruttiva, qual è il primo segnale fisico di chiusura che noti nel tuo corpo (es. spalle rigide, fiato corto, sorriso tirato) e qual è la tua reazione automatica più frequente?`
+      },
+      {
+        id: `tappa4`,
+        shortCode: `T4`,
+        title: `Imparare dal Feedback`,
+        kicker: `Tappa 4 di 5 · Learning from Feedback`,
+        theoryTitle: `Masticare il feedback con Auto-Indagine (Self-Enquiry)`,
+        theoryText: `In RO-DBT, "Learning from Feedback" usa la metafora del masticare il cibo: non lo si ingoia intero senza pensare, né lo si sputa via subito. Si riflette chiedendosi: "Quale piccolo nucleo di verità utile c’è qui? Come posso usarlo per vivere più vicino ai miei Valori, anziché per punirmi?"`,
+        comicCaption: `La sera seguente, Giulia ripensa alle parole di Marco davanti a una tisana e decide come elaborare il feedback.`,
+        comicSvg: function () {
+          return `
+            <svg viewBox="0 0 720 260" class="comic-svg" role="img" aria-label="Fumetto Tappa 4: Giulia riflette con calma sul feedback di Marco usando Self-Enquiry">
+              <rect x="0" y="0" width="720" height="260" rx="12" fill="var(--surface-container-low)"/>
+              <rect x="14" y="14" width="692" height="232" rx="10" fill="var(--comic-paper)" stroke="var(--outline-variant)" stroke-width="2"/>
+              <text x="30" y="38" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">AUTO-INDAGINE · MASTICARE IL FEEDBACK</text>
+              <!-- Giulia calm at home -->
+              <circle cx="128" cy="134" r="32" fill="var(--skin-light)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M94 138 Q94 94 128 94 Q162 94 162 138 L167 170 L150 160 Q128 110 106 160 L89 170 Z" fill="var(--hair-ochre)"/>
+              <circle cx="116" cy="132" r="2.8" fill="var(--on-surface)"/>
+              <circle cx="140" cy="132" r="2.8" fill="var(--on-surface)"/>
+              <path d="M120 149 Q128 153 136 149" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M88 228 C88 180 168 180 168 228 Z" fill="var(--shirt-sage)" stroke="var(--on-surface)" stroke-width="2"/>
+              <!-- Mug -->
+              <rect x="176" y="196" width="24" height="26" rx="4" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.8"/>
+              <path d="M184 188 Q182 180 186 174 M192 188 Q190 180 194 174" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-linecap="round"/>
+
+              <!-- 3-step reflection cards inside comic -->
+              <rect x="236" y="56" width="446" height="52" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="252" y="78" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">1. OSSERVARE SENZA GIUDICARE</text>
+              <text x="252" y="96" font-family="var(--font-body)" font-size="12.5" fill="var(--on-surface)">«Sento ancora un pizzico di fastidio, ma non è un attacco personale.»</text>
+
+              <rect x="236" y="118" width="446" height="52" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="252" y="140" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">2. CERCARE IL NOCCIOLO UTILE</text>
+              <text x="252" y="158" font-family="var(--font-body)" font-size="12.5" fill="var(--on-surface)">«Che cosa mi aiuta davvero a costruire il legame che desidero?»</text>
+
+              <rect x="236" y="180" width="446" height="50" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="252" y="201" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary-container)">3. SCEGLIERE UN PASSO DI VALORE</text>
+              <text x="252" y="219" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-primary-container)">«Quale nuova piccola apertura voglio provare con Mente Flessibile?»</text>
+            </svg>`;
+        },
+        question: `Quale conclusione mostra che Giulia sta davvero imparando dal feedback (Learning from Feedback)?`,
+        choices: [
+          {
+            id: `A`,
+            text: `«Devo correggermi subito: da domani mi sforzerò di raccontare tutti i miei difetti a chiunque, così nessuno potrà più dire che sono fredda.»`,
+            isCorrect: false,
+            feedbackTitle: `Nuova regola rigida e perfezionismo`,
+            feedbackText: `Trasformare un feedback in un’imposizione estrema ("devo raccontare tutto a chiunque") riproduce la stessa rigidità dell’ipercontrollo. La vulnerabilità autentica segue i propri valori e il contesto, non un obbligo performativo.`
+          },
+          {
+            id: `B`,
+            text: `«Ammetterlo mi costa fatica, ma ha un fondo di verità: quando temo il giudizio indosso l’armatura di chi gestisce tutto. Per restare fedele al valore dell’autenticità, proverò a condividere un piccolo dubbio reale.»`,
+            isCorrect: true,
+            feedbackTitle: `Apprendimento autentico guidato dai Valori`,
+            feedbackText: `Giulia integra il nucleo utile del feedback tramite Self-Enquiry, riconosce il proprio schema protettivo senza auto-punirsi e collega il cambiamento al proprio valore personale di autenticità, scegliendo un passo graduale.`
+          },
+          {
+            id: `C`,
+            text: `«In fondo è Marco che è troppo emotivo e vede freddezza ovunque. Non c’è nulla di utile in quello che ha detto.»`,
+            isCorrect: false,
+            feedbackTitle: `Svalutazione della fonte (rifiuto del Dono di Verità)`,
+            feedbackText: `Screditare chi ci ha offerto un’osservazione difende momentaneamente l’orgoglio, ma spreca un "Dono di Verità" (Gift of Truth) e lascia intatta la distanza nella relazione.`
+          }
+        ],
+        reflectionPrompt: `Ripensa a un feedback che all’inizio ti aveva infastidito: provando a "masticarlo" oggi con curiosità, quale piccolo nucleo utile (anche solo il 10%) contiene, e a quale tuo Valore personale può avvicinarti?`
+      },
+      {
+        id: `tappa5`,
+        shortCode: `T5`,
+        title: `La Prova Finale del Legame`,
+        kicker: `Tappa 5 di 5 · Sintesi integrata`,
+        theoryTitle: `Mettere insieme tutto il Capitolo 11`,
+        theoryText: `Nei legami stretti autentici, Match+1, Termometro dell’Intimità, apertura al feedback e apprendimento lavorano insieme. Quando qualcuno ci offre vulnerabilità e ci segnala un timore sulla nostra reazione, possiamo riparare la fiducia segnalando sicurezza sociale e sincerità.`,
+        comicCaption: `Qualche giorno dopo, Sofia riprende il discorso dell’altra sera condividendo una sua paura legata a episodi passati.`,
+        comicSvg: function () {
+          return `
+            <svg viewBox="0 0 720 260" class="comic-svg" role="img" aria-label="Fumetto Tappa 5: Sofia si apre con vulnerabilità sul timore che Giulia si chiuda in silenzio">
+              <rect x="0" y="0" width="720" height="260" rx="12" fill="var(--surface-container-low)"/>
+              <rect x="14" y="14" width="692" height="232" rx="10" fill="var(--comic-paper)" stroke="var(--outline-variant)" stroke-width="2"/>
+              <text x="30" y="38" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">SCENA FINALE · RIPARAZIONE E VICINANZA</text>
+
+              <!-- Sofia -->
+              <circle cx="100" cy="144" r="28" fill="var(--skin-warm)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M72 138 Q100 104 128 138 L133 172 L118 164 L82 164 L67 172 Z" fill="var(--hair-dark)"/>
+              <circle cx="90" cy="142" r="2.5" fill="var(--on-surface)"/>
+              <circle cx="110" cy="142" r="2.5" fill="var(--on-surface)"/>
+              <path d="M92 157 Q100 154 108 157" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M64 226 C64 182 136 182 136 226 Z" fill="var(--shirt-ochre)" stroke="var(--on-surface)" stroke-width="2"/>
+
+              <!-- Sofia bubble -->
+              <rect x="144" y="60" width="286" height="106" rx="12" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <polygon points="144,132 130,140 150,144" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <line x1="144" y1="131" x2="150" y2="145" stroke="var(--background)" stroke-width="3"/>
+              <text x="158" y="84" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">«Scusa per l’altra sera... A volte</text>
+              <text x="158" y="102" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">ho paura che se ti dico di no</text>
+              <text x="158" y="120" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">poi tu ti allontani in silenzio,</text>
+              <text x="158" y="138" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">come è successo mesi fa.»</text>
+
+              <!-- Giulia -->
+              <circle cx="620" cy="144" r="28" fill="var(--skin-light)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M590 148 Q590 110 620 110 Q650 110 650 148 L654 174 L640 166 Q620 124 600 166 L586 174 Z" fill="var(--hair-ochre)"/>
+              <circle cx="610" cy="142" r="2.5" fill="var(--on-surface)"/>
+              <circle cx="630" cy="142" r="2.5" fill="var(--on-surface)"/>
+              <path d="M612 157 Q620 162 628 157" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M584 226 C584 182 656 182 656 226 Z" fill="var(--shirt-sage)" stroke="var(--on-surface)" stroke-width="2"/>
+
+              <!-- Giulia prompt -->
+              <rect x="448" y="70" width="136" height="84" rx="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+              <text x="462" y="94" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-primary-container)">Momento chiave:</text>
+              <text x="462" y="114" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">Sofia ha fatto un</text>
+              <text x="462" y="130" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">grande passo +1</text>
+              <text x="462" y="146" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">con un feedback!</text>
+            </svg>`;
+        },
+        question: `Quale risposta integra Match+1, rispetto del Termometro dell’Intimità e apertura al feedback?`,
+        choices: [
+          {
+            id: `A`,
+            text: `«Ma figurati, non devi proprio pensarci! Io non ci ho fatto caso per niente, è già tutto dimenticato.»`,
+            isCorrect: false,
+            feedbackTitle: `Minimizzazione ed evitamento emotivo`,
+            feedbackText: `Tagliare corto con "non ci ho fatto caso" sminuisce il rischio emotivo che Sofia si è presa aprendosi. Quando qualcuno condivide una vulnerabilità di livello 6–7, rispondere minimizzando chiude la porta alla riparazione profonda.`
+          },
+          {
+            id: `B`,
+            text: `«Grazie di avermelo detto con tanta sincerità. In effetti in passato quando mi sentivo ferita tendevo a chiudermi per paura di pesare. Ci tengo che tu sappia che puoi dirmi i tuoi limiti senza perdermi.»`,
+            isCorrect: true,
+            feedbackTitle: `Legame autentico costruito con Mente Flessibile`,
+            feedbackText: `Giulia accoglie il feedback senza difendersi, riconosce con onestà il proprio vecchio schema di chiusura (Match+1 autentico), valida i diversi bisogni sul Termometro e segnala sicurezza relazionale.`
+          },
+          {
+            id: `C`,
+            text: `«Beh, però anche tu mesi fa sei sparita per due settimane senza spiegazioni, quindi è comprensibile che io poi mi chiuda.»`,
+            isCorrect: false,
+            feedbackTitle: `Contro-accusa e contabilità dei torti`,
+            feedbackText: `Rispondere a una richiesta di vicinanza tirando fuori colpe passate trasforma il dialogo in una gara difensiva, attivando il sistema di minaccia di entrambe.`
+          }
+        ],
+        reflectionPrompt: `Qual è il prossimo passo concreto (piccolo, realistico e guidato dai tuoi Valori) che vuoi sperimentare questa settimana in un tuo legame personale usando Match+1, il Termometro dell’Intimità o l’apertura al feedback?`
+      }
+    ];
+
+    /* =========================================================================
+       APP STATE (PERSISTED ONLY VIA window.notebookAppApi)
+       ========================================================================= */
+
+    let appState = {
+      activePlayerId: null,
+      participants: {},
+      clinicianConfig: {
+        appsScriptUrl: ``,
+        autoSend: false
+      }
+    };
+
+    let clinicianUnlocked = false;
+    let viewingSummary = false;
+
+    function createEmptyParticipant(name) {
+      const stagesMap = {};
+      for (let i = 0; i < STAGES.length; i++) {
+        stagesMap[STAGES[i].id] = {
+          triedIds: [],
+          lastSelectedId: null,
+          solved: false,
+          firstTryCorrect: null,
+          reflection: ``
+        };
+      }
+      return {
+        id: `p_` + Date.now() + `_` + Math.random().toString(36).slice(2, 7),
+        name: name,
+        currentStageIndex: 0,
+        thermometerSelf: 6,
+        thermometerOther: 4,
+        stages: stagesMap,
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Silently ignore if outside host */
+        }
+      }
+    }
+
+    function getActiveParticipant() {
+      if (!appState.activePlayerId) return null;
+      return appState.participants[appState.activePlayerId] || null;
+    }
+
+    function countSolvedStages(p) {
+      if (!p || !p.stages) return 0;
+      let count = 0;
+      for (let i = 0; i < STAGES.length; i++) {
+        const st = p.stages[STAGES[i].id];
+        if (st && st.solved) count++;
+      }
+      return count;
+    }
+
+    function countFirstTryStages(p) {
+      if (!p || !p.stages) return 0;
+      let count = 0;
+      for (let i = 0; i < STAGES.length; i++) {
+        const st = p.stages[STAGES[i].id];
+        if (st && st.firstTryCorrect === true) count++;
+      }
+      return count;
+    }
+
+    function countReflections(p) {
+      if (!p || !p.stages) return 0;
+      let count = 0;
+      for (let i = 0; i < STAGES.length; i++) {
+        const st = p.stages[STAGES[i].id];
+        if (st && st.reflection && st.reflection.trim().length > 0) count++;
+      }
+      return count;
+    }
+
+    /* =========================================================================
+       PARTICIPANT MANAGEMENT
+       ========================================================================= */
+
+    function togglePlayerPanel() {
+      const panel = document.getElementById(`player-panel`);
+      if (!panel) return;
+      panel.classList.toggle(`is-hidden`);
+      renderExistingPlayers();
+    }
+
+    function createOrSelectPlayer() {
+      const input = document.getElementById(`new-player-input`);
+      const msg = document.getElementById(`player-panel-msg`);
+      if (!input) return;
+      const rawName = input.value.trim();
+      if (rawName.length < 2) {
+        if (msg) {
+          msg.textContent = `Inserisci un nome o codice di almeno 2 caratteri per iniziare.`;
+          msg.className = `status-msg is-err`;
+        }
+        return;
+      }
+
+      /* Check if participant with same name (case-insensitive) already exists */
+      let foundId = null;
+      const keys = Object.keys(appState.participants);
+      for (let i = 0; i < keys.length; i++) {
+        const p = appState.participants[keys[i]];
+        if (p && p.name.toLowerCase() === rawName.toLowerCase()) {
+          foundId = p.id;
+          break;
+        }
+      }
+
+      if (foundId) {
+        appState.activePlayerId = foundId;
+        if (msg) {
+          msg.textContent = `Bentornato/a, ${appState.participants[foundId].name}! Percorso ripreso.`;
+          msg.className = `status-msg is-ok`;
+        }
+      } else {
+        const newP = createEmptyParticipant(rawName);
+        appState.participants[newP.id] = newP;
+        appState.activePlayerId = newP.id;
+        if (msg) {
+          msg.textContent = `Profilo creato per ${newP.name}.`;
+          msg.className = `status-msg is-ok`;
+        }
+      }
+
+      input.value = ``;
+      viewingSummary = false;
+      persistAppState();
+      renderAll();
+
+      const panel = document.getElementById(`player-panel`);
+      if (panel) panel.classList.add(`is-hidden`);
+    }
+
+    function selectExistingPlayer(playerId) {
+      if (!appState.participants[playerId]) return;
+      appState.activePlayerId = playerId;
+      viewingSummary = false;
+      persistAppState();
+      renderAll();
+      const panel = document.getElementById(`player-panel`);
+      if (panel) panel.classList.add(`is-hidden`);
+    }
+
+    function renderExistingPlayers() {
+      const wrap = document.getElementById(`existing-players-wrap`);
+      const list = document.getElementById(`existing-players-list`);
+      if (!wrap || !list) return;
+
+      const ids = Object.keys(appState.participants);
+      if (ids.length === 0) {
+        wrap.classList.add(`is-hidden`);
+        list.innerHTML = ``;
+        return;
+      }
+
+      wrap.classList.remove(`is-hidden`);
+      let html = ``;
+      for (let i = 0; i < ids.length; i++) {
+        const p = appState.participants[ids[i]];
+        const solved = countSolvedStages(p);
+        const activeClass = p.id === appState.activePlayerId ? ` is-active` : ``;
+        html += `<button type="button" class="player-pill${activeClass}" onclick="selectExistingPlayer('${p.id}')">
+          <span>${escapeHtml(p.name)}</span>
+          <span class="mono-label" style="color: inherit; opacity: 0.85;">${solved}/5</span>
+        </button>`;
+      }
+      list.innerHTML = html;
+    }
+
+    /* =========================================================================
+       GAME RENDERING & MECHANICS
+       ========================================================================= */
+
+    function goToStage(index) {
+      const p = getActiveParticipant();
+      if (!p) return;
+      if (index < 0 || index >= STAGES.length) return;
+      /* Allow jumping to any stage up to highest unlocked */
+      const maxUnlocked = getHighestUnlockedIndex(p);
+      if (index > maxUnlocked) return;
+      p.currentStageIndex = index;
+      viewingSummary = false;
+      persistAppState();
+      renderGameWorkspace();
+    }
+
+    function getHighestUnlockedIndex(p) {
+      if (!p) return 0;
+      for (let i = 0; i < STAGES.length; i++) {
+        const st = p.stages[STAGES[i].id];
+        if (!st || !st.solved) return i;
+      }
+      return STAGES.length - 1;
+    }
+
+    function selectChoice(stageId, choiceId) {
+      const p = getActiveParticipant();
+      if (!p) return;
+      const stageDef = STAGES.find(function (s) { return s.id === stageId; });
+      if (!stageDef) return;
+      const stState = p.stages[stageId];
+      if (!stState) return;
+
+      const choiceObj = stageDef.choices.find(function (c) { return c.id === choiceId; });
+      if (!choiceObj) return;
+
+      if (stState.triedIds.indexOf(choiceId) === -1) {
+        stState.triedIds.push(choiceId);
+      }
+      stState.lastSelectedId = choiceId;
+
+      if (choiceObj.isCorrect) {
+        if (stState.firstTryCorrect === null) {
+          stState.firstTryCorrect = (stState.triedIds.length === 1);
+        }
+        stState.solved = true;
+      } else {
+        if (stState.firstTryCorrect === null) {
+          stState.firstTryCorrect = false;
+        }
+      }
+
+      p.updatedAt = new Date().toISOString();
+      persistAppState();
+      renderGameWorkspace();
+      if (clinicianUnlocked) renderClinicianDashboard();
+    }
+
+    function saveReflection(stageId, silent) {
+      const p = getActiveParticipant();
+      if (!p) return;
+      const ta = document.getElementById(`reflection-textarea-${stageId}`);
+      if (!ta) return;
+      p.stages[stageId].reflection = ta.value;
+      p.updatedAt = new Date().toISOString();
+      persistAppState();
+
+      const statusEl = document.getElementById(`reflection-status-${stageId}`);
+      if (statusEl && !silent) {
+        statusEl.textContent = `Riflessione salvata per ${p.name}.`;
+        statusEl.className = `status-msg is-ok`;
+      }
+      if (clinicianUnlocked) renderClinicianDashboard();
+
+      if (!silent && appState.clinicianConfig && appState.clinicianConfig.autoSend && appState.clinicianConfig.appsScriptUrl) {
+        sendToGoogleSheets(true);
+      }
+    }
+
+    function advanceFromStage(currentIndex) {
+      const p = getActiveParticipant();
+      if (!p) return;
+      const stageDef = STAGES[currentIndex];
+      if (stageDef) saveReflection(stageDef.id, true);
+
+      if (currentIndex + 1 < STAGES.length) {
+        p.currentStageIndex = currentIndex + 1;
+        viewingSummary = false;
+      } else {
+        viewingSummary = true;
+      }
+      p.updatedAt = new Date().toISOString();
+      persistAppState();
+      renderGameWorkspace();
+    }
+
+    function openSummaryView() {
+      viewingSummary = true;
+      renderGameWorkspace();
+    }
+
+    /* Interactive Intimacy Thermometer (Tappa 2) */
+    function updateThermoSelf(val) {
+      const p = getActiveParticipant();
+      if (!p) return;
+      p.thermometerSelf = Number(val);
+      p.updatedAt = new Date().toISOString();
+      persistAppState();
+      refreshThermoReadout();
+    }
+
+    function updateThermoOther(val) {
+      const p = getActiveParticipant();
+      if (!p) return;
+      p.thermometerOther = Number(val);
+      p.updatedAt = new Date().toISOString();
+      persistAppState();
+      refreshThermoReadout();
+    }
+
+    function refreshThermoReadout() {
+      const p = getActiveParticipant();
+      if (!p) return;
+      const selfVal = p.thermometerSelf ?? 6;
+      const otherVal = p.thermometerOther ?? 4;
+
+      const sLabel = document.getElementById(`thermo-self-val`);
+      const oLabel = document.getElementById(`thermo-other-val`);
+      const badgeEl = document.getElementById(`thermo-status-badge`);
+      const adviceEl = document.getElementById(`thermo-advice-text`);
+      const barSelf = document.getElementById(`thermo-svg-self`);
+      const barOther = document.getElementById(`thermo-svg-other`);
+
+      if (sLabel) sLabel.textContent = `${selfVal}/10`;
+      if (oLabel) oLabel.textContent = `${otherVal}/10`;
+      if (barSelf) barSelf.setAttribute(`height`, String(Math.max(8, selfVal * 11)));
+      if (barSelf) barSelf.setAttribute(`y`, String(125 - Math.max(8, selfVal * 11)));
+      if (barOther) barOther.setAttribute(`height`, String(Math.max(8, otherVal * 11)));
+      if (barOther) barOther.setAttribute(`y`, String(125 - Math.max(8, otherVal * 11)));
+
+      const diff = Math.abs(selfVal - otherVal);
+      if (badgeEl && adviceEl) {
+        if (diff <= 1) {
+          badgeEl.textContent = `Sintonizzazione / Zona Match+1`;
+          badgeEl.className = `badge badge-leaf`;
+          adviceEl.textContent = `I due bisogni sono molto vicini (scarto ${diff}): è un ottimo terreno per un passo graduale Match+1.`;
+        } else if (diff <= 3) {
+          badgeEl.textContent = `Differenza gestibile con gentilezza`;
+          badgeEl.className = `badge badge-ochre`;
+          adviceEl.textContent = `Scarto moderato (${diff} punti): utile nominare il proprio bisogno senza pretendere che l’altro cambi temperatura all’istante.`;
+        } else {
+          badgeEl.textContent = `Divario ampio — Negoziazione e Confini`;
+          badgeEl.className = `badge badge-error`;
+          adviceEl.textContent = `Scarto ampio (${diff} punti): alta probabilità di fraintendere la distanza come rifiuto o la vicinanza come invasione. Concordate tempi e spazi sicuri.`;
+        }
+      }
+    }
+
+    function renderGameWorkspace() {
+      const workspace = document.getElementById(`game-workspace`);
+      const stageCard = document.getElementById(`stage-card`);
+      const summaryCard = document.getElementById(`summary-card`);
+      const cellsWrap = document.getElementById(`stage-cells-container`);
+      const stripPlayer = document.getElementById(`strip-player-label`);
+      const stripProgress = document.getElementById(`strip-progress-text`);
+
+      const p = getActiveParticipant();
+      if (!workspace || !stageCard || !summaryCard) return;
+
+      if (!p) {
+        workspace.classList.add(`is-hidden`);
+        return;
+      }
+      workspace.classList.remove(`is-hidden`);
+
+      const solvedCount = countSolvedStages(p);
+      const maxUnlocked = getHighestUnlockedIndex(p);
+      if (stripPlayer) stripPlayer.textContent = `Partecipante: ${p.name}`;
+      if (stripProgress) {
+        stripProgress.textContent = viewingSummary
+          ? `Riepilogo Finale · ${solvedCount}/5 tappe completate`
+          : `Tappa ${p.currentStageIndex + 1} di ${STAGES.length} · ${solvedCount}/5 completate`;
+      }
+
+      if (cellsWrap) {
+        let cellsHtml = ``;
+        for (let i = 0; i < STAGES.length; i++) {
+          const st = STAGES[i];
+          const isDone = p.stages[st.id] && p.stages[st.id].solved;
+          const isCurr = !viewingSummary && p.currentStageIndex === i;
+          const isLocked = i > maxUnlocked;
+          let cls = `stage-cell`;
+          if (isDone) cls += ` is-done`;
+          if (isCurr) cls += ` is-current`;
+          cellsHtml += `<button type="button" class="${cls}" ${isLocked ? `disabled` : ``} onclick="goToStage(${i})" aria-label="Vai a ${st.title}">${st.shortCode}</button>`;
+        }
+        if (solvedCount === STAGES.length) {
+          const sumCls = viewingSummary ? `stage-cell is-done is-current` : `stage-cell is-done`;
+          cellsHtml += `<button type="button" class="${sumCls}" onclick="openSummaryView()" aria-label="Riepilogo Finale">Fine</button>`;
+        }
+        cellsWrap.innerHTML = cellsHtml;
+      }
+
+      if (viewingSummary) {
+        stageCard.classList.add(`is-hidden`);
+        summaryCard.classList.remove(`is-hidden`);
+        renderSummaryCard(p, summaryCard);
+        return;
+      }
+
+      summaryCard.classList.add(`is-hidden`);
+      stageCard.classList.remove(`is-hidden`);
+
+      const idx = p.currentStageIndex;
+      const stageDef = STAGES[idx];
+      const stState = p.stages[stageDef.id];
+      const lastChoice = stState.lastSelectedId
+        ? stageDef.choices.find(function (c) { return c.id === stState.lastSelectedId; })
+        : null;
+
+      let thermoHtml = ``;
+      if (stageDef.hasThermometer) {
+        const sVal = p.thermometerSelf ?? 6;
+        const oVal = p.thermometerOther ?? 4;
+        thermoHtml = `
+          <div class="thermo-widget">
+            <div>
+              <span class="mono-label">Strumento Interattivo · Termometro dell’Intimità</span>
+              <h3 style="margin-top: var(--space-xs);">Esplora le differenze di temperatura relazionale</h3>
+              <p class="field-hint">Regola i due cursori per osservare come cambia lo scarto tra bisogni diversi in un legame.</p>
+            </div>
+            <div class="thermo-grid">
+              <div class="thermo-sliders">
+                <div class="slider-row">
+                  <div class="slider-header">
+                    <label for="slider-thermo-self" class="field-label">Il mio bisogno di vicinanza oggi</label>
+                    <span id="thermo-self-val" class="slider-val">${sVal}/10</span>
+                  </div>
+                  <input type="range" id="slider-thermo-self" min="0" max="10" step="1" value="${sVal}" oninput="updateThermoSelf(this.value)">
+                </div>
+                <div class="slider-row">
+                  <div class="slider-header">
+                    <label for="slider-thermo-other" class="field-label">Bisogno dell’altra persona oggi</label>
+                    <span id="thermo-other-val" class="slider-val">${oVal}/10</span>
+                  </div>
+                  <input type="range" id="slider-thermo-other" min="0" max="10" step="1" value="${oVal}" oninput="updateThermoOther(this.value)">
+                </div>
+              </div>
+              <div class="thermo-visual-card">
+                <svg viewBox="0 0 180 140" width="160" height="125" aria-hidden="true">
+                  <rect x="28" y="15" width="32" height="110" rx="16" fill="var(--surface-container-high)"/>
+                  <rect id="thermo-svg-self" x="28" y="${125 - Math.max(8, sVal * 11)}" width="32" height="${Math.max(8, sVal * 11)}" rx="12" fill="var(--tertiary)"/>
+                  <text x="44" y="138" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">IO</text>
+                  <rect x="112" y="15" width="32" height="110" rx="16" fill="var(--surface-container-high)"/>
+                  <rect id="thermo-svg-other" x="112" y="${125 - Math.max(8, oVal * 11)}" width="32" height="${Math.max(8, oVal * 11)}" rx="12" fill="var(--data-4)"/>
+                  <text x="128" y="138" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">ALTRO</text>
+                </svg>
+                <span id="thermo-status-badge" class="badge badge-ochre"></span>
+                <p id="thermo-advice-text" style="margin: 0; font-size: 0.875rem;"></p>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      let choicesHtml = `<div class="choices-list">`;
+      for (let i = 0; i < stageDef.choices.length; i++) {
+        const ch = stageDef.choices[i];
+        const wasTried = stState.triedIds.indexOf(ch.id) !== -1;
+        let btnClass = `choice-btn`;
+        if (wasTried && ch.isCorrect) btnClass += ` is-correct`;
+        else if (wasTried && !ch.isCorrect) btnClass += ` is-wrong`;
+
+        choicesHtml += `
+          <button type="button" class="${btnClass}" onclick="selectChoice('${stageDef.id}', '${ch.id}')">
+            <span class="choice-letter">${ch.id}</span>
+            <span>${escapeHtml(ch.text)}</span>
+          </button>`;
+      }
+      choicesHtml += `</div>`;
+
+      let feedbackHtml = ``;
+      if (lastChoice) {
+        const panelCls = lastChoice.isCorrect ? `feedback-panel is-correct` : `feedback-panel is-wrong`;
+        const tagText = lastChoice.isCorrect
+          ? `Risposta di Mente Flessibile · Sbloccata la riflessione`
+          : `Approfondimento Psicoeducativo RO-DBT · Riprova con un’altra scelta`;
+        feedbackHtml = `
+          <div class="${panelCls}">
+            <span class="mono-label" style="color: inherit; display: block; margin-bottom: var(--space-xs);">${tagText}</span>
+            <h4>${escapeHtml(lastChoice.feedbackTitle)}</h4>
+            <p>${escapeHtml(lastChoice.feedbackText)}</p>
+          </div>`;
+      }
+
+      let reflectionHtml = ``;
+      if (stState.solved) {
+        const nextBtnLabel = (idx + 1 < STAGES.length)
+          ? `Salva e prosegui alla Tappa ${idx + 2} →`
+          : `Salva e vai al Riepilogo Finale →`;
+        reflectionHtml = `
+          <div class="reflection-box">
+            <span class="mono-label">Riflessione Personale · ${stageDef.shortCode}</span>
+            <label for="reflection-textarea-${stageDef.id}" class="field-label">${escapeHtml(stageDef.reflectionPrompt)}</label>
+            <textarea id="reflection-textarea-${stageDef.id}" class="textarea-box" placeholder="Scrivi qui la tua riflessione personale..." onblur="saveReflection('${stageDef.id}', true)">${escapeHtml(stState.reflection || ``)}</textarea>
+            <div class="reflection-footer">
+              <button type="button" class="btn btn-secondary" onclick="saveReflection('${stageDef.id}', false)">Salva riflessione</button>
+              <p id="reflection-status-${stageDef.id}" class="status-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="stage-nav-footer">
+              ${idx > 0 ? `<button type="button" class="btn btn-secondary" onclick="goToStage(${idx - 1})">← Tappa precedente</button>` : `<span></span>`}
+              <button type="button" class="btn btn-primary" onclick="advanceFromStage(${idx})">${nextBtnLabel}</button>
+            </div>
+          </div>`;
+      } else {
+        reflectionHtml = `
+          <div class="stage-nav-footer">
+            ${idx > 0 ? `<button type="button" class="btn btn-secondary" onclick="goToStage(${idx - 1})">← Tappa precedente</button>` : `<span></span>`}
+            <span class="field-hint">Trova la risposta di Mente Flessibile per sbloccare la riflessione personale.</span>
+          </div>`;
+      }
+
+      stageCard.innerHTML = `
+        <p class="kicker">${stageDef.kicker}</p>
+        <h2>${stageDef.title}</h2>
+        <div class="theory-box">
+          <strong>${stageDef.theoryTitle}</strong>
+          <p>${stageDef.theoryText}</p>
+        </div>
+        ${thermoHtml}
+        <div class="comic-frame">
+          ${stageDef.comicSvg()}
+          <p class="comic-caption">${stageDef.comicCaption}</p>
+        </div>
+        <h3>${stageDef.question}</h3>
+        ${choicesHtml}
+        ${feedbackHtml}
+        ${reflectionHtml}
+      `;
+
+      if (stageDef.hasThermometer) {
+        refreshThermoReadout();
+      }
+    }
+
+    function renderSummaryCard(p, container) {
+      const solved = countSolvedStages(p);
+      const firstTry = countFirstTryStages(p);
+      const reflCount = countReflections(p);
+
+      let reflRows = ``;
+      for (let i = 0; i < STAGES.length; i++) {
+        const st = STAGES[i];
+        const val = (p.stages[st.id] && p.stages[st.id].reflection) ? p.stages[st.id].reflection.trim() : ``;
+        reflRows += `
+          <div class="theory-box" style="margin-bottom: 0;">
+            <div class="top-nav-row" style="margin-bottom: var(--space-xs);">
+              <span class="mono-label">${st.shortCode} · ${st.title}</span>
+              <button type="button" class="btn btn-secondary" style="min-height: 44px; padding: var(--space-xs) var(--space-md); font-size: 0.875rem;" onclick="goToStage(${i})">Modifica</button>
+            </div>
+            <p style="margin: 0 0 var(--space-xs) 0; font-weight: 700; color: var(--on-surface);">${escapeHtml(st.reflectionPrompt)}</p>
+            <p style="margin: 0; color: var(--on-surface-variant);">${val ? escapeHtml(val) : `Nessuna riflessione scritta in questa tappa.`}</p>
+          </div>`;
+      }
+
+      container.innerHTML = `
+        <p class="kicker">Percorso Completato · Capitolo 11 RO-DBT</p>
+        <h2>Riepilogo di ${escapeHtml(p.name)}</h2>
+        <p class="lede" style="margin-bottom: var(--space-lg);">
+          Ottimo lavoro! Hai attraversato tutte le competenze chiave per costruire legami personali stretti: Match+1, Termometro dell’Intimità, Stay Open to Feedback e Learning from Feedback.
+        </p>
+
+        <div class="metrics-grid" style="margin-bottom: var(--space-lg);">
+          <div class="metric-tile is-highlight">
+            <span class="mono-label" style="color: inherit;">Tappe Completate</span>
+            <span class="metric-value">${solved}/5</span>
+            <span class="metric-caption">Livello 11 completato</span>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-label">Precisione al 1° tentativo</span>
+            <span class="metric-value">${firstTry}/5</span>
+            <span class="metric-caption">Scelte Mente Flessibile</span>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-label">Termometro Intimità</span>
+            <span class="metric-value">${p.thermometerSelf ?? 6} / ${p.thermometerOther ?? 4}</span>
+            <span class="metric-caption">Tuo bisogno / Altro</span>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-label">Riflessioni Salvate</span>
+            <span class="metric-value">${reflCount}/5</span>
+            <span class="metric-caption">Diario personale</span>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: var(--space-sm);">Le tue riflessioni personali</h3>
+        <div style="display: grid; gap: var(--space-sm);">
+          ${reflRows}
+        </div>
+
+        <div class="stage-nav-footer">
+          <button type="button" class="btn btn-secondary" onclick="togglePlayerPanel()">Cambia o aggiungi partecipante</button>
+          <a href="index.html" class="btn btn-primary">Torna al Menu Principale</a>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       CLINICIAN AREA (PIN 1234, MATRIX, PURE-JS .XLSX EXPORT, GOOGLE SHEETS)
+       ========================================================================= */
+
+    function toggleClinicianPanel() {
+      const panel = document.getElementById(`clinician-panel`);
+      if (!panel) return;
+      panel.classList.toggle(`is-hidden`);
+      if (!panel.classList.contains(`is-hidden`) && clinicianUnlocked) {
+        renderClinicianDashboard();
+      }
+    }
+
+    function closeClinicianPanel() {
+      const panel = document.getElementById(`clinician-panel`);
+      if (panel) panel.classList.add(`is-hidden`);
+    }
+
+    function verifyClinicianPin() {
+      const input = document.getElementById(`clinician-pin-input`);
+      const msg = document.getElementById(`clinician-pin-msg`);
+      const gate = document.getElementById(`clinician-pin-gate`);
+      const content = document.getElementById(`clinician-content`);
+      if (!input || !gate || !content) return;
+
+      if (input.value.trim() === CLINICIAN_PIN) {
+        clinicianUnlocked = true;
+        gate.classList.add(`is-hidden`);
+        content.classList.remove(`is-hidden`);
+        input.value = ``;
+        if (msg) msg.textContent = ``;
+        renderClinicianDashboard();
+      } else {
+        if (msg) {
+          msg.textContent = `PIN non corretto. Verifica il codice (4 cifre) e riprova.`;
+          msg.className = `status-msg is-err`;
+        }
+      }
+    }
+
+    function buildExportMatrix() {
+      /* Columns (ascissa): Participants | Rows (ordinata): Metadata + 5 Reflections */
+      const ids = Object.keys(appState.participants);
+      const players = [];
+      for (let i = 0; i < ids.length; i++) {
+        players.push(appState.participants[ids[i]]);
+      }
+
+      const headerRow = [`Voce / Domanda di Riflessione (Capitolo 11)`];
+      for (let i = 0; i < players.length; i++) {
+        headerRow.push(players[i].name);
+      }
+
+      const rows = [headerRow];
+
+      /* Metadata rows */
+      const rowStatus = [`Stato Completamento`];
+      const rowAccuracy = [`Scelte corrette al 1° tentativo`];
+      const rowThermo = [`Termometro Intimità (Io / Altro)`];
+      const rowDate = [`Ultimo Aggiornamento`];
+
+      for (let i = 0; i < players.length; i++) {
+        const p = players[i];
+        rowStatus.push(`${countSolvedStages(p)}/5 tappe`);
+        rowAccuracy.push(`${countFirstTryStages(p)}/5`);
+        rowThermo.push(`${p.thermometerSelf ?? 6} / ${p.thermometerOther ?? 4}`);
+        rowDate.push(p.updatedAt ? p.updatedAt.slice(0, 16).replace(`T`, ` `) : `-`);
+      }
+      rows.push(rowStatus, rowAccuracy, rowThermo, rowDate);
+
+      /* Reflection rows (ordinata) */
+      for (let s = 0; s < STAGES.length; s++) {
+        const st = STAGES[s];
+        const rRow = [`${st.shortCode} — ${st.title}: ${st.reflectionPrompt}`];
+        for (let i = 0; i < players.length; i++) {
+          const p = players[i];
+          const text = (p.stages[st.id] && p.stages[st.id].reflection) ? p.stages[st.id].reflection.trim() : ``;
+          rRow.push(text || `(nessuna risposta)`);
+        }
+        rows.push(rRow);
+      }
+
+      return { players: players, rows: rows };
+    }
+
+    function renderClinicianDashboard() {
+      const metricsWrap = document.getElementById(`clinician-metrics`);
+      const matrixWrap = document.getElementById(`clinician-matrix-wrap`);
+      const urlInput = document.getElementById(`apps-script-url`);
+      const autoCb = document.getElementById(`apps-script-auto`);
+      const snippetPre = document.getElementById(`apps-script-snippet`);
+
+      const matrix = buildExportMatrix();
+      const players = matrix.players;
+      let completedCount = 0;
+      let totalRefl = 0;
+      for (let i = 0; i < players.length; i++) {
+        if (countSolvedStages(players[i]) === STAGES.length) completedCount++;
+        totalRefl += countReflections(players[i]);
+      }
+
+      if (metricsWrap) {
+        metricsWrap.innerHTML = `
+          <div class="metric-tile is-highlight">
+            <span class="mono-label" style="color: inherit;">Partecipanti Registrati</span>
+            <span class="metric-value">${players.length}</span>
+            <span class="metric-caption">Profili salvati</span>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-label">Percorsi Completati</span>
+            <span class="metric-value">${completedCount}</span>
+            <span class="metric-caption">Tutte e 5 le tappe</span>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-label">Riflessioni Raccolte</span>
+            <span class="metric-value">${totalRefl}</span>
+            <span class="metric-caption">Su ${players.length * 5} possibili</span>
+          </div>`;
+      }
+
+      if (urlInput && appState.clinicianConfig) {
+        urlInput.value = appState.clinicianConfig.appsScriptUrl || ``;
+      }
+      if (autoCb && appState.clinicianConfig) {
+        autoCb.checked = Boolean(appState.clinicianConfig.autoSend);
+      }
+
+      if (snippetPre) {
+        snippetPre.textContent =
+`function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetName = data.sheetName || 'Capitolo 11';
+  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+  sheet.clearContents();
+  if (data.rows && data.rows.length > 0) {
+    sheet.getRange(1, 1, data.rows.length, data.rows[0].length).setValues(data.rows);
+    sheet.getRange(1, 1, 1, data.rows[0].length).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+      }
+
+      if (matrixWrap) {
+        if (players.length === 0) {
+          matrixWrap.innerHTML = `<p style="padding: var(--space-md); margin: 0;">Nessun partecipante registrato finora. Quando almeno un partecipante inizia il livello, la matrice comparirà qui.</p>`;
+        } else {
+          let tbl = `<table><thead><tr>`;
+          const header = matrix.rows[0];
+          for (let c = 0; c < header.length; c++) {
+            tbl += `<th>${escapeHtml(header[c])}</th>`;
+          }
+          tbl += `</tr></thead><tbody>`;
+          for (let r = 1; r < matrix.rows.length; r++) {
+            tbl += `<tr>`;
+            for (let c = 0; c < matrix.rows[r].length; c++) {
+              const cellStyle = c === 0 ? `font-weight: 700; min-width: 240px;` : ``;
+              tbl += `<td style="${cellStyle}">${escapeHtml(matrix.rows[r][c])}</td>`;
+            }
+            tbl += `</tr>`;
+          }
+          tbl += `</tbody></table>`;
+          matrixWrap.innerHTML = tbl;
+        }
+      }
+    }
+
+    function saveAppsScriptConfig() {
+      const urlInput = document.getElementById(`apps-script-url`);
+      const autoCb = document.getElementById(`apps-script-auto`);
+      if (!appState.clinicianConfig) appState.clinicianConfig = { appsScriptUrl: ``, autoSend: false };
+      if (urlInput) appState.clinicianConfig.appsScriptUrl = urlInput.value.trim();
+      if (autoCb) appState.clinicianConfig.autoSend = autoCb.checked;
+      persistAppState();
+    }
+
+    async function sendToGoogleSheets(isSilent) {
+      const msg = document.getElementById(`clinician-export-msg`);
+      const url = appState.clinicianConfig ? (appState.clinicianConfig.appsScriptUrl || ``).trim() : ``;
+      if (!url) {
+        if (!isSilent && msg) {
+          msg.textContent = `Inserisci prima l’URL Web App di Google Apps Script (/exec).`;
+          msg.className = `status-msg is-err`;
+        }
+        return;
+      }
+
+      const matrix = buildExportMatrix();
+      const payload = {
+        chapter: CHAPTER_SHEET_NAME,
+        sheetName: CHAPTER_SHEET_NAME,
+        exportedAt: new Date().toISOString(),
+        rows: matrix.rows
+      };
+
+      if (!isSilent && msg) {
+        msg.textContent = `Invio a Google Sheets in corso...`;
+        msg.className = `status-msg`;
+      }
+
+      try {
+        await fetch(url, {
+          method: `POST`,
+          mode: `no-cors`,
+          headers: { 'Content-Type': `text/plain;charset=utf-8` },
+          body: JSON.stringify(payload)
+        });
+        if (!isSilent && msg) {
+          msg.textContent = `Richiesta di invio inviata a Google Sheets (foglio "${CHAPTER_SHEET_NAME}"). Controlla il tuo Foglio Google.`;
+          msg.className = `status-msg is-ok`;
+        }
+      } catch (err) {
+        if (!isSilent && msg) {
+          msg.textContent = `Invio bloccato dall’ambiente anteprima o URL non raggiungibile: usa il pulsante Scarica Excel (.xlsx).`;
+          msg.className = `status-msg is-err`;
+        }
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Conferma: clicca di nuovo per azzerare tutto`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Azzera tutti i dati locali`;
+      appState.activePlayerId = null;
+      appState.participants = {};
+      viewingSummary = false;
+      persistAppState();
+      renderAll();
+      renderClinicianDashboard();
+      const panel = document.getElementById(`player-panel`);
+      if (panel) panel.classList.remove(`is-hidden`);
+    }
+
+    /* =========================================================================
+       PURE-JS .XLSX GENERATOR (ZERO EXTERNAL LIBRARIES, 100% STANDARD OOXML)
+       ========================================================================= */
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&apos;`);
+    }
+
+    function colIndexToLetter(idx) {
+      let n = idx + 1;
+      let s = ``;
+      while (n > 0) {
+        const mod = (n - 1) % 26;
+        s = String.fromCharCode(65 + mod) + s;
+        n = Math.floor((n - 1) / 26);
+      }
+      return s;
+    }
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= bytes[i];
+        for (let j = 0; j < 8; j++) {
+          const mask = -(crc & 1);
+          crc = (crc >>> 1) ^ (0xedb88320 & mask);
+        }
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function buildZip(entries) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (let i = 0; i < entries.length; i++) {
+        const nameBytes = encoder.encode(entries[i].name);
+        const dataBytes = encoder.encode(entries[i].content);
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        /* Local file header (30 bytes + name) */
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); /* UTF-8 */
+        lv.setUint16(8, 0, true);      /* Store */
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        lh.set(nameBytes, 30);
+
+        localParts.push(lh, dataBytes);
+
+        /* Central directory header (46 bytes + name) */
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+
+        centralParts.push(ch);
+        offset += lh.length + dataBytes.length;
+      }
+
+      let centralSize = 0;
+      for (let i = 0; i < centralParts.length; i++) centralSize += centralParts[i].length;
+
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const totalLength = offset + centralSize + eocd.length;
+      const out = new Uint8Array(totalLength);
+      let cursor = 0;
+      for (let i = 0; i < localParts.length; i++) {
+        out.set(localParts[i], cursor);
+        cursor += localParts[i].length;
+      }
+      for (let i = 0; i < centralParts.length; i++) {
+        out.set(centralParts[i], cursor);
+        cursor += centralParts[i].length;
+      }
+      out.set(eocd, cursor);
+      return out;
+    }
+
+    function generateXlsxBytes(sheetName, rows) {
+      const colCount = rows.length > 0 ? rows[0].length : 1;
+      let colsXml = `<cols><col min="1" max="1" width="52" customWidth="1"/>`;
+      if (colCount > 1) {
+        colsXml += `<col min="2" max="${colCount}" width="32" customWidth="1"/>`;
+      }
+      colsXml += `</cols>`;
+
+      let sheetRowsXml = ``;
+      for (let r = 0; r < rows.length; r++) {
+        const rowNum = r + 1;
+        sheetRowsXml += `<row r="${rowNum}">`;
+        for (let c = 0; c < rows[r].length; c++) {
+          const ref = colIndexToLetter(c) + rowNum;
+          const styleIdx = (r === 0 || c === 0) ? `1` : `2`;
+          sheetRowsXml += `<c r="${ref}" t="inlineStr" s="${styleIdx}"><is><t xml:space="preserve">${escapeXml(rows[r][c])}</t></is></c>`;
+        }
+        sheetRowsXml += `</row>`;
+      }
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="${escapeXml(sheetName)}" sheetId="1" r:id="rId1"/>
+  </sheets>
+</workbook>`;
+
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="2">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+  </fills>
+  <borders count="1">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+  </borders>
+  <cellStyleXfs count="1">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+  </cellStyleXfs>
+  <cellXfs count="3">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  ${colsXml}
+  <sheetData>${sheetRowsXml}</sheetData>
+</worksheet>`;
+
+      return buildZip([
+        { name: `[Content_Types].xml`, content: contentTypesXml },
+        { name: `_rels/.rels`, content: rootRelsXml },
+        { name: `xl/workbook.xml`, content: workbookXml },
+        { name: `xl/_rels/workbook.xml.rels`, content: workbookRelsXml },
+        { name: `xl/styles.xml`, content: stylesXml },
+        { name: `xl/worksheets/sheet1.xml`, content: sheetXml }
+      ]);
+    }
+
+    function exportExcelXlsx() {
+      const msg = document.getElementById(`clinician-export-msg`);
+      const matrix = buildExportMatrix();
+      if (matrix.players.length === 0) {
+        if (msg) {
+          msg.textContent = `Nessun dato partecipante da esportare.`;
+          msg.className = `status-msg is-err`;
+        }
+        return;
+      }
+
+      const xlsxBytes = generateXlsxBytes(CHAPTER_SHEET_NAME, matrix.rows);
+      const blob = new Blob([xlsxBytes], {
+        type: `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+      });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = blobUrl;
+      a.download = `RO-DBT_Capitolo11_Riflessioni.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
+
+      if (msg) {
+        msg.textContent = `File Excel (.xlsx) generato con successo (foglio "${CHAPTER_SHEET_NAME}").`;
+        msg.className = `status-msg is-ok`;
+      }
+    }
+
+    function exportCsvFallback() {
+      const msg = document.getElementById(`clinician-export-msg`);
+      const matrix = buildExportMatrix();
+      if (matrix.players.length === 0) {
+        if (msg) {
+          msg.textContent = `Nessun dato partecipante da esportare.`;
+          msg.className = `status-msg is-err`;
+        }
+        return;
+      }
+
+      const csvLines = [];
+      for (let r = 0; r < matrix.rows.length; r++) {
+        const line = matrix.rows[r].map(function (cell) {
+          return `"` + String(cell).replace(/"/g, `""`) + `"`;
+        }).join(`,`);
+        csvLines.push(line);
+      }
+      const csvString = `\uFEFF` + csvLines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvString,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `RO-DBT_Capitolo11_Riflessioni.csv`
+        });
+      } else {
+        const blob = new Blob([csvString], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `RO-DBT_Capitolo11_Riflessioni.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      }
+
+      if (msg) {
+        msg.textContent = `File CSV esportato con successo.`;
+        msg.className = `status-msg is-ok`;
+      }
+    }
+
+    /* =========================================================================
+       UTILITIES & INITIALIZATION
+       ========================================================================= */
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function renderAll() {
+      const p = getActiveParticipant();
+      const headerName = document.getElementById(`header-player-name`);
+      const playerPanel = document.getElementById(`player-panel`);
+
+      if (headerName) {
+        headerName.textContent = p ? p.name : `Seleziona`;
+      }
+
+      renderExistingPlayers();
+      if (p) {
+        renderGameWorkspace();
+      } else {
+        const workspace = document.getElementById(`game-workspace`);
+        if (workspace) workspace.classList.add(`is-hidden`);
+        if (playerPanel) playerPanel.classList.remove(`is-hidden`);
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activePlayerId: saved.activePlayerId || null,
+              participants: saved.participants || {},
+              clinicianConfig: saved.clinicianConfig || { appsScriptUrl: ``, autoSend: false }
+            };
+          }
+        } catch (err) {
+          /* Fallback to fresh state */
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

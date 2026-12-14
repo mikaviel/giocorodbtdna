@@ -1,0 +1,3291 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Livello 12 · Aumentare l'Intimità — Percorso RO-DBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Canopy surfaces (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Canopy ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Canopy lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Canopy accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f9e2e1;
+      --on-error-container: #7c1d1c;
+
+      /* Semantic tokens */
+      --positive: #2d6a4f;
+      --warning: #9a6315;
+      --focus: #366948;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Illustration tokens */
+      --illus-skin-1: #f2d1bc;
+      --illus-skin-2: #dfb192;
+      --illus-hair-1: #4b382a;
+      --illus-hair-2: #2d2926;
+      --illus-hair-3: #7d5233;
+      --illus-shirt-1: #366948;
+      --illus-shirt-2: #8f5822;
+      --illus-shirt-3: #4b6b78;
+      --illus-shirt-4: #9a554c;
+      --illus-paper: #fdfaf3;
+      --illus-tea: #c98c4d;
+
+      /* Fonts */
+      --font-headline: 'Literata', Georgia, serif;
+      --font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'Geist Mono', ui-monospace, monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.75);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Type scale (Focused Tool + approachable readability) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+
+    .back-menu-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .back-menu-link:hover {
+      background-color: var(--surface-container);
+      transform: translateY(-1px);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .active-player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.25;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-warm {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-warm:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-danger {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Title block */
+    .hero-block {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-subtitle {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Canopy Almanac Cycle Strip (6 Stages) */
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-strip-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .season-strip-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: 0;
+      cursor: pointer;
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .season-cell:hover {
+      transform: translateY(-1px);
+    }
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .season-cell.is-current {
+      box-shadow: 0 0 0 3px var(--on-surface);
+    }
+
+    /* Group & Multi-player bar */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card-interactive {
+      box-shadow: var(--shadow-soft);
+    }
+
+    .group-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .group-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .player-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .player-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .player-pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .player-pill-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .player-pill.is-active .player-pill-badge {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .add-player-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .text-input, .text-area {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+    .text-area {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .empty-state-box {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Stage Workspace */
+    .stage-workspace {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .stage-intro {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .stage-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      margin: 0;
+    }
+    .stage-concept {
+      margin: 0;
+      max-width: 70ch;
+      color: var(--on-primary-container);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Comic Strip Panels */
+    .comic-wrapper {
+      container-type: inline-size;
+    }
+    .comic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    @container (max-width: 680px) {
+      .comic-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .comic-panel {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      box-shadow: var(--shadow-soft);
+    }
+    .comic-panel-header {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .comic-svg-frame {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      border-bottom: var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+    }
+    .comic-svg-frame svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+    .comic-dialogues {
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .speech-bubble {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 4px solid var(--primary);
+      display: grid;
+      gap: 2px;
+    }
+    .speech-bubble.is-thought {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-left-color: var(--tertiary);
+      font-style: italic;
+    }
+    .speech-bubble.is-other {
+      border-left-color: var(--data-4);
+    }
+    .speaker-name {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .speech-bubble.is-thought .speaker-name {
+      color: var(--on-tertiary-container);
+    }
+
+    /* Interactive Stage Lab */
+    .lab-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* LKM Circle Buttons */
+    .lkm-circles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .lkm-step-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background-color: var(--background);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lkm-step-btn.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .lkm-phrase-box {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .breath-bar-track {
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .breath-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) linear;
+    }
+
+    /* Worksheet 12.2 Table */
+    .w122-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .w122-list {
+      max-height: 360px;
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-xs);
+      padding-right: var(--space-xs);
+    }
+    .w122-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      border-bottom: var(--border-soft);
+    }
+    .w122-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .w122-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--surface-container-low);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .w122-btn.is-doing {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .w122-btn.is-increase {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Validation 7 levels & Comparison Grid */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .level-tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--background);
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .level-tab-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .compare-box {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Quiz Section */
+    .quiz-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      min-width: 24px;
+    }
+    .feedback-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-panel.is-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--primary);
+    }
+    .feedback-panel.is-wrong {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Reflection card */
+    .reflection-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .reflection-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .status-msg {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+    .status-msg.is-error {
+      color: var(--error);
+    }
+    .status-msg.is-warning {
+      color: var(--tertiary);
+    }
+
+    /* Stage Navigation Footer */
+    .stage-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    /* Clinician Area */
+    .clinic-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .clinic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+    }
+    .clinic-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .clinic-table th {
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .clinic-table td {
+      padding: var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+
+    .code-snippet {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: var(--border-soft);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    .app-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .card, .quiz-card, .reflection-card {
+        padding: var(--space-md);
+      }
+      .top-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .header-actions {
+        justify-content: space-between;
+      }
+      .season-strip {
+        padding: var(--space-md);
+      }
+      .w122-row {
+        grid-template-columns: 1fr;
+      }
+      .stage-nav-bar {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .stage-nav-bar .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <a href="index.html" class="back-menu-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+        <span>Torna al Menu Principale</span>
+      </a>
+
+      <div class="header-actions">
+        <div class="active-player-chip" id="header-active-player">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="header-player-name">Nessun partecipante attivo</span>
+        </div>
+
+        <button type="button" class="btn btn-secondary btn-sm" id="nav-game-btn" onclick="switchView('game')">
+          Percorso Gioco
+        </button>
+        <button type="button" class="btn btn-warm btn-sm" id="nav-clinic-btn" onclick="switchView('clinic')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Area Clinico</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Title Block -->
+    <section class="hero-block">
+      <p class="kicker">Livello 12 · Capitolo 12 RO-DBT</p>
+      <h1 class="hero-title">Aumentare l'Intimità e la Sicurezza Sociale</h1>
+      <p class="hero-subtitle">
+        Un percorso a tappe con scene a fumetto, scelte cliniche con approfondimenti sulle risposte errate e spazio di riflessione personale per allenare gentilezza amorevole, amicizie genuine, teasing giocoso, gestione del conflitto e validazione autentica.
+      </p>
+    </section>
+
+    <!-- GAME VIEW -->
+    <main id="game-view" class="stage-workspace">
+      <!-- Multi-player Group Panel -->
+      <section class="card group-panel" aria-label="Gestione Gruppo Partecipanti">
+        <div class="group-header-row">
+          <div>
+            <span class="mono-label">Modalità Gruppo Pazienti</span>
+            <div class="season-strip-title">Seleziona chi sta giocando o aggiungi un partecipante</div>
+          </div>
+          <span class="mono-label" id="group-count-label">0 partecipanti</span>
+        </div>
+
+        <div id="empty-player-notice" class="empty-state-box">
+          <div>
+            <strong>Inizia il tuo percorso nel Livello 12.</strong>
+            <div style="color: var(--on-surface-variant); font-size: 0.92rem;">
+              Inserisci il tuo nome o un codice identificativo qui sotto per salvare risposte, checklist e riflessioni (puoi aggiungere più persone per le sessioni di gruppo).
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="quickAddGuest()">
+            Avvia rapido (Ospite)
+          </button>
+        </div>
+
+        <div id="player-pills-container" class="player-pills"></div>
+
+        <div class="add-player-form">
+          <div class="field-group">
+            <label for="new-player-input" class="field-label">Nome o codice partecipante</label>
+            <input type="text" id="new-player-input" class="text-input" maxlength="40" placeholder="Es. Giulia M. oppure Pz-04">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="addPlayerFromInput()">
+            Aggiungi e Seleziona
+          </button>
+        </div>
+        <p id="player-feedback-msg" class="status-msg is-hidden"></p>
+      </section>
+
+      <!-- Canopy Almanac Stage Strip -->
+      <nav class="season-strip" aria-label="Progresso delle 6 tappe">
+        <div class="season-strip-meta">
+          <span class="mono-label">Mappa del Capitolo 12</span>
+          <span class="season-strip-title" id="strip-current-label">Tappa 1 di 6 · Loving-Kindness Meditation</span>
+        </div>
+        <div class="season-cells" id="stage-strip-cells"></div>
+      </nav>
+
+      <!-- Active Stage Intro (Pale-leaf Highlight Card) -->
+      <section class="card is-leaf-highlight stage-intro">
+        <div class="mono-label" id="stage-kicker">Tappa 1 · Attivazione del Sistema di Sicurezza Sociale</div>
+        <h2 class="stage-title" id="stage-title">Loving-Kindness Meditation (Gentilezza Amorevole)</h2>
+        <p class="stage-concept" id="stage-concept"></p>
+        <div class="tag-row" id="stage-tags"></div>
+      </section>
+
+      <!-- Comic Strip Scene -->
+      <section class="comic-wrapper" aria-label="Scena a fumetto della tappa">
+        <div class="comic-grid" id="comic-grid"></div>
+      </section>
+
+      <!-- Stage Interactive Lab -->
+      <section class="card card-interactive lab-card" id="stage-lab-section" aria-label="Laboratorio pratico della tappa">
+        <div class="lab-header">
+          <div>
+            <span class="mono-label" id="lab-kicker">Pratica Guidata</span>
+            <h3 class="lab-title" id="lab-title">Laboratorio</h3>
+          </div>
+          <span class="tag-pill" id="lab-badge">Interattivo</span>
+        </div>
+        <div id="stage-lab-content"></div>
+      </section>
+
+      <!-- Multiple Choice Quiz Stack -->
+      <section class="quiz-stack" id="quiz-container" aria-label="Scelte multiple con approfondimenti"></section>
+
+      <!-- Personal Reflection Card -->
+      <section class="reflection-card" id="reflection-card" aria-label="Riflessione personale">
+        <div>
+          <span class="mono-label">Diario di Riflessione Personale</span>
+          <h3 class="lab-title" id="reflection-heading">Domanda di Riflessione · Tappa 1</h3>
+          <p id="reflection-prompt-text" style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="reflection-textarea" class="field-label">La tua riflessione personale (salvata per il partecipante attivo)</label>
+          <textarea id="reflection-textarea" class="text-area" oninput="handleReflectionTyping()" placeholder="Scrivi liberamente cosa hai notato in te, quali emozioni sono emerse o cosa vorresti sperimentare..."></textarea>
+        </div>
+
+        <div class="reflection-footer">
+          <span class="mono-label" id="reflection-char-count">0 caratteri · Non salvato</span>
+          <button type="button" class="btn btn-primary" id="save-reflection-btn" onclick="saveCurrentReflection()">
+            Salva riflessione
+          </button>
+        </div>
+        <p id="reflection-status-msg" class="status-msg is-hidden"></p>
+      </section>
+
+      <!-- Stage Completion Banner -->
+      <section id="completion-banner" class="card is-leaf-highlight is-hidden" aria-live="polite">
+        <span class="mono-label">Percorso Livello 12 Completato</span>
+        <h3 class="stage-title" id="completion-title">Ottimo lavoro sull'Intimità Autentica</h3>
+        <p id="completion-summary" style="margin: var(--space-xs) 0 0;"></p>
+      </section>
+
+      <!-- Bottom Stage Navigation -->
+      <div class="stage-nav-bar">
+        <button type="button" class="btn btn-secondary" id="prev-stage-btn" onclick="prevStage()">
+          ← Tappa Precedente
+        </button>
+        <button type="button" class="btn btn-primary" id="next-stage-btn" onclick="nextStage()">
+          Prossima Tappa →
+        </button>
+      </div>
+    </main>
+
+    <!-- CLINICIAN VIEW -->
+    <section id="clinic-view" class="clinic-section is-hidden" aria-label="Area Clinico">
+      <!-- PIN Lock Screen -->
+      <div id="clinic-lock-panel" class="card card-interactive" style="max-width: 480px;">
+        <span class="mono-label">Accesso Riservato</span>
+        <h2 class="stage-title">Sblocca Area Clinico</h2>
+        <p style="margin: var(--space-xs) 0 var(--space-md); color: var(--on-surface-variant);">
+          Inserisci il PIN clinico per visualizzare l'andamento del gruppo, esportare i dati in Excel, configurare Google Sheets o modificare il PIN.
+        </p>
+        <div class="field-group">
+          <label for="pin-unlock-input" class="field-label">PIN Clinico (predefinito: 1234)</label>
+          <input type="password" id="pin-unlock-input" class="text-input" inputmode="numeric" maxlength="12" placeholder="Inserisci PIN">
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="unlockClinic()">Sblocca Area Clinico</button>
+          <button type="button" class="btn btn-secondary" onclick="switchView('game')">Torna al Gioco</button>
+        </div>
+        <p id="pin-error-msg" class="status-msg is-error is-hidden" style="margin-top: var(--space-sm);"></p>
+      </div>
+
+      <!-- Unlocked Clinician Dashboard -->
+      <div id="clinic-dashboard-panel" class="clinic-section is-hidden">
+        <div class="group-header-row">
+          <div>
+            <span class="mono-label">Pannello Clinico RO-DBT · Livello 12</span>
+            <h2 class="stage-title">Monitoraggio Gruppo, Esportazione e Sync Online</h2>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchView('game')">Torna al Gioco</button>
+            <button type="button" class="btn btn-warm btn-sm" onclick="lockClinic()">Blocca Area Clinico</button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="mono-label">Partecipanti</span>
+            <div class="kpi-value" id="kpi-players">0</div>
+            <div class="kpi-caption">Nel gruppo attivo</div>
+          </div>
+          <div class="kpi-card">
+            <span class="mono-label">Tappe Completate</span>
+            <div class="kpi-value" id="kpi-stages">0</div>
+            <div class="kpi-caption">Su tutto il gruppo</div>
+          </div>
+          <div class="kpi-card">
+            <span class="mono-label">Precisione 1° Tentativo</span>
+            <div class="kpi-value" id="kpi-accuracy">—</div>
+            <div class="kpi-caption">Media scelte corrette subito</div>
+          </div>
+          <div class="kpi-card">
+            <span class="mono-label">Riflessioni Salvate</span>
+            <div class="kpi-value" id="kpi-reflections">0</div>
+            <div class="kpi-caption">Pronte per export / sync</div>
+          </div>
+        </div>
+
+        <!-- Settings & Exports Grid -->
+        <div class="clinic-grid">
+          <!-- Excel Export & Group Reset -->
+          <div class="card" style="display: grid; gap: var(--space-md); align-content: start;">
+            <div>
+              <span class="mono-label">Esportazione Dati Clinici</span>
+              <h3 class="lab-title">Esporta per Microsoft Excel</h3>
+              <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+                Scarica tutti i dati del gruppo: avanzamento tappe, errori esplorati, checklist Amicizie Genuine (W12.2) e tutte le riflessioni personali.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="exportExcelXls()">
+                Esporta Excel (.xls)
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="exportExcelCsv()">
+                Esporta CSV per Excel (.csv)
+              </button>
+            </div>
+            <p id="export-status-msg" class="status-msg is-hidden"></p>
+
+            <hr style="border: 0; border-top: var(--border-soft); width: 100%; margin: var(--space-xs) 0;">
+
+            <div>
+              <span class="mono-label">Sicurezza Accesso</span>
+              <h3 class="lab-title">Modifica PIN Clinico</h3>
+            </div>
+            <div class="add-player-form">
+              <div class="field-group">
+                <label for="new-pin-input" class="field-label">Nuovo PIN (almeno 4 caratteri)</label>
+                <input type="password" id="new-pin-input" class="text-input" inputmode="numeric" maxlength="12" placeholder="Nuovo PIN">
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="updateClinicPin()">Aggiorna PIN</button>
+            </div>
+            <p id="pin-update-msg" class="status-msg is-hidden"></p>
+
+            <hr style="border: 0; border-top: var(--border-soft); width: 100%; margin: var(--space-xs) 0;">
+            <div>
+              <button type="button" class="btn btn-danger btn-sm" id="reset-group-btn" onclick="resetGroupData(this)">
+                Azzera tutti i dati del gruppo
+              </button>
+            </div>
+          </div>
+
+          <!-- Google Apps Script Config -->
+          <div class="card" style="display: grid; gap: var(--space-md); align-content: start;">
+            <div>
+              <span class="mono-label">Invio Automatico Online</span>
+              <h3 class="lab-title">Integrazione Google Apps Script (Google Sheets)</h3>
+              <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+                Collega il tuo foglio Google Sheets per ricevere automaticamente le riflessioni personali dei pazienti al salvataggio.
+              </p>
+            </div>
+
+            <div class="field-group">
+              <label for="gas-url-input" class="field-label">URL Web App Google Apps Script (formato script.google.com/macros/s/.../exec)</label>
+              <input type="text" id="gas-url-input" class="text-input" placeholder="Incolla URL Web App Apps Script">
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="gas-auto-sync-checkbox" onchange="toggleGasAutoSync()">
+              <span>Invia automaticamente ogni riflessione salvata online</span>
+            </label>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="saveGasSettings()">Salva configurazione</button>
+              <button type="button" class="btn btn-secondary" onclick="syncAllReflectionsNow()">Invia tutte le riflessioni ora</button>
+              <button type="button" class="btn btn-warm btn-sm" onclick="toggleGasGuide()">Codice Apps Script</button>
+            </div>
+            <p id="gas-status-msg" class="status-msg is-hidden"></p>
+
+            <div id="gas-guide-box" class="is-hidden" style="display: grid; gap: var(--space-sm);">
+              <div style="font-size: 0.875rem; color: var(--on-surface-variant);">
+                In Google Sheets apri <strong>Estensioni → Apps Script</strong>, incolla questo codice, poi clicca <strong>Esegui deployment → Nuovo deployment → App web</strong> (Accesso: <em>Chiunque</em>):
+              </div>
+              <pre class="code-snippet" id="gas-code-pre">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Timestamp', 'Livello', 'Partecipante', 'Tappa', 'Titolo Tappa', 'Domanda', 'Riflessione', 'Precisione_%']);
+  }
+  sheet.appendRow([
+    new Date(),
+    data.level || 'Livello 12',
+    data.playerName,
+    data.stageNumber,
+    data.stageTitle,
+    data.prompt,
+    data.reflection,
+    data.accuracyPct
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patients Table & Reflections -->
+        <div style="display: grid; gap: var(--space-sm);">
+          <span class="mono-label">Dettaglio Partecipanti e Riflessioni</span>
+          <div class="table-scroll">
+            <table class="clinic-table">
+              <thead>
+                <tr>
+                  <th>Partecipante</th>
+                  <th>Avanzamento</th>
+                  <th>1° Tentativo &amp; Errori Esplorati</th>
+                  <th>Worksheet 12.2</th>
+                  <th>Riflessioni Personali</th>
+                  <th>Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="clinic-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Livello 12 · Capitolo 12: Aumentare l'Intimità (RO-DBT per Disturbi Alimentari)</span>
+      <span>Ispirato a <em>The Radically Open DBT Workbook for Eating Disorders</em> (K. D. Hall, E. Astrachan-Fletcher, M. Simic)</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA MODEL — CAPITOLO 12: AUMENTARE L'INTIMITÀ (RO-DBT)
+    // =========================================================================
+
+    const WORKSHEET_12_2_ITEMS = [
+      `Ci sentiamo al sicuro quando siamo insieme`,
+      `Ci fidiamo l'uno dell'altro`,
+      `Siamo disposti a fare sacrifici senza aspettarci nulla in cambio o provare risentimento`,
+      `Ci prendiamo cura e ci guardiamo le spalle a vicenda`,
+      `Restiamo vicini nei momenti difficili`,
+      `Non cerchiamo di cambiarci a vicenda`,
+      `Rispettiamo le nostre differenze individuali`,
+      `Teniamo alla relazione più che al successo o ai bisogni egoistici`,
+      `Siamo gentili l'uno con l'altro`,
+      `Chiediamo scusa quando siamo scortesi e ci impegniamo a riparare`,
+      `Siamo aperti ai feedback, anche quando fanno un po' male`,
+      `Ci assumiamo la responsabilità delle nostre emozioni invece di dare la colpa all'altro`,
+      `Siamo rispettosi quando condividiamo emozioni intime (senza urlare, sminuire o usare sarcasmo)`,
+      `Non ci aspettiamo che l'altro sia perfetto`,
+      `Ci concediamo il beneficio del dubbio`,
+      `Litighiamo in modo leale ("fight fair") e non presumiamo che l'altro abbia sempre torto`,
+      `Ammettiamo il nostro possibile contributo a un conflitto o malinteso`,
+      `Non portiamo rancore e risolviamo i malintesi invece di sperare che spariscano`,
+      `Condividiamo sia i successi che i fallimenti`,
+      `Ci offriamo il "Dono della Verità" con gentilezza dicendo ciò che pensiamo davvero`,
+      `Ci vediamo come pari e mostriamo emozioni genuine (anche piangendo)`,
+      `Sappiamo scherzare e prenderci in giro affettuosamente (teasing giocoso)`
+    ];
+
+    const LKM_CIRCLES = [
+      {
+        id: `safe`,
+        label: `1. Figura Sicura o Sé`,
+        note: `Se rivolgere calore a te stessa/o attiva autocritica, inizia pensando a un animale amato o una persona accogliente, poi includi te stessa/o con delicatezza.`,
+        phrases: [
+          `Che io possa sentirmi al sicuro e accolta/o.`,
+          `Che io possa trattarmi con gentilezza nei momenti difficili.`,
+          `Che io possa nutrire il mio corpo e la mia vita con cura.`,
+          `Che io possa vivere in pace e connessione.`
+        ]
+      },
+      {
+        id: `dear`,
+        label: `2. Persona Cara`,
+        note: `Immagina un'amica, un amico o un familiare a cui vuoi bene. Nota il calore attorno al cuore e ammorbidisci le spalle.`,
+        phrases: [
+          `Che tu possa sentirti al sicuro e protetta/o.`,
+          `Che tu possa stare bene nel corpo e nella mente.`,
+          `Che tu possa conoscere gioia e relazioni autentiche.`
+        ]
+      },
+      {
+        id: `neutral`,
+        label: `3. Persona Neutra`,
+        note: `Pensa a qualcuno che incontri ogni tanto (es. barista, collega, vicino) senza forti emozioni. Riconosci la vostra comune umanità.`,
+        phrases: [
+          `Proprio come me, anche tu desideri serenità e rispetto.`,
+          `Che tu possa avere una giornata serena e sentirti al sicuro.`
+        ]
+      },
+      {
+        id: `difficult`,
+        label: `4. Persona Difficile`,
+        note: `Scegli qualcuno con cui hai avuto un piccolo attrito (non un trauma grave). Non devi approvare tutto, ma allenare apertura e tregua interiore.`,
+        phrases: [
+          `Anche tu conosci paura e fatica, proprio come ogni essere umano.`,
+          `Che tu possa trovare equilibrio e pace, e che io possa restare libera/o dal rancore.`
+        ]
+      },
+      {
+        id: `all`,
+        label: `5. Tutti gli Esseri`,
+        note: `Estendi l'intenzione di sicurezza sociale al gruppo e al mondo intorno a te prima di entrare in contatto.`,
+        phrases: [
+          `Che tutte le persone in questo percorso possano sentirsi viste e accolte.`,
+          `Che possiamo costruire legami basati su verità, gioco e gentilezza.`
+        ]
+      }
+    ];
+
+    const VALIDATION_LEVELS = [
+      {
+        level: 1,
+        title: `Livello 1 · Essere Presenti (Ascolto Attivo)`,
+        desc: `Prestare attenzione piena, posare il telefono, orientare il corpo verso l'altro con contatto visivo morbido e cenni di ascolto.`,
+        example: `«Ti ascolto davvero, prenditi tutto il tempo che ti serve.» (Postura aperta, zero distrazioni)`
+      },
+      {
+        level: 2,
+        title: `Livello 2 · Riflessione Accurata`,
+        desc: `Rispecchiare senza giudizio né interpretazioni ciò che l'altro ha espresso, verificando di aver capito bene.`,
+        example: `«Quindi quando nessuno ti ha risposto in chat ti sei sentita subito esclusa e in allarme, giusto?»`
+      },
+      {
+        level: 3,
+        title: `Livello 3 · Cogliere l'Inespresso`,
+        desc: `Leggere tra le righe i sentimenti o pensieri non detti esplicitamente, proponendoli con umiltà invece che come sentenza.`,
+        example: `«Mi chiedo se dietro la tua irritazione ci sia anche la paura di essere giudicata alla cena.»`
+      },
+      {
+        level: 4,
+        title: `Livello 4 · Storia Personale`,
+        desc: `Validare riconoscendo che la reazione ha senso alla luce delle esperienze passate o dell'apprendimento precedente.`,
+        example: `«Dopo tante volte in cui ti sei sentita criticata a tavola, è comprensibile che questo invito ti attivi così tanto.»`
+      },
+      {
+        level: 5,
+        title: `Livello 5 · Biologia e Contesto Presente`,
+        desc: `Normalizzare l'emozione rispetto allo stato fisico (stanchezza, fame, vulnerabilità) o alla situazione oggettiva attuale.`,
+        example: `«Chiunque sarebbe teso prima di rivedere un gruppo dopo mesi, soprattutto dopo una giornata così faticosa.»`
+      },
+      {
+        level: 6,
+        title: `Livello 6 · Genuinità Radicale (Da Pari a Pari)`,
+        desc: `Trattare l'altro come una persona competente e uguale, non fragile; rispondere con autenticità umana, onestà e calore.`,
+        example: `«Anch'io a volte mi blocco prima di una festa. Non sei rotta: siamo qui insieme e possiamo affrontarlo passo dopo passo.»`
+      },
+      {
+        level: 7,
+        title: `Livello 7 · Validare l'Efficace con l'Azione (Senza Validare l'Invalido)`,
+        desc: `Sostenere concretamente ciò che è sano e valido nella richiesta o nel bisogno emotivo, mantenendo confini chiari su ciò che non è utile o è dannoso.`,
+        example: `«Ha senso che tu voglia sentirti al sicuro domani: sediamoci vicine a cena e facciamo due respiri prima, invece di saltare il pasto.»`
+      }
+    ];
+
+    const STAGES = [
+      {
+        id: 0,
+        shortCode: `T1`,
+        shortLabel: `Loving-Kindness`,
+        kicker: `Tappa 1 di 6 · Sicurezza Sociale & Calore`,
+        title: `Loving-Kindness Meditation (Gentilezza Amorevole)`,
+        concept: `Nello stile ipercontrollato e nei disturbi alimentari, l'ingresso nelle relazioni è spesso preceduto da allarme, autocritica e pianificazione rigida. La Loving-Kindness Meditation (Worksheet 12.1) non forza l'allegria: attiva il sistema di sicurezza sociale ammorbidendo i micro-segnali del volto e coltivando calore graduale verso sé e gli altri.`,
+        tags: [`Sicurezza Sociale`, `Worksheet 12.1`, `Calore & Apertura`],
+        panels: [
+          {
+            badge: `Scena A · Prima dell'incontro`,
+            caption: `Elena sta per incontrare gli amici al bar. Le sue spalle sono rigide e la mente corre a difendersi.`,
+            dialogues: [
+              { speaker: `Pensiero di Elena`, type: `thought`, text: `«Ho lo stomaco chiuso. Se sembro ansiosa penseranno che sono strana. Devo sorridere in modo impeccabile e controllare tutto.»` },
+              { speaker: `Voce Guida RO-DBT`, type: `other`, text: `«Nota la tensione sulle sopracciglia e sulle spalle. Non serve essere perfetta per appartenere: prova ad attivare prima la sicurezza sociale.»` }
+            ]
+          },
+          {
+            badge: `Scena B · Pratica di 2 minuti`,
+            caption: `Elena abbassa le spalle, lascia ammorbidire lo sguardo e rivolge un augurio gentile prima a una figura cara, poi a se stessa.`,
+            dialogues: [
+              { speaker: `Elena (respiro lento)`, type: `self`, text: `«All'inizio verso di me sento blocco... parto dal mio cane e dalla mia amica Sofia: "Che possiate stare bene". Poi includo me stessa: "Che io possa sentirmi al sicuro anche con l'ansia".»` },
+              { speaker: `Sofia (all'arrivo)`, type: `other`, text: `«Ciao Elena! Che bello vederti, sembri più rilassata oggi. Prendiamo un tè caldo?»` }
+            ]
+          }
+        ],
+        labType: `lkm`,
+        labKicker: `Worksheet 12.1 Interattivo`,
+        labTitle: `Esplora i 5 Cerchi della Gentilezza Amorevole`,
+        questions: [
+          {
+            id: `q1_1`,
+            prompt: `1.1 · Prima di incontrare un gruppo, qual è lo scopo principale della Loving-Kindness Meditation in RO-DBT?`,
+            options: [
+              `Eliminare completamente ogni ansia ripetendo che andrà tutto perfetto.`,
+              `Attivare il sistema di sicurezza sociale, ammorbidire i segnali corporei e coltivare calore verso sé e gli altri.`,
+              `Pianificare in anticipo ogni argomento di conversazione per evitare silenzi imbarazzanti.`
+            ],
+            correctIndex: 1,
+            correctFeedback: `Esatto! La Loving-Kindness prepara la fisiologia alla connessione: ammorbidisce micro-espressioni e postura, riducendo la risposta di minaccia prima del contatto sociale.`,
+            wrongExplanations: {
+              0: `Approfondimento clinico: cercare di sopprimere l'ansia o imporsi la perfezione mantiene attivo il sistema di minaccia e rafforza l'ipercontrollo. La LKM accoglie l'emozione umana aggiungendo calore, senza pretendere assenza di paura.`,
+              2: `Approfondimento clinico: la pianificazione compulsiva ("rehearsal") aumenta l'ipervigilanza cognitiva e ti impedisce di restare presente e spontanea/o davanti alle persone reali.`
+            }
+          },
+          {
+            id: `q1_2`,
+            prompt: `1.2 · Durante la pratica, Elena avverte un forte disagio quando prova a rivolgere frasi gentili a se stessa. Cosa è più utile fare?`,
+            options: [
+              `Sforzarsi con durezza finché non prova subito un'emozione positiva verso di sé.`,
+              `Interrompere per sempre la meditazione perché significa che non funziona.`,
+              `Iniziare dirigendo il calore verso una persona cara o un animale sicuro, estendendolo a sé in modo graduale.`
+            ],
+            correctIndex: 2,
+            correctFeedback: `Ottimo! Nei disturbi alimentari l'autocompassione diretta può sembrare minacciosa all'inizio. Partire da una figura sicura allena il circuito neurale del calore senza forzare.`,
+            wrongExplanations: {
+              0: `Approfondimento clinico: trasformare la meditazione in un compito da "superare perfettamente" riattiva il critico interiore e la vergogna, bloccando la sicurezza sociale.`,
+              1: `Approfondimento clinico: la resistenza iniziale è un segnale clinico frequente nello stile ipercontrollato, non un fallimento. La gradualità trasforma l'esercizio in un'esperienza tollerabile.`
+            }
+          }
+        ],
+        reflectionPrompt: `Quale sensazione fisica o resistenza hai notato provando a rivolgere parole di gentilezza verso te stessa/o, e verso chi invece ti è stato più naturale inviare calore?`
+      },
+      {
+        id: 1,
+        shortCode: `T2`,
+        shortLabel: `Amicizie Genuine`,
+        kicker: `Tappa 2 di 6 · Reciprocità & Verità con Gentilezza`,
+        title: `Comportamenti delle Amicizie Genuine`,
+        concept: `Molte persone con stile ipercontrollato confondono l'essere "buoni amici" con l'essere compiacenti, silenziosi o perfetti. Nel Worksheet 12.2, l'amicizia genuina si fonda invece su fiducia, riparazione dopo gli errori, accettazione delle imperfezioni e sul coraggio di offrire il "Dono della Verità" con gentilezza.`,
+        tags: [`Worksheet 12.2`, `Dono della Verità`, `Vulnerabilità`],
+        panels: [
+          {
+            badge: `Scena A · Il silenzio compiacente`,
+            caption: `Marco è stato brusco in gruppo ultimamente. Sofia vorrebbe evitare il disagio facendo finta di niente.`,
+            dialogues: [
+              { speaker: `Pensiero di Sofia`, type: `thought`, text: `«Un'altra amica si è lamentata del tono brusco di Marco. Se glielo dico si arrabbierà e rovinerò tutto. Meglio sorridere e tacere.»` },
+              { speaker: `Marco`, type: `other`, text: `«Tutto bene Sofia? Ultimamente sembri un po' distante quando siamo tutti insieme.»` }
+            ]
+          },
+          {
+            badge: `Scena B · Il Dono della Verità`,
+            caption: `Sofia sceglie l'onestà affettuosa invece della distanza silenziosa (Worksheet 12.3).`,
+            dialogues: [
+              { speaker: `Sofia`, type: `self`, text: `«Ti voglio bene e proprio per questo voglio dirti una cosa con gentilezza: quando sei molto stressato il tuo tono diventa tagliente e qualcuno ci è rimasto male, ma so che non vuoi ferire.»` },
+              { speaker: `Marco`, type: `other`, text: `«Cavolo... non me ne ero reso conto. Grazie per avermelo detto così, ci faccio attenzione e voglio chiarire con loro.»` }
+            ]
+          }
+        ],
+        labType: `worksheet12_2`,
+        labKicker: `Worksheet 12.2 Interattivo`,
+        labTitle: `Checklist dei Comportamenti dell'Amicizia Genuina`,
+        questions: [
+          {
+            id: `q2_1`,
+            prompt: `2.1 · Cosa significa offrire il "Dono della Verità" (Gift of Truth) in un'amicizia genuina?`,
+            options: [
+              `Dire bruscamente all'altro ogni suo difetto per dimostrare di non avere peli sulla lingua.`,
+              `Condividere con gentilezza e cura ciò che si osserva o si prova davvero, per proteggere la sincerità del legame.`,
+              `Evitare sempre qualsiasi feedback scomodo per mantenere una pace apparente.`
+            ],
+            correctIndex: 1,
+            correctFeedback: `Esatto! Il Dono della Verità unisce coraggio e gentilezza: permette all'altro di crescere e previene il distacco silenzioso.`,
+            wrongExplanations: {
+              0: `Approfondimento clinico: la sincerità priva di cura, rispetto e tono sicuro diventa attacco o umiliazione. Nel Worksheet 12.2 gli amici condividono la verità con gentilezza, senza sminuire.`,
+              2: `Approfondimento clinico: evitare sempre i temi scomodi produce relazioni di facciata. Quando non esprimiamo mai ciò che proviamo davvero, l'intimità si svuota.`
+            }
+          },
+          {
+            id: `q2_2`,
+            prompt: `2.2 · Quale comportamento fa parte delle amicizie genuine secondo il Worksheet 12.2?`,
+            options: [
+              `Assumersi la responsabilità delle proprie emozioni e chiedere scusa riparando quando si è stati scortesi.`,
+              `Non mostrare mai fragilità o lacrime per non pesare sugli altri.`,
+              `Tenere il conto preciso di chi ha fatto più favori o sacrifici.`
+            ],
+            correctIndex: 0,
+            correctFeedback: `Corretto! La responsabilità emotiva e la riparazione ("apologize and strive to repair") sono pilastri delle amicizie durature.`,
+            wrongExplanations: {
+              1: `Approfondimento clinico: nascondere sempre vulnerabilità e lacrime trasmette un segnale di chiusura ("non ho bisogno di nessuno") che impedisce agli amici di avvicinarsi davvero.`,
+              2: `Approfondimento clinico: tenere il registro dei crediti e debiti trasforma l'amicizia in una transazione e alimenta risentimento nascosto.`
+            }
+          }
+        ],
+        reflectionPrompt: `Guardando i comportamenti delle amicizie genuine (Worksheet 12.2), quale pratica senti già tua e quale vorresti allenare questa settimana (es. chiedere aiuto, mostrare emozioni o offrire il Dono della Verità)?`
+      },
+      {
+        id: 2,
+        shortCode: `T3`,
+        shortLabel: `Teasing Giocoso`,
+        kicker: `Tappa 3 di 6 · Gioco, Leggerezza & Confini`,
+        title: `Teasing Giocoso e Ricezione del Teasing`,
+        concept: `Il Worksheet 12.2 anticipa un'abilità fondamentale: saper scherzare e prendersi in giro affettuosamente. In RO-DBT, il teasing giocoso segnala intimità sicura ("siamo così vicini da poter giocare senza ferirci"). Chi ha uno stile ipercontrollato tende però a fraintendere la battuta come critica ostile o a bloccarsi in una difesa rigida.`,
+        tags: [`Segnali di Gioco`, `Autoironia`, `Confini Gentili`],
+        panels: [
+          {
+            badge: `Scena A · L'allarme automatico`,
+            caption: `Giulia arriva alla stazione con 45 minuti di anticipo. Marco sorride con calore e fa una battuta leggera.`,
+            dialogues: [
+              { speaker: `Marco (sorriso caldo)`, type: `other`, text: `«Ecco il nostro Capo Stazione ufficiale! Giulia, hai già controllato anche gli orari dei treni del mese prossimo?»` },
+              { speaker: `Pensiero di Giulia`, type: `thought`, text: `«Mi sta prendendo in giro perché sono ansiosa e rigida... Tutti rideranno di me. Mi viene voglia di chiudermi e non parlare più.»` }
+            ]
+          },
+          {
+            badge: `Scena B · Riconoscere il segnale sicuro`,
+            caption: `Giulia nota il sorriso morbido di Marco, fa un respiro lento e decide di stare al gioco (oppure di porre un limite calmo se toccasse un tema sensibile).`,
+            dialogues: [
+              { speaker: `Giulia (sorriso leggero)`, type: `self`, text: `«Esatto, biglietto prego! Almeno con me il gruppo non perde mai la coincidenza!»` },
+              { speaker: `Marco`, type: `other`, text: `«Haha verissimo, siamo in una botte di ferro! Dai, prendiamoci un caffè prima che parta.»` }
+            ]
+          }
+        ],
+        labType: `teasing`,
+        labKicker: `Decodificatore RO-DBT`,
+        labTitle: `Distinguere il Teasing Affettuoso dal Sarcasmo Ostile`,
+        questions: [
+          {
+            id: `q3_1`,
+            prompt: `3.1 · Perché in RO-DBT il teasing giocoso è considerato un segno di forte intimità e sicurezza?`,
+            options: [
+              `Perché dimostra che siamo abbastanza forti da sopportare qualunque offesa senza lamentarci.`,
+              `Perché comunica sicurezza sociale: "Il nostro legame è abbastanza solido e caldo da poter giocare con leggerezza."`,
+              `Perché consente di correggere i difetti degli amici senza dover fare discorsi seri.`
+            ],
+            correctIndex: 1,
+            correctFeedback: `Esatto! Il teasing giocoso richiede alta sintonizzazione: avviene su aspetti innocui, con espressione facciale calda, e si ferma subito se l'altro mostra disagio.`,
+            wrongExplanations: {
+              0: `Approfondimento clinico: il teasing sano non è una prova di resistenza emotiva né una gara di durezza. Se ferisce sistematicamente, non è più gioco ma ostilità o insensibilità.`,
+              2: `Approfondimento clinico: usare battute per pungere o correggere qualcuno è sarcasmo passivo-aggressivo, che distrugge la fiducia invece di creare intimità.`
+            }
+          },
+          {
+            id: `q3_2`,
+            prompt: `3.2 · Quando ricevi una battuta affettuosa e senti salire la difesa automatica, qual è la risposta più flessibile?`,
+            options: [
+              `Ammorbidire il viso e il respiro, verificare l'intenzione calda dell'altro e rispondere con autoironia — oppure dire con calma se tocca un tasto dolente.`,
+              `Lanciare un'occhiataccia gelida e restare in silenzio per tutta la serata per punire la battuta.`,
+              `Scusarsi con ansia promettendo che cercherai di essere meno strana la prossima volta.`
+            ],
+            correctIndex: 0,
+            correctFeedback: `Brava/o! Verificare il contesto (faccia morbida vs ostile) ti aiuta a scegliere tra giocare insieme o comunicare un confine gentile senza rompere il legame.`,
+            wrongExplanations: {
+              1: `Approfondimento clinico: il ritiro freddo ("silent treatment") blocca il segnale di sicurezza sociale e trasforma un tentativo di vicinanza in un muro difensivo.`,
+              2: `Approfondimento clinico: l'iper-scusa nasce dal perfezionismo e dalla vergogna; appesantisce un momento pensato per essere leggero e giocoso.`
+            }
+          }
+        ],
+        reflectionPrompt: `Come reagisci di solito quando qualcuno scherza affettuosamente con te? Cosa ti aiuterebbe a capire se si tratta di vicinanza giocosa invece che di critica, o a esprimere un limite gentile se una battuta tocca un nervo scoperto?`
+      },
+      {
+        id: 3,
+        shortCode: `T4`,
+        shortLabel: `Rifiuto & Conflitto`,
+        kicker: `Tappa 4 di 6 · Tollerare il "No" & Riparare`,
+        title: `Gestione del Rifiuto e del Conflitto`,
+        concept: `Nelle relazioni autentiche i "no" e i disaccordi sono inevitabili. L'ipercontrollo porta spesso a vivere un rifiuto situazionale come un rifiuto totale della propria persona, reagendo con ritiro definitivo o rancore silenzioso. Imparare a "combattere in modo leale" (fight fair) e a riparare le rotture rende il legame più forte.`,
+        tags: [`Rottura & Riparazione`, `Fight Fair`, `Gestione Rifiuto`],
+        panels: [
+          {
+            badge: `Scena A · Un "no" che attiva allarme`,
+            caption: `Luca propone a Sofia di uscire stasera. Sofia risponde di essere troppo stanca.`,
+            dialogues: [
+              { speaker: `Sofia (messaggio)`, type: `other`, text: `«Luca scusami, stasera sono proprio ko e vado a dormire presto. Ti va se ci vediamo venerdì?»` },
+              { speaker: `Pensiero di Luca`, type: `thought`, text: `«Ecco, sono pesante. Non vuole più uscire con me, è solo una scusa. Meglio sparire e non scriverle più così non disturbo nessuno.»` }
+            ]
+          },
+          {
+            badge: `Scena B · Separare la richiesta dalla persona`,
+            caption: `Luca rallenta il giudizio catastrofico, nota la controproposta di venerdì e risponde in modo aperto e leale.`,
+            dialogues: [
+              { speaker: `Luca`, type: `self`, text: `«Capisco benissimo, riposati! Mi ha fatto un po' dispiacere perché avevo voglia di vederti, ma venerdì per me è perfetto!»` },
+              { speaker: `Sofia`, type: `other`, text: `«Grazie per aver capito! Non vedo l'ora di venerdì, ci raccontiamo tutto con calma.»` }
+            ]
+          }
+        ],
+        labType: `conflict`,
+        labKicker: `Bussola Relazionale`,
+        labTitle: `I 4 Passi per Gestire Rifiuto e Conflitto ("Fight Fair")`,
+        questions: [
+          {
+            id: `q4_1`,
+            prompt: `4.1 · Cosa aiuta maggiormente Luca a non farsi travolgere dal dolore di un rifiuto ("Stasera non posso")?`,
+            options: [
+              `Sparire subito dalla vita di Sofia per proteggersi da future delusioni.`,
+              `Distinguere tra il rifiuto di un invito specifico ("stasera è stanca") e il rifiuto del proprio valore come amico.`,
+              `Insistere finché Sofia non accetta per avere la prova che gli vuole bene.`
+            ],
+            correctIndex: 1,
+            correctFeedback: `Esatto! Separare il bisogno fisiologico o pratico dell'altro dal proprio valore personale disinnesca la vergogna e mantiene aperto il canale di contatto.`,
+            wrongExplanations: {
+              0: `Approfondimento clinico: l'evitamento preventivo protegge per un attimo dal disagio, ma conferma la solitudine e impedisce all'altro di mostrare affetto (come la proposta per venerdì!).`,
+              2: `Approfondimento clinico: forzare i confini altrui trasforma il bisogno di rassicurazione in pressione, rendendo l'altra persona meno libera e meno sicura nella relazione.`
+            }
+          },
+          {
+            id: `q4_2`,
+            prompt: `4.2 · Quando nasce un conflitto reale tra amici, qual è il segno di una gestione sana secondo il Capitolo 12?`,
+            options: [
+              `Non parlarne mai, covare risentimento e sperare che il tempo faccia sparire tutto.`,
+              `Riconoscere il proprio possibile contributo al malinteso, ascoltare l'altro e collaborare per riparare.`,
+              `Dimostrare punto per punto di avere ragione al 100% e che l'altro è completamente in torto.`
+            ],
+            correctIndex: 1,
+            correctFeedback: `Ottimo! Nel modello RO-DBT la riparazione ("repair") dopo una rottura è la vera palestra dell'intimità profonda.`,
+            wrongExplanations: {
+              0: `Approfondimento clinico: i rancori non chiariti creano distanza emotiva e portano spesso a esplosioni improvvise o a troncare bruscamente le amicizie.`,
+              2: `Approfondimento clinico: il pensiero dicotomico ("io ho ragione / tu hai torto") impedisce l'umiltà e trasforma un incontro umano in un tribunale.`
+            }
+          }
+        ],
+        reflectionPrompt: `Pensa a un piccolo rifiuto o disaccordo recente: quale pensiero automatico di allarme è comparso e come potresti distinguere tra "questa specifica situazione" e "il mio valore come persona"?`
+      },
+      {
+        id: 4,
+        shortCode: `T5`,
+        shortLabel: `7 Livelli Validazione`,
+        kicker: `Tappa 5 di 6 · Comprendere Senza Giudicare`,
+        title: `I 7 Livelli di Validazione`,
+        concept: `Validare significa comunicare che l'esperienza emotiva dell'altro ha senso nel suo contesto, nella sua storia o nel suo stato presente — senza dover essere d'accordo su ogni scelta o offrire soluzioni immediate. Dai gesti silenziosi di ascolto (Livello 1) fino alla genuinità radicale da pari a pari (Livelli 6–7), la validazione crea il terreno più sicuro dell'intimità.`,
+        tags: [`Ascolto Attivo`, `7 Livelli`, `Genuinità Radicale`],
+        panels: [
+          {
+            badge: `Scena A · Il consiglio che chiude`,
+            caption: `Elena confida a Marco la sua paura prima di una cena di gruppo. Una risposta sbrigativa rischierebbe di farla sentire sola.`,
+            dialogues: [
+              { speaker: `Elena`, type: `self`, text: `«So che sembra assurdo, ma l'idea della cena di compleanno di domani mi paralizza. Ho paura di essere osservata mentre mangio.»` },
+              { speaker: `Pensiero di Marco`, type: `thought`, text: `«Vorrei tranquillizzarla dicendo "Ma dai, non ti guarda nessuno, rilassati!"... Però forse così la farei sentire ancora più incompresa.»` }
+            ]
+          },
+          {
+            badge: `Scena B · Validazione profonda (Livelli 4–6)`,
+            caption: `Marco posa il telefono (Livello 1), riflette la paura (Livello 2), la collega alla storia e al contesto (Livelli 4–5) e risponde da pari (Livello 6).`,
+            dialogues: [
+              { speaker: `Marco`, type: `other`, text: `«Non è affatto assurdo: vista tutta la fatica che stai facendo nel percorso, è comprensibile che mangiare davanti a tutti ti spaventi. Anch'io mi sentirei teso; se vuoi ci sediamo vicini.»` },
+              { speaker: `Elena`, type: `self`, text: `«Grazie... sentire che ha senso e non sono "sbagliata" mi toglie già metà del peso.»` }
+            ]
+          }
+        ],
+        labType: `validation7`,
+        labKicker: `Mappa Clinica Interattiva`,
+        labTitle: `Esplora tutti i 7 Livelli di Validazione`,
+        questions: [
+          {
+            id: `q5_1`,
+            prompt: `5.1 · Quale risposta di Marco esprime una validazione profonda e genuina davanti alla paura di Elena?`,
+            options: [
+              `«Ma dai, non pensarci! Mangia tranquilla e vedrai che non ti guarda nessuno!»`,
+              `«Ha così senso che tu sia spaventata, vista la tua fatica in questo periodo. Non sei sola: se vuoi ci sediamo vicini e affrontiamo la serata insieme.»`,
+              `«Poverina, sei troppo fragile per affrontare una cena: è meglio che tu resti chiusa a casa al sicuro.»`
+            ],
+            correctIndex: 1,
+            correctFeedback: `Perfetto! Marco valida il senso emotivo nel contesto e nella storia di Elena (Livelli 4–5) e si offre da pari con presenza concreta (Livelli 6–7), senza trattarla come incapace.`,
+            wrongExplanations: {
+              0: `Approfondimento clinico: minimizzare ("ma dai, non è niente!") è un'invalidazione involontaria: fa sentire l'altro esagerato o difettoso, aumentando vergogna e isolamento.`,
+              2: `Approfondimento clinico: trattare l'altro come "troppo fragile" viola il Livello 6 (Genuinità Radicale), che richiede di riconoscere la dignità e competenza dell'altro come nostro pari.`
+            }
+          },
+          {
+            id: `q5_2`,
+            prompt: `5.2 · Cosa rappresentano i primi tre livelli della scala di validazione?`,
+            options: [
+              `Essere presenti con ascolto attivo (L1), rispecchiare con accuratezza (L2) e intuire con delicatezza il non detto (L3).`,
+              `Risolvere subito il problema pratico prima ancora che la persona finisca di parlare.`,
+              `Approvare ogni convinzione o comportamento dell'altro anche se pericoloso.`
+            ],
+            correctIndex: 0,
+            correctFeedback: `Esatto! Senza la base dell'ascolto attento e del rispecchiamento accurato, qualunque consiglio o rassicurazione suona distante.`,
+            wrongExplanations: {
+              1: `Approfondimento clinico: il "fixing" immediato (dare subito soluzioni) nasce spesso dalla nostra ansia di togliere il disagio, ma salta il contatto emotivo di cui l'altro ha bisogno.`,
+              2: `Approfondimento clinico: validare un'emozione non significa approvare tutto ciò che l'altro pensa o fa — tema centrale della prossima tappa!`
+            }
+          }
+        ],
+        reflectionPrompt: `Tra i 7 livelli di validazione, quale ti viene più spontaneo offrire agli amici e quale livello invece fai più fatica a concedere o a ricevere per te stessa/o?`
+      },
+      {
+        id: 5,
+        shortCode: `T6`,
+        shortLabel: `Non Validare l'Invalido`,
+        kicker: `Tappa 6 di 6 · Chiarezza Clinica & Cura Autentica`,
+        title: `Non Validare ciò che Non è Valido`,
+        concept: `La regola d'oro conclusiva del Capitolo 12 protegge sia la relazione sia il recupero: validiamo SEMPRE il dolore, la paura o il bisogno di sicurezza che stanno sotto, ma NON validiamo mai pensieri distorti, regole punitive o comportamenti del disturbo alimentare (come saltare pasti o condotte di compenso). La vera intimità è alleata della salute, non del sintomo.`,
+        tags: [`Confine Protettivo`, `Valida il Bisogno`, `Auto-validazione`],
+        panels: [
+          {
+            badge: `Scena A · La richiesta rischiosa`,
+            caption: `Giulia, molto agitata dopo una giornata pesante, cerca rassicurazione su un comportamento restrittivo.`,
+            dialogues: [
+              { speaker: `Giulia`, type: `other`, text: `«Oggi sono troppo in ansia, quindi ho deciso che salto la cena e domani corro due ore di fila. Almeno così torno in controllo. Dimmi che capisci che per me è la cosa giusta.»` },
+              { speaker: `Pensiero di Sofia`, type: `thought`, text: `«Voglio che si senta capita... ma se le dico che "fa bene" a saltare la cena, divento complice di qualcosa che le fa male!»` }
+            ]
+          },
+          {
+            badge: `Scena B · Validare l'emozione, non il sintomo`,
+            caption: `Sofia unisce calore profondo (Livello 5–6) a fermezza gentile: valida la paura, non valida la restrizione.`,
+            dialogues: [
+              { speaker: `Sofia`, type: `self`, text: `«Sento quanto ti senti sopraffatta e quanto vorresti trovare sollievo stasera — ha senso voler stare al sicuro. Però saltare la cena e punirti correndo non ti protegge davvero e ti fa male: resto qui con te mentre mangi qualcosa insieme.»` },
+              { speaker: `Giulia`, type: `other`, text: `«Mi fa paura, ma grazie per essere stata sincera e per non lasciarmi sola con questa regola.»` }
+            ]
+          }
+        ],
+        labType: `invalid`,
+        labKicker: `Filtro Clinico`,
+        labTitle: `Cosa Validare vs Cosa Non Validare (Verso gli Altri e Verso Sé)`,
+        questions: [
+          {
+            id: `q6_1`,
+            prompt: `6.1 · Applicando "Non validare ciò che non è valido", quale risposta protegge sia il legame sia il recupero di Giulia?`,
+            options: [
+              `«Capisco che saltare la cena ti faccia stare meglio, fai ciò che ti calma di più.»`,
+              `«Sento quanto sei spaventata e in cerca di sollievo (valido l'emozione), ma saltare la cena e punirti non ti fa bene (non valido il comportamento): resto vicino a te.»`,
+              `«Sei completamente irrazionale, smettila di dire stupidaggini sul cibo!»`
+            ],
+            correctIndex: 1,
+            correctFeedback: `Eccellente! Questa è la sintesi dell'intimità matura in RO-DBT: accogliere la persona e il suo dolore, mantenendo il confine della verità gentile sui comportamenti dannosi.`,
+            wrongExplanations: {
+              0: `Approfondimento clinico: validare la restrizione o il compenso come "giusti o utili" rinforza il disturbo alimentare e confonde la compiacenza con l'amicizia autentica.`,
+              2: `Approfondimento clinico: attaccare o ridicolizzare ("sei irrazionale") invalida l'emozione autentica di paura, scatenando vergogna e spingendo l'altro ancora più dentro il sintomo.`
+            }
+          },
+          {
+            id: `q6_2`,
+            prompt: `6.2 · Nell'auto-validazione (verso te stessa/o), come si applica questa regola nei momenti di crisi?`,
+            options: [
+              `Riconoscere la fatica e il bisogno emotivo reale senza dare ragione alla voce critica ("non valgo nulla") né agli impulsi rigidi sul cibo.`,
+              `Credere ciecamente a ogni pensiero autocritico perché "se lo provo con intensità, allora è vero".`,
+              `Negare di essere triste o spaventata/o per mostrarsi invulnerabile.`
+            ],
+            correctIndex: 0,
+            correctFeedback: `Brava/o! Le emozioni sono sempre reali e meritano ascolto; i giudizi assoluti e gli impulsi autodistruttivi invece si osservano senza validarli come verità.`,
+            wrongExplanations: {
+              1: `Approfondimento clinico: confondere un'emozione dolorosa con un fatto oggettivo ("ragionamento emotivo") valida pensieri invalidanti che mantengono il disturbo.`,
+              2: `Approfondimento clinico: reprimere o negare le proprie emozioni è auto-invalidazione: ti disconnette dai tuoi veri bisogni e rende più difficile chiedere vicinanza.`
+            }
+          }
+        ],
+        reflectionPrompt: `C'è una convinzione rigida o un impulso legato al controllo/cibo che rischi di "validare" quando sei sotto stress? Come puoi validare il tuo bisogno emotivo reale senza assecondare quel comportamento?`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+
+    let appState = {
+      pin: `1234`,
+      gasUrl: ``,
+      gasAutoSync: false,
+      activePlayerId: null,
+      players: []
+    };
+
+    let currentView = `game`; // 'game' | 'clinic'
+    let clinicUnlocked = false;
+    let selectedLkmCircleIdx = 0;
+    let selectedValidationLevel = 0;
+    let w122Filter = `all`; // 'all' | 'doing' | 'increase'
+    let breathTimerId = null;
+    let breathElapsed = 0;
+
+    function createEmptyPlayer(name) {
+      return {
+        id: `p_` + Date.now() + `_` + Math.floor(Math.random() * 10000),
+        name: name,
+        createdAt: new Date().toISOString(),
+        currentStage: 0,
+        completedStages: [],
+        answers: {}, // { qId: { selectedIdx, firstAttemptCorrect, attempts, wrongExplored: [], solved } }
+        reflections: {}, // { stageIdx: { text, updatedAt, syncedAt, syncStatus } }
+        worksheet12_2: {}, // { itemIdx: 'doing' | 'increase' }
+        lkmCompleted: false
+      };
+    }
+
+    function getActivePlayer() {
+      if (!appState.activePlayerId) return null;
+      return appState.players.find(function (p) { return p.id === appState.activePlayerId; }) || null;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn(`Salvataggio stato non riuscito:`, err);
+      }
+    }
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState.pin = typeof saved.pin === `string` && saved.pin.length >= 4 ? saved.pin : `1234`;
+            appState.gasUrl = typeof saved.gasUrl === `string` ? saved.gasUrl : ``;
+            appState.gasAutoSync = Boolean(saved.gasAutoSync);
+            appState.players = Array.isArray(saved.players) ? saved.players : [];
+            appState.activePlayerId = saved.activePlayerId || (appState.players[0] ? appState.players[0].id : null);
+          }
+        }
+      } catch (err) {
+        console.warn(`Ripristino stato non riuscito:`, err);
+      }
+    }
+
+    // =========================================================================
+    // CUSTOM SVG COMIC ILLUSTRATIONS (using CSS variable tokens only)
+    // =========================================================================
+
+    function buildComicSvg(stageIdx, panelIdx) {
+      // Visual posture & facial expression tailored to each stage & panel
+      const configs = [
+        // Stage 1: LKM
+        [
+          { bg: `var(--surface-container-low)`, c1Shirt: `var(--illus-shirt-1)`, c1Pose: `tense`, c2Shirt: `var(--illus-shirt-3)`, c2Visible: false, prop: `door`, icon: `alert` },
+          { bg: `var(--primary-container)`, c1Shirt: `var(--illus-shirt-1)`, c1Pose: `warm`, c2Shirt: `var(--illus-shirt-3)`, c2Visible: true, prop: `tea`, icon: `heart` }
+        ],
+        // Stage 2: Genuine Friends
+        [
+          { bg: `var(--surface-container-low)`, c1Shirt: `var(--illus-shirt-2)`, c1Pose: `hesitant`, c2Shirt: `var(--illus-shirt-3)`, c2Visible: true, prop: `table`, icon: `cloud` },
+          { bg: `var(--primary-container)`, c1Shirt: `var(--illus-shirt-2)`, c1Pose: `open`, c2Shirt: `var(--illus-shirt-3)`, c2Visible: true, prop: `tea`, icon: `spark` }
+        ],
+        // Stage 3: Teasing
+        [
+          { bg: `var(--surface-container-low)`, c1Shirt: `var(--illus-shirt-4)`, c1Pose: `tense`, c2Shirt: `var(--illus-shirt-1)`, c2Visible: true, prop: `clock`, icon: `alert` },
+          { bg: `var(--primary-container)`, c1Shirt: `var(--illus-shirt-4)`, c1Pose: `laugh`, c2Shirt: `var(--illus-shirt-1)`, c2Visible: true, prop: `tea`, icon: `play` }
+        ],
+        // Stage 4: Rejection & Conflict
+        [
+          { bg: `var(--surface-container-low)`, c1Shirt: `var(--illus-shirt-3)`, c1Pose: `sad`, c2Shirt: `var(--illus-shirt-2)`, c2Visible: false, prop: `phone`, icon: `alert` },
+          { bg: `var(--primary-container)`, c1Shirt: `var(--illus-shirt-3)`, c1Pose: `warm`, c2Shirt: `var(--illus-shirt-2)`, c2Visible: true, prop: `phone`, icon: `check` }
+        ],
+        // Stage 5: 7 Levels Validation
+        [
+          { bg: `var(--surface-container-low)`, c1Shirt: `var(--illus-shirt-1)`, c1Pose: `sad`, c2Shirt: `var(--illus-shirt-3)`, c2Visible: true, prop: `table`, icon: `cloud` },
+          { bg: `var(--primary-container)`, c1Shirt: `var(--illus-shirt-1)`, c1Pose: `warm`, c2Shirt: `var(--illus-shirt-3)`, c2Visible: true, prop: `table`, icon: `heart` }
+        ],
+        // Stage 6: Don't Validate the Invalid
+        [
+          { bg: `var(--surface-container-low)`, c1Shirt: `var(--illus-shirt-4)`, c1Pose: `tense`, c2Shirt: `var(--illus-shirt-2)`, c2Visible: true, prop: `table`, icon: `alert` },
+          { bg: `var(--primary-container)`, c1Shirt: `var(--illus-shirt-4)`, c1Pose: `open`, c2Shirt: `var(--illus-shirt-2)`, c2Visible: true, prop: `tea`, icon: `shield` }
+        ]
+      ];
+
+      const cfg = (configs[stageIdx] && configs[stageIdx][panelIdx]) || configs[0][0];
+
+      // Character 1 mouth & brows
+      let c1Brow = `<path d="M98 76 Q106 72 114 76" stroke="var(--illus-hair-1)" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M126 76 Q134 72 142 76" stroke="var(--illus-hair-1)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+      let c1Mouth = `<path d="M110 98 Q120 105 130 98" stroke="var(--on-surface)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+      let c1Shoulders = `M74 168 Q80 124 120 124 Q160 124 166 168 Z`;
+
+      if (cfg.c1Pose === `tense` || cfg.c1Pose === `hesitant`) {
+        c1Brow = `<path d="M98 78 L114 74" stroke="var(--illus-hair-1)" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M126 74 L142 78" stroke="var(--illus-hair-1)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+        c1Mouth = `<path d="M112 100 L128 100" stroke="var(--on-surface)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+        c1Shoulders = `M78 168 Q86 118 120 118 Q154 118 162 168 Z`;
+      } else if (cfg.c1Pose === `sad`) {
+        c1Brow = `<path d="M98 78 Q106 74 114 72" stroke="var(--illus-hair-1)" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M126 72 Q134 74 142 78" stroke="var(--illus-hair-1)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+        c1Mouth = `<path d="M111 103 Q120 96 129 103" stroke="var(--on-surface)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+      } else if (cfg.c1Pose === `laugh`) {
+        c1Mouth = `<path d="M108 96 Q120 109 132 96 Z" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.2"/>`;
+      }
+
+      // Optional Character 2
+      let c2Group = ``;
+      if (cfg.c2Visible) {
+        c2Group = `
+          <g transform="translate(155, 4)">
+            <path d="M68 164 Q74 122 114 122 Q154 122 160 164 Z" fill="${cfg.c2Shirt}"/>
+            <circle cx="114" cy="84" r="30" fill="var(--illus-skin-2)"/>
+            <path d="M84 82 Q86 48 114 48 Q142 48 144 82 Q130 66 114 66 Q98 66 84 82 Z" fill="var(--illus-hair-2)"/>
+            <circle cx="102" cy="84" r="3.2" fill="var(--on-surface)"/>
+            <circle cx="126" cy="84" r="3.2" fill="var(--on-surface)"/>
+            <path d="M95 75 Q102 71 109 75" stroke="var(--illus-hair-2)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M119 75 Q126 71 133 75" stroke="var(--illus-hair-2)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M104 97 Q114 105 124 97" stroke="var(--on-surface)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </g>
+        `;
+      }
+
+      // Context prop
+      let propSvg = ``;
+      if (cfg.prop === `tea`) {
+        propSvg = `
+          <rect x="148" y="148" width="76" height="10" rx="5" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="166" y="132" width="16" height="16" rx="3" fill="var(--illus-paper)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <rect x="192" y="132" width="16" height="16" rx="3" fill="var(--illus-paper)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M172 126 Q175 120 172 115" stroke="var(--illus-tea)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M198 126 Q201 120 198 115" stroke="var(--illus-tea)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `;
+      } else if (cfg.prop === `clock`) {
+        propSvg = `
+          <circle cx="315" cy="48" r="20" fill="var(--illus-paper)" stroke="var(--outline)" stroke-width="2"/>
+          <path d="M315 48 L315 36 M315 48 L324 52" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round"/>
+        `;
+      } else if (cfg.prop === `phone`) {
+        propSvg = `
+          <rect x="168" y="110" width="22" height="36" rx="4" fill="var(--on-surface)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <rect x="171" y="114" width="16" height="24" rx="2" fill="var(--primary-container)"/>
+        `;
+      } else if (cfg.prop === `table`) {
+        propSvg = `
+          <rect x="50" y="154" width="280" height="14" rx="4" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+        `;
+      }
+
+      // Emotion / signal badge
+      let badgeSvg = ``;
+      if (cfg.icon === `heart`) {
+        badgeSvg = `<path d="M190 40 C190 33 180 31 176 38 C172 31 162 33 162 40 C162 49 176 57 176 57 C176 57 190 49 190 40 Z" fill="var(--primary)" opacity="0.88"/>`;
+      } else if (cfg.icon === `alert`) {
+        badgeSvg = `<circle cx="176" cy="42" r="14" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/><text x="176" y="47" text-anchor="middle" font-weight="700" font-size="16" fill="var(--on-tertiary-container)">!</text>`;
+      } else if (cfg.icon === `spark` || cfg.icon === `play`) {
+        badgeSvg = `<path d="M176 26 L180 38 L192 42 L180 46 L176 58 L172 46 L160 42 L172 38 Z" fill="var(--tertiary)"/>`;
+      } else if (cfg.icon === `shield` || cfg.icon === `check`) {
+        badgeSvg = `<circle cx="176" cy="42" r="14" fill="var(--primary)"/><path d="M170 42 L174 47 L183 37" stroke="var(--on-primary)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else {
+        badgeSvg = `<ellipse cx="176" cy="42" rx="22" ry="12" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>`;
+      }
+
+      return `
+        <svg viewBox="0 0 360 172" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="4" width="352" height="164" rx="12" fill="${cfg.bg}" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <circle cx="52" cy="36" r="18" fill="var(--surface-container)" opacity="0.7"/>
+          <circle cx="318" cy="128" r="24" fill="var(--surface-container)" opacity="0.5"/>
+          ${badgeSvg}
+          <!-- Character 1 -->
+          <g>
+            <path d="${c1Shoulders}" fill="${cfg.c1Shirt}"/>
+            <circle cx="120" cy="85" r="31" fill="var(--illus-skin-1)"/>
+            <path d="M88 85 Q90 48 120 48 Q150 48 152 85 Q148 64 120 64 Q92 64 88 85 Z" fill="var(--illus-hair-1)"/>
+            <circle cx="107" cy="86" r="3.2" fill="var(--on-surface)"/>
+            <circle cx="133" cy="86" r="3.2" fill="var(--on-surface)"/>
+            ${c1Brow}
+            ${c1Mouth}
+          </g>
+          ${c2Group}
+          ${propSvg}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // RENDERING FUNCTIONS
+    // =========================================================================
+
+    function renderAll() {
+      renderHeaderAndGroup();
+      if (currentView === `game`) {
+        renderGameStage();
+      } else {
+        renderClinicView();
+      }
+    }
+
+    function renderHeaderAndGroup() {
+      const player = getActivePlayer();
+      const headerNameEl = document.getElementById(`header-player-name`);
+      if (headerNameEl) {
+        headerNameEl.textContent = player ? player.name : `Nessun partecipante attivo`;
+      }
+
+      const emptyNotice = document.getElementById(`empty-player-notice`);
+      if (emptyNotice) {
+        if (appState.players.length === 0) {
+          emptyNotice.classList.remove(`is-hidden`);
+        } else {
+          emptyNotice.classList.add(`is-hidden`);
+        }
+      }
+
+      const countLabel = document.getElementById(`group-count-label`);
+      if (countLabel) {
+        const n = appState.players.length;
+        countLabel.textContent = n === 1 ? `1 partecipante` : `${n} partecipanti`;
+      }
+
+      const pillsContainer = document.getElementById(`player-pills-container`);
+      if (pillsContainer) {
+        pillsContainer.innerHTML = appState.players.map(function (p) {
+          const isActive = p.id === appState.activePlayerId;
+          const doneCount = computeCompletedStagesCount(p);
+          return `
+            <button type="button" class="player-pill ${isActive ? `is-active` : ``}" onclick="selectPlayer('${p.id}')">
+              <span>${escapeHtml(p.name)}</span>
+              <span class="player-pill-badge">${doneCount}/6</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      const navGameBtn = document.getElementById(`nav-game-btn`);
+      const navClinicBtn = document.getElementById(`nav-clinic-btn`);
+      const gameView = document.getElementById(`game-view`);
+      const clinicView = document.getElementById(`clinic-view`);
+      if (navGameBtn && navClinicBtn && gameView && clinicView) {
+        if (currentView === `game`) {
+          gameView.classList.remove(`is-hidden`);
+          clinicView.classList.add(`is-hidden`);
+          navGameBtn.classList.add(`btn-primary`);
+          navGameBtn.classList.remove(`btn-secondary`);
+        } else {
+          gameView.classList.add(`is-hidden`);
+          clinicView.classList.remove(`is-hidden`);
+          navGameBtn.classList.remove(`btn-primary`);
+          navGameBtn.classList.add(`btn-secondary`);
+        }
+      }
+    }
+
+    function isStageCompleted(player, stageIdx) {
+      if (!player) return false;
+      const stage = STAGES[stageIdx];
+      if (!stage) return false;
+      const allSolved = stage.questions.every(function (q) {
+        return player.answers[q.id] && player.answers[q.id].solved;
+      });
+      const refl = player.reflections[stageIdx];
+      const hasReflection = Boolean(refl && refl.text && refl.text.trim().length > 0);
+      return allSolved && hasReflection;
+    }
+
+    function isStageInProgress(player, stageIdx) {
+      if (!player) return false;
+      const stage = STAGES[stageIdx];
+      const anyAnswered = stage.questions.some(function (q) {
+        return Boolean(player.answers[q.id]);
+      });
+      const refl = player.reflections[stageIdx];
+      const hasReflection = Boolean(refl && refl.text && refl.text.trim().length > 0);
+      return (anyAnswered || hasReflection) && !isStageCompleted(player, stageIdx);
+    }
+
+    function computeCompletedStagesCount(player) {
+      if (!player) return 0;
+      let count = 0;
+      for (let i = 0; i < STAGES.length; i++) {
+        if (isStageCompleted(player, i)) count++;
+      }
+      return count;
+    }
+
+    function renderGameStage() {
+      const player = getActivePlayer();
+      const stageIdx = player ? (player.currentStage || 0) : 0;
+      const stage = STAGES[stageIdx] || STAGES[0];
+
+      // Strip
+      const stripLabel = document.getElementById(`strip-current-label`);
+      if (stripLabel) {
+        stripLabel.textContent = `Tappa ${stageIdx + 1} di 6 · ${stage.shortLabel}`;
+      }
+      const stripCells = document.getElementById(`stage-strip-cells`);
+      if (stripCells) {
+        stripCells.innerHTML = STAGES.map(function (st, idx) {
+          const completed = isStageCompleted(player, idx);
+          const inProg = isStageInProgress(player, idx);
+          const isCurr = idx === stageIdx;
+          const cls = [
+            `season-cell`,
+            completed ? `is-peak` : (inProg ? `is-prep` : ``),
+            isCurr ? `is-current` : ``
+          ].filter(Boolean).join(` `);
+          return `
+            <button type="button" class="${cls}" onclick="goToStage(${idx})" title="${escapeHtml(st.title)}">
+              <span>${st.shortCode}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      // Intro card
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const titleEl = document.getElementById(`stage-title`);
+      const conceptEl = document.getElementById(`stage-concept`);
+      const tagsEl = document.getElementById(`stage-tags`);
+      if (kickerEl) kickerEl.textContent = stage.kicker;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (conceptEl) conceptEl.textContent = stage.concept;
+      if (tagsEl) {
+        tagsEl.innerHTML = stage.tags.map(function (t) {
+          return `<span class="tag-pill">${escapeHtml(t)}</span>`;
+        }).join(``);
+      }
+
+      // Comic Strip
+      const comicGrid = document.getElementById(`comic-grid`);
+      if (comicGrid) {
+        comicGrid.innerHTML = stage.panels.map(function (panel, pIdx) {
+          const dlgHtml = panel.dialogues.map(function (d) {
+            const bubbleClass = d.type === `thought` ? `is-thought` : (d.type === `other` ? `is-other` : ``);
+            return `
+              <div class="speech-bubble ${bubbleClass}">
+                <span class="speaker-name">${escapeHtml(d.speaker)}</span>
+                <span>${escapeHtml(d.text)}</span>
+              </div>
+            `;
+          }).join(``);
+
+          return `
+            <article class="comic-panel">
+              <div class="comic-panel-header">
+                <span class="mono-label">${escapeHtml(panel.badge)}</span>
+              </div>
+              <div class="comic-svg-frame">
+                ${buildComicSvg(stageIdx, pIdx)}
+              </div>
+              <div class="comic-dialogues">
+                <div style="font-size: 0.875rem; color: var(--on-surface-variant); font-weight: 600;">${escapeHtml(panel.caption)}</div>
+                ${dlgHtml}
+              </div>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      // Lab
+      renderStageLab(stage, player);
+
+      // Quiz
+      const quizContainer = document.getElementById(`quiz-container`);
+      if (quizContainer) {
+        quizContainer.innerHTML = stage.questions.map(function (q) {
+          const ans = player && player.answers ? player.answers[q.id] : null;
+          const optsHtml = q.options.map(function (optText, oIdx) {
+            const letter = String.fromCharCode(65 + oIdx);
+            let btnClass = `quiz-opt-btn`;
+            if (ans) {
+              if (ans.solved && oIdx === q.correctIndex) {
+                btnClass += ` is-correct`;
+              } else if (ans.wrongExplored && ans.wrongExplored.indexOf(oIdx) !== -1) {
+                btnClass += ` is-wrong`;
+              }
+            }
+            return `
+              <button type="button" class="${btnClass}" onclick="answerQuestion('${q.id}', ${oIdx})">
+                <span class="opt-letter">${letter}.</span>
+                <span>${escapeHtml(optText)}</span>
+              </button>
+            `;
+          }).join(``);
+
+          let feedbackHtml = ``;
+          if (ans && ans.lastClickedIdx !== undefined && ans.lastClickedIdx !== null) {
+            if (ans.lastClickedIdx === q.correctIndex) {
+              feedbackHtml = `
+                <div class="feedback-panel is-correct" role="status">
+                  <strong>Risposta efficace · Principio RO-DBT</strong>
+                  <span>${escapeHtml(q.correctFeedback)}</span>
+                </div>
+              `;
+            } else if (q.wrongExplanations[ans.lastClickedIdx]) {
+              feedbackHtml = `
+                <div class="feedback-panel is-wrong" role="status">
+                  <strong>Approfondimento sulla risposta scelta · Riprova</strong>
+                  <span>${escapeHtml(q.wrongExplanations[ans.lastClickedIdx])}</span>
+                </div>
+              `;
+            }
+          }
+
+          return `
+            <article class="quiz-card">
+              <div class="group-header-row">
+                <h3 class="quiz-q-title">${escapeHtml(q.prompt)}</h3>
+                ${ans && ans.solved ? `<span class="tag-pill">Completata</span>` : ``}
+              </div>
+              <div class="quiz-options">${optsHtml}</div>
+              ${feedbackHtml}
+            </article>
+          `;
+        }).join(``);
+      }
+
+      // Reflection
+      const reflHeading = document.getElementById(`reflection-heading`);
+      const reflPrompt = document.getElementById(`reflection-prompt-text`);
+      const reflTextarea = document.getElementById(`reflection-textarea`);
+      const reflChar = document.getElementById(`reflection-char-count`);
+      const reflStatus = document.getElementById(`reflection-status-msg`);
+
+      if (reflHeading) reflHeading.textContent = `Domanda di Riflessione · Tappa ${stageIdx + 1}`;
+      if (reflPrompt) reflPrompt.textContent = stage.reflectionPrompt;
+      const savedRefl = player && player.reflections && player.reflections[stageIdx] ? player.reflections[stageIdx] : null;
+      if (reflTextarea) {
+        reflTextarea.value = savedRefl ? savedRefl.text : ``;
+      }
+      if (reflChar) {
+        const len = reflTextarea ? reflTextarea.value.length : 0;
+        const savedText = savedRefl ? `Salvata` : `Non ancora salvata`;
+        reflChar.textContent = `${len} caratteri · ${savedText}`;
+      }
+      if (reflStatus) {
+        if (savedRefl && savedRefl.syncStatus === `synced`) {
+          reflStatus.textContent = `Riflessione salvata e inviata a Google Sheets.`;
+          reflStatus.className = `status-msg`;
+          reflStatus.classList.remove(`is-hidden`);
+        } else {
+          reflStatus.classList.add(`is-hidden`);
+        }
+      }
+
+      // Navigation buttons
+      const prevBtn = document.getElementById(`prev-stage-btn`);
+      const nextBtn = document.getElementById(`next-stage-btn`);
+      if (prevBtn) prevBtn.disabled = stageIdx === 0;
+      if (nextBtn) {
+        nextBtn.textContent = stageIdx === STAGES.length - 1 ? `Riepilogo Finale` : `Prossima Tappa →`;
+      }
+
+      // Completion banner
+      const compBanner = document.getElementById(`completion-banner`);
+      const compSummary = document.getElementById(`completion-summary`);
+      if (compBanner && compSummary) {
+        const done = computeCompletedStagesCount(player);
+        if (player && done === STAGES.length) {
+          compBanner.classList.remove(`is-hidden`);
+          compSummary.textContent = `${player.name} ha completato tutte le 6 tappe del Livello 12! Le riflessioni e i progressi sono pronti per essere rivisti in seduta o esportati nell'Area Clinico.`;
+        } else {
+          compBanner.classList.add(`is-hidden`);
+        }
+      }
+    }
+
+    function renderStageLab(stage, player) {
+      const labKicker = document.getElementById(`lab-kicker`);
+      const labTitle = document.getElementById(`lab-title`);
+      const labBadge = document.getElementById(`lab-badge`);
+      const labContent = document.getElementById(`stage-lab-content`);
+      if (!labContent) return;
+
+      if (labKicker) labKicker.textContent = stage.labKicker;
+      if (labTitle) labTitle.textContent = stage.labTitle;
+
+      if (stage.labType === `lkm`) {
+        const circle = LKM_CIRCLES[selectedLkmCircleIdx] || LKM_CIRCLES[0];
+        if (labBadge) labBadge.textContent = player && player.lkmCompleted ? `Pratica completata` : `Pratica guidata`;
+        const btns = LKM_CIRCLES.map(function (c, idx) {
+          return `<button type="button" class="lkm-step-btn ${idx === selectedLkmCircleIdx ? `is-selected` : ``}" onclick="selectLkmCircle(${idx})">${escapeHtml(c.label)}</button>`;
+        }).join(``);
+        const phrases = circle.phrases.map(function (ph) {
+          return `<li style="margin-bottom: 4px;"><em>${escapeHtml(ph)}</em></li>`;
+        }).join(``);
+
+        labContent.innerHTML = `
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="lkm-circles">${btns}</div>
+            <div class="lkm-phrase-box">
+              <div style="font-weight: 700; color: var(--primary);">${escapeHtml(circle.label)}</div>
+              <div style="color: var(--on-surface-variant); font-size: 0.9375rem;">${escapeHtml(circle.note)}</div>
+              <ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg);">${phrases}</ul>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="startBreathTimer()">
+                Avvia pausa respiro lento (20s)
+              </button>
+              <button type="button" class="btn ${player && player.lkmCompleted ? `btn-primary` : `btn-warm`} btn-sm" onclick="toggleLkmCompleted()">
+                ${player && player.lkmCompleted ? `Pratica svolta ✓` : `Segna pratica svolta`}
+              </button>
+              <span class="mono-label" id="breath-timer-label">Pronto per la pausa</span>
+            </div>
+            <div class="breath-bar-track"><div class="breath-bar-fill" id="breath-bar-fill"></div></div>
+          </div>
+        `;
+      } else if (stage.labType === `worksheet12_2`) {
+        const wData = player && player.worksheet12_2 ? player.worksheet12_2 : {};
+        let doingCount = 0;
+        let incCount = 0;
+        Object.keys(wData).forEach(function (k) {
+          if (wData[k] === `doing`) doingCount++;
+          if (wData[k] === `increase`) incCount++;
+        });
+        if (labBadge) labBadge.textContent = `${doingCount} già praticati · ${incCount} da aumentare`;
+
+        const rowsHtml = WORKSHEET_12_2_ITEMS.map(function (itemText, idx) {
+          const val = wData[idx] || `none`;
+          if (w122Filter === `doing` && val !== `doing`) return ``;
+          if (w122Filter === `increase` && val !== `increase`) return ``;
+          return `
+            <div class="w122-row">
+              <span>${escapeHtml(itemText)}</span>
+              <div class="w122-actions">
+                <button type="button" class="w122-btn ${val === `doing` ? `is-doing` : ``}" onclick="toggleW122(${idx}, 'doing')">
+                  Col. A · Già lo faccio
+                </button>
+                <button type="button" class="w122-btn ${val === `increase` ? `is-increase` : ``}" onclick="toggleW122(${idx}, 'increase')">
+                  Col. B · Voglio aumentarlo
+                </button>
+              </div>
+            </div>
+          `;
+        }).join(``);
+
+        labContent.innerHTML = `
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="w122-controls">
+              <span style="font-size: 0.92rem; color: var(--on-surface-variant);">
+                Seleziona in Colonna A ciò che già fai e in Colonna B ciò che vuoi iniziare o aumentare.
+              </span>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+                <button type="button" class="w122-btn ${w122Filter === `all` ? `is-doing` : ``}" onclick="setW122Filter('all')">Tutti (22)</button>
+                <button type="button" class="w122-btn ${w122Filter === `doing` ? `is-doing` : ``}" onclick="setW122Filter('doing')">Col. A (${doingCount})</button>
+                <button type="button" class="w122-btn ${w122Filter === `increase` ? `is-increase` : ``}" onclick="setW122Filter('increase')">Col. B (${incCount})</button>
+              </div>
+            </div>
+            <div class="w122-list">${rowsHtml || `<div style="padding: var(--space-md); color: var(--on-surface-variant);">Nessun comportamento selezionato in questo filtro.</div>`}</div>
+          </div>
+        `;
+      } else if (stage.labType === `teasing`) {
+        if (labBadge) labBadge.textContent = `Confronto Segnali`;
+        labContent.innerHTML = `
+          <div class="compare-grid">
+            <div class="compare-box" style="border-left: 4px solid var(--primary);">
+              <strong style="color: var(--primary);">Teasing Giocoso e Affettuoso</strong>
+              <ul style="margin: 0; padding-left: var(--space-lg); font-size: 0.92rem;">
+                <li>Viso morbido, sorriso caldo attorno agli occhi, tono leggero.</li>
+                <li>Riguarda abitudini innocue (es. arrivare in anticipo, gusti musicali).</li>
+                <li>Non tocca ferite profonde (mai peso, corpo, cibo o traumi).</li>
+                <li>Si ferma subito con cura se l'altra persona mostra disagio.</li>
+              </ul>
+            </div>
+            <div class="compare-box" style="border-left: 4px solid var(--error);">
+              <strong style="color: var(--error);">Sarcasmo Ostile o Bullismo</strong>
+              <ul style="margin: 0; padding-left: var(--space-lg); font-size: 0.92rem;">
+                <li>Espressione dura, sorriso freddo, tono tagliente o superiore.</li>
+                <li>Mira a far sentire l'altro inferiore, ridicolo o escluso.</li>
+                <li>Colpisce vulnerabilità sensibili o insiste quando l'altro soffre.</li>
+                <li>Richiede un confine fermo, non "stare al gioco".</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      } else if (stage.labType === `conflict`) {
+        if (labBadge) labBadge.textContent = `4 Principi`;
+        labContent.innerHTML = `
+          <div class="compare-grid">
+            <div class="compare-box">
+              <strong>1. Separa il "No" dal tuo valore</strong>
+              <span style="font-size: 0.92rem; color: var(--on-surface-variant);">Un rifiuto riguarda quasi sempre stanchezza, tempi o limiti dell'altro, non la tua dignità.</span>
+            </div>
+            <div class="compare-box">
+              <strong>2. Riconosci il tuo contributo</strong>
+              <span style="font-size: 0.92rem; color: var(--on-surface-variant);">Chiediti con umiltà: «Cosa ho portato io (es. chiusura, tono freddo, aspettativa non detta) in questo attrito?»</span>
+            </div>
+            <div class="compare-box">
+              <strong>3. Niente rancore silenzioso</strong>
+              <span style="font-size: 0.92rem; color: var(--on-surface-variant);">Affronta i malintesi quando il corpo è calmo invece di sperare che scompaiano da soli.</span>
+            </div>
+            <div class="compare-box">
+              <strong>4. Ripara con calore ("Repair")</strong>
+              <span style="font-size: 0.92rem; color: var(--on-surface-variant);">Chiedere scusa o accettare una riparazione sincera trasforma il conflitto in maggiore fiducia.</span>
+            </div>
+          </div>
+        `;
+      } else if (stage.labType === `validation7`) {
+        const lvl = VALIDATION_LEVELS[selectedValidationLevel] || VALIDATION_LEVELS[0];
+        if (labBadge) labBadge.textContent = `Livello ${lvl.level} di 7`;
+        const tabs = VALIDATION_LEVELS.map(function (v, idx) {
+          return `<button type="button" class="level-tab-btn ${idx === selectedValidationLevel ? `is-active` : ``}" onclick="selectValidationLevel(${idx})">L${v.level} · ${escapeHtml(v.title.split(`·`)[1].trim())}</button>`;
+        }).join(``);
+
+        labContent.innerHTML = `
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="levels-grid">${tabs}</div>
+            <div class="lkm-phrase-box">
+              <strong style="color: var(--primary);">${escapeHtml(lvl.title)}</strong>
+              <div>${escapeHtml(lvl.desc)}</div>
+              <div style="background-color: var(--primary-container); color: var(--on-primary-container); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded);">
+                <strong>Esempio pratico:</strong> ${escapeHtml(lvl.example)}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (stage.labType === `invalid`) {
+        if (labBadge) labBadge.textContent = `Equilibrio Clinico`;
+        labContent.innerHTML = `
+          <div class="compare-grid">
+            <div class="compare-box" style="border-left: 4px solid var(--primary);">
+              <strong style="color: var(--primary);">COSA VALIDARE SEMPRE</strong>
+              <ul style="margin: 0; padding-left: var(--space-lg); font-size: 0.92rem;">
+                <li>L'emozione autentica: paura, vergogna, tristezza, solitudine.</li>
+                <li>Il bisogno sottostante: cercare sicurezza, ascolto, tregua o controllo.</li>
+                <li>La fatica reale del percorso di recupero.</li>
+              </ul>
+            </div>
+            <div class="compare-box" style="border-left: 4px solid var(--error);">
+              <strong style="color: var(--error);">COSA NON VALIDARE MAI</strong>
+              <ul style="margin: 0; padding-left: var(--space-lg); font-size: 0.92rem;">
+                <li>Regole del DCA: saltare pasti, restrizione, compensi, iper-esercizio.</li>
+                <li>Giudizi globali su di sé: «Faccio schifo», «Non merito affetto».</li>
+                <li>Strategie di ritiro punitivo o manipolazione relazionale.</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS (All hoisted `function` declarations)
+    // =========================================================================
+
+    function switchView(viewName) {
+      currentView = viewName;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    async function addPlayerFromInput() {
+      const input = document.getElementById(`new-player-input`);
+      const msg = document.getElementById(`player-feedback-msg`);
+      if (!input) return;
+      const name = input.value.trim();
+      if (!name) {
+        if (msg) {
+          msg.textContent = `Inserisci un nome o un codice identificativo prima di aggiungere.`;
+          msg.className = `status-msg is-error`;
+          msg.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+      const existing = appState.players.find(function (p) {
+        return p.name.toLowerCase() === name.toLowerCase();
+      });
+      if (existing) {
+        appState.activePlayerId = existing.id;
+        input.value = ``;
+        if (msg) {
+          msg.textContent = `Partecipante "${existing.name}" già presente e selezionato.`;
+          msg.className = `status-msg`;
+          msg.classList.remove(`is-hidden`);
+        }
+        await persistState();
+        renderAll();
+        return;
+      }
+      const newP = createEmptyPlayer(name);
+      appState.players.push(newP);
+      appState.activePlayerId = newP.id;
+      input.value = ``;
+      if (msg) {
+        msg.textContent = `Partecipante "${newP.name}" aggiunto e pronto per iniziare.`;
+        msg.className = `status-msg`;
+        msg.classList.remove(`is-hidden`);
+      }
+      await persistState();
+      renderAll();
+    }
+
+    async function quickAddGuest() {
+      const idx = appState.players.length + 1;
+      const guest = createEmptyPlayer(`Ospite ` + idx);
+      appState.players.push(guest);
+      appState.activePlayerId = guest.id;
+      await persistState();
+      renderAll();
+    }
+
+    async function selectPlayer(playerId) {
+      appState.activePlayerId = playerId;
+      const msg = document.getElementById(`player-feedback-msg`);
+      if (msg) msg.classList.add(`is-hidden`);
+      await persistState();
+      renderAll();
+    }
+
+    function ensurePlayerExistsPrompt() {
+      if (getActivePlayer()) return true;
+      const msg = document.getElementById(`player-feedback-msg`);
+      if (msg) {
+        msg.textContent = `Inserisci il tuo nome (o clicca "Avvia rapido (Ospite)") per salvare i tuoi progressi.`;
+        msg.className = `status-msg is-warning`;
+        msg.classList.remove(`is-hidden`);
+      }
+      const inp = document.getElementById(`new-player-input`);
+      if (inp) inp.focus();
+      return false;
+    }
+
+    async function goToStage(idx) {
+      if (idx < 0 || idx >= STAGES.length) return;
+      const player = getActivePlayer();
+      if (player) {
+        player.currentStage = idx;
+        await persistState();
+      }
+      renderGameStage();
+    }
+
+    async function prevStage() {
+      const player = getActivePlayer();
+      const curr = player ? (player.currentStage || 0) : 0;
+      if (curr > 0) {
+        await goToStage(curr - 1);
+      }
+    }
+
+    async function nextStage() {
+      const player = getActivePlayer();
+      const curr = player ? (player.currentStage || 0) : 0;
+      if (curr < STAGES.length - 1) {
+        await goToStage(curr + 1);
+      } else {
+        const banner = document.getElementById(`completion-banner`);
+        if (banner) {
+          banner.classList.remove(`is-hidden`);
+          const compSummary = document.getElementById(`completion-summary`);
+          const done = computeCompletedStagesCount(player);
+          if (compSummary) {
+            compSummary.textContent = player
+              ? `${player.name} ha completato ${done} su 6 tappe. Completa eventuali domande o riflessioni mancanti per chiudere il percorso.`
+              : `Aggiungi un partecipante per tracciare e completare tutte le 6 tappe.`;
+          }
+          banner.scrollIntoView({ behavior: `smooth`, block: `center` });
+        }
+      }
+    }
+
+    async function answerQuestion(qId, optIdx) {
+      if (!ensurePlayerExistsPrompt()) return;
+      const player = getActivePlayer();
+      if (!player) return;
+
+      const stage = STAGES[player.currentStage || 0];
+      const q = stage.questions.find(function (item) { return item.id === qId; });
+      if (!q) return;
+
+      if (!player.answers[qId]) {
+        player.answers[qId] = {
+          selectedIdx: optIdx,
+          lastClickedIdx: optIdx,
+          firstAttemptCorrect: optIdx === q.correctIndex,
+          attempts: 1,
+          wrongExplored: optIdx === q.correctIndex ? [] : [optIdx],
+          solved: optIdx === q.correctIndex
+        };
+      } else {
+        const rec = player.answers[qId];
+        rec.attempts += 1;
+        rec.lastClickedIdx = optIdx;
+        rec.selectedIdx = optIdx;
+        if (optIdx === q.correctIndex) {
+          rec.solved = true;
+        } else if (rec.wrongExplored.indexOf(optIdx) === -1) {
+          rec.wrongExplored.push(optIdx);
+        }
+      }
+
+      await persistState();
+      renderGameStage();
+    }
+
+    function selectLkmCircle(idx) {
+      selectedLkmCircleIdx = idx;
+      renderGameStage();
+    }
+
+    async function toggleLkmCompleted() {
+      if (!ensurePlayerExistsPrompt()) return;
+      const player = getActivePlayer();
+      if (!player) return;
+      player.lkmCompleted = !player.lkmCompleted;
+      await persistState();
+      renderGameStage();
+    }
+
+    function startBreathTimer() {
+      if (breathTimerId) {
+        clearInterval(breathTimerId);
+        breathTimerId = null;
+      }
+      breathElapsed = 0;
+      const total = 20;
+      const label = document.getElementById(`breath-timer-label`);
+      const bar = document.getElementById(`breath-bar-fill`);
+      if (label) label.textContent = `Inspira ed espira lentamente (0/${total}s)...`;
+      if (bar) bar.style.width = `0%`;
+
+      breathTimerId = setInterval(function () {
+        breathElapsed += 1;
+        const pct = Math.min(100, Math.round((breathElapsed / total) * 100));
+        const liveLabel = document.getElementById(`breath-timer-label`);
+        const liveBar = document.getElementById(`breath-bar-fill`);
+        if (liveBar) liveBar.style.width = `${pct}%`;
+        if (liveLabel) {
+          if (breathElapsed >= total) {
+            liveLabel.textContent = `Pausa completata · Nota come sta il tuo corpo`;
+            clearInterval(breathTimerId);
+            breathTimerId = null;
+          } else {
+            liveLabel.textContent = `Respiro lento (${breathElapsed}/${total}s)...`;
+          }
+        }
+      }, 1000);
+    }
+
+    async function toggleW122(itemIdx, choice) {
+      if (!ensurePlayerExistsPrompt()) return;
+      const player = getActivePlayer();
+      if (!player) return;
+      if (!player.worksheet12_2) player.worksheet12_2 = {};
+      if (player.worksheet12_2[itemIdx] === choice) {
+        delete player.worksheet12_2[itemIdx];
+      } else {
+        player.worksheet12_2[itemIdx] = choice;
+      }
+      await persistState();
+      renderGameStage();
+    }
+
+    function setW122Filter(mode) {
+      w122Filter = mode;
+      renderGameStage();
+    }
+
+    function selectValidationLevel(idx) {
+      selectedValidationLevel = idx;
+      renderGameStage();
+    }
+
+    function handleReflectionTyping() {
+      const textarea = document.getElementById(`reflection-textarea`);
+      const counter = document.getElementById(`reflection-char-count`);
+      if (!textarea || !counter) return;
+      counter.textContent = `${textarea.value.length} caratteri · Modifiche non salvate`;
+    }
+
+    async function saveCurrentReflection() {
+      if (!ensurePlayerExistsPrompt()) return;
+      const player = getActivePlayer();
+      if (!player) return;
+
+      const textarea = document.getElementById(`reflection-textarea`);
+      const statusMsg = document.getElementById(`reflection-status-msg`);
+      if (!textarea) return;
+
+      const text = textarea.value.trim();
+      if (text.length < 3) {
+        if (statusMsg) {
+          statusMsg.textContent = `Scrivi almeno qualche parola nella tua riflessione prima di salvare.`;
+          statusMsg.className = `status-msg is-error`;
+          statusMsg.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+
+      const stageIdx = player.currentStage || 0;
+      player.reflections[stageIdx] = {
+        text: text,
+        updatedAt: new Date().toISOString(),
+        syncedAt: null,
+        syncStatus: `local`
+      };
+
+      await persistState();
+
+      let syncNote = `Riflessione salvata localmente per ${player.name}.`;
+      let statusCls = `status-msg`;
+
+      if (appState.gasAutoSync && isValidGasUrl(appState.gasUrl)) {
+        const ok = await sendReflectionToGas(player, stageIdx);
+        if (ok) {
+          syncNote = `Riflessione salvata e inviata online a Google Sheets!`;
+        } else {
+          syncNote = `Riflessione salvata localmente. Invio online non riuscito in questo ambiente (verifica URL o connessione).`;
+          statusCls = `status-msg is-warning`;
+        }
+      }
+
+      renderGameStage();
+      const postMsg = document.getElementById(`reflection-status-msg`);
+      if (postMsg) {
+        postMsg.textContent = syncNote;
+        postMsg.className = statusCls;
+        postMsg.classList.remove(`is-hidden`);
+      }
+    }
+
+    // =========================================================================
+    // CLINICIAN AREA, PIN, EXCEL EXPORT & GOOGLE APPS SCRIPT SYNC
+    // =========================================================================
+
+    function renderClinicView() {
+      const lockPanel = document.getElementById(`clinic-lock-panel`);
+      const dashPanel = document.getElementById(`clinic-dashboard-panel`);
+      if (!lockPanel || !dashPanel) return;
+
+      if (!clinicUnlocked) {
+        lockPanel.classList.remove(`is-hidden`);
+        dashPanel.classList.add(`is-hidden`);
+        return;
+      }
+
+      lockPanel.classList.add(`is-hidden`);
+      dashPanel.classList.remove(`is-hidden`);
+
+      // Populate settings inputs
+      const gasInput = document.getElementById(`gas-url-input`);
+      const gasCheck = document.getElementById(`gas-auto-sync-checkbox`);
+      if (gasInput) gasInput.value = appState.gasUrl || ``;
+      if (gasCheck) gasCheck.checked = Boolean(appState.gasAutoSync);
+
+      // Compute KPIs
+      let totalStagesDone = 0;
+      let totalQAnswered = 0;
+      let totalQFirstRight = 0;
+      let totalReflections = 0;
+
+      appState.players.forEach(function (p) {
+        totalStagesDone += computeCompletedStagesCount(p);
+        Object.keys(p.answers || {}).forEach(function (qId) {
+          totalQAnswered += 1;
+          if (p.answers[qId].firstAttemptCorrect) totalQFirstRight += 1;
+        });
+        Object.keys(p.reflections || {}).forEach(function (sIdx) {
+          if (p.reflections[sIdx] && p.reflections[sIdx].text) totalReflections += 1;
+        });
+      });
+
+      const kpiPlayers = document.getElementById(`kpi-players`);
+      const kpiStages = document.getElementById(`kpi-stages`);
+      const kpiAcc = document.getElementById(`kpi-accuracy`);
+      const kpiRefl = document.getElementById(`kpi-reflections`);
+
+      if (kpiPlayers) kpiPlayers.textContent = String(appState.players.length);
+      if (kpiStages) kpiStages.textContent = String(totalStagesDone);
+      if (kpiAcc) {
+        kpiAcc.textContent = totalQAnswered > 0
+          ? `${Math.round((totalQFirstRight / totalQAnswered) * 100)}%`
+          : `—`;
+      }
+      if (kpiRefl) kpiRefl.textContent = String(totalReflections);
+
+      // Table body
+      const tbody = document.getElementById(`clinic-table-body`);
+      if (!tbody) return;
+
+      if (appState.players.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align: center; color: var(--on-surface-variant); padding: var(--space-lg);">
+              Nessun partecipante registrato finora. Aggiungi un partecipante nella vista Percorso Gioco.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = appState.players.map(function (p) {
+        const done = computeCompletedStagesCount(p);
+        const stats = computePlayerQuizStats(p);
+        const wStats = computePlayerW122Stats(p);
+
+        const reflItems = STAGES.map(function (st, idx) {
+          const r = p.reflections && p.reflections[idx];
+          if (!r || !r.text) return ``;
+          const badge = r.syncStatus === `synced` ? `Sync OK` : `Locale`;
+          return `
+            <div style="margin-bottom: 8px; padding-bottom: 6px; border-bottom: var(--border-soft);">
+              <div class="mono-label">${st.shortCode} · ${escapeHtml(st.shortLabel)} (${badge})</div>
+              <div>${escapeHtml(r.text)}</div>
+            </div>
+          `;
+        }).filter(Boolean).join(``);
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(p.name)}</strong></td>
+            <td>${done}/6 tappe</td>
+            <td>
+              <div>${stats.firstCorrect}/${stats.answered} al 1° tentativo (${stats.accuracyPct}%)</div>
+              <div style="font-size: 0.82rem; color: var(--on-surface-variant);">
+                Errori esplorati: ${stats.totalWrongExplored}
+              </div>
+            </td>
+            <td>
+              <div>Col. A (Già): ${wStats.doing}</div>
+              <div>Col. B (Aumentare): ${wStats.increase}</div>
+            </td>
+            <td style="min-width: 240px;">
+              ${reflItems || `<span style="color: var(--on-surface-variant);">Nessuna riflessione salvata</span>`}
+            </td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removePlayerInline(this, '${p.id}')">
+                Rimuovi
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function computePlayerQuizStats(player) {
+      let answered = 0;
+      let firstCorrect = 0;
+      let totalWrongExplored = 0;
+      Object.keys(player.answers || {}).forEach(function (qId) {
+        const a = player.answers[qId];
+        answered += 1;
+        if (a.firstAttemptCorrect) firstCorrect += 1;
+        totalWrongExplored += (a.wrongExplored || []).length;
+      });
+      const accuracyPct = answered > 0 ? Math.round((firstCorrect / answered) * 100) : 0;
+      return { answered, firstCorrect, totalWrongExplored, accuracyPct };
+    }
+
+    function computePlayerW122Stats(player) {
+      let doing = 0;
+      let increase = 0;
+      const w = player.worksheet12_2 || {};
+      Object.keys(w).forEach(function (k) {
+        if (w[k] === `doing`) doing += 1;
+        if (w[k] === `increase`) increase += 1;
+      });
+      return { doing, increase };
+    }
+
+    function unlockClinic() {
+      const inp = document.getElementById(`pin-unlock-input`);
+      const err = document.getElementById(`pin-error-msg`);
+      if (!inp) return;
+      if (inp.value.trim() === appState.pin) {
+        clinicUnlocked = true;
+        inp.value = ``;
+        if (err) err.classList.add(`is-hidden`);
+        renderClinicView();
+      } else {
+        if (err) {
+          err.textContent = `PIN non corretto. Riprova (PIN predefinito iniziale: 1234).`;
+          err.classList.remove(`is-hidden`);
+        }
+      }
+    }
+
+    function lockClinic() {
+      clinicUnlocked = false;
+      renderClinicView();
+    }
+
+    async function updateClinicPin() {
+      const inp = document.getElementById(`new-pin-input`);
+      const msg = document.getElementById(`pin-update-msg`);
+      if (!inp || !msg) return;
+      const val = inp.value.trim();
+      if (val.length < 4) {
+        msg.textContent = `Il PIN deve contenere almeno 4 caratteri.`;
+        msg.className = `status-msg is-error`;
+        msg.classList.remove(`is-hidden`);
+        return;
+      }
+      appState.pin = val;
+      inp.value = ``;
+      await persistState();
+      msg.textContent = `PIN clinico aggiornato e salvato correttamente.`;
+      msg.className = `status-msg`;
+      msg.classList.remove(`is-hidden`);
+    }
+
+    async function removePlayerInline(btn, playerId) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Conferma rimozione`;
+        return;
+      }
+      appState.players = appState.players.filter(function (p) { return p.id !== playerId; });
+      if (appState.activePlayerId === playerId) {
+        appState.activePlayerId = appState.players[0] ? appState.players[0].id : null;
+      }
+      await persistState();
+      renderAll();
+    }
+
+    async function resetGroupData(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clicca ancora per azzerare tutto`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Azzera tutti i dati del gruppo`;
+      appState.players = [];
+      appState.activePlayerId = null;
+      await persistState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // GOOGLE APPS SCRIPT INTEGRATION
+    // =========================================================================
+
+    function isValidGasUrl(urlStr) {
+      if (!urlStr || typeof urlStr !== `string`) return false;
+      try {
+        const parsed = new URL(urlStr.trim());
+        return parsed.protocol === `https:` && parsed.hostname.length > 3;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function saveGasSettings() {
+      const inp = document.getElementById(`gas-url-input`);
+      const msg = document.getElementById(`gas-status-msg`);
+      if (!inp || !msg) return;
+      const val = inp.value.trim();
+      if (val !== `` && !isValidGasUrl(val)) {
+        msg.textContent = `URL non valido: deve iniziare con protocollo sicuro HTTPS e puntare alla Web App Google Apps Script.`;
+        msg.className = `status-msg is-error`;
+        msg.classList.remove(`is-hidden`);
+        return;
+      }
+      appState.gasUrl = val;
+      await persistState();
+      msg.textContent = val
+        ? `URL Google Apps Script salvato correttamente.`
+        : `URL Google Apps Script rimosso.`;
+      msg.className = `status-msg`;
+      msg.classList.remove(`is-hidden`);
+    }
+
+    async function toggleGasAutoSync() {
+      const chk = document.getElementById(`gas-auto-sync-checkbox`);
+      if (!chk) return;
+      appState.gasAutoSync = chk.checked;
+      await persistState();
+    }
+
+    function toggleGasGuide() {
+      const box = document.getElementById(`gas-guide-box`);
+      if (box) box.classList.toggle(`is-hidden`);
+    }
+
+    async function sendReflectionToGas(player, stageIdx) {
+      if (!isValidGasUrl(appState.gasUrl)) return false;
+      const stage = STAGES[stageIdx];
+      const refl = player.reflections && player.reflections[stageIdx];
+      if (!stage || !refl || !refl.text) return false;
+      const stats = computePlayerQuizStats(player);
+
+      const payload = {
+        level: `Livello 12 · Aumentare l'Intimità`,
+        playerName: player.name,
+        stageNumber: stageIdx + 1,
+        stageTitle: stage.title,
+        prompt: stage.reflectionPrompt,
+        reflection: refl.text,
+        accuracyPct: stats.accuracyPct,
+        updatedAt: refl.updatedAt
+      };
+
+      try {
+        await fetch(appState.gasUrl.trim(), {
+          method: `POST`,
+          mode: `no-cors`,
+          headers: { 'Content-Type': `text/plain;charset=utf-8` },
+          body: JSON.stringify(payload)
+        });
+        refl.syncedAt = new Date().toISOString();
+        refl.syncStatus = `synced`;
+        await persistState();
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function syncAllReflectionsNow() {
+      const msg = document.getElementById(`gas-status-msg`);
+      if (!isValidGasUrl(appState.gasUrl)) {
+        if (msg) {
+          msg.textContent = `Inserisci e salva prima un URL valido di Google Apps Script.`;
+          msg.className = `status-msg is-error`;
+          msg.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+
+      let sentCount = 0;
+      let failCount = 0;
+      for (let i = 0; i < appState.players.length; i++) {
+        const p = appState.players[i];
+        for (let s = 0; s < STAGES.length; s++) {
+          if (p.reflections && p.reflections[s] && p.reflections[s].text) {
+            const ok = await sendReflectionToGas(p, s);
+            if (ok) sentCount++;
+            else failCount++;
+          }
+        }
+      }
+
+      renderClinicView();
+      if (msg) {
+        if (sentCount === 0 && failCount === 0) {
+          msg.textContent = `Nessuna riflessione salvata da inviare al momento.`;
+          msg.className = `status-msg is-warning`;
+        } else if (failCount === 0) {
+          msg.textContent = `Inviate ${sentCount} riflessioni a Google Sheets.`;
+          msg.className = `status-msg`;
+        } else {
+          msg.textContent = `Inviate ${sentCount}, non riuscite ${failCount} (in ambiente sandbox offline il blocco di rete è atteso; funziona su browser aperto/web).`;
+          msg.className = `status-msg is-warning`;
+        }
+        msg.classList.remove(`is-hidden`);
+      }
+    }
+
+    // =========================================================================
+    // EXCEL EXPORTS (.xls SpreadsheetML XML + .csv UTF-8 BOM)
+    // =========================================================================
+
+    function triggerDownload(content, contentType, filename) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: contentType,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        return;
+      }
+      const blob = new Blob([content], { type: contentType + `;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function xmlEscape(val) {
+      return String(val == null ? `` : val)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function buildXmlRow(cells) {
+      const cellsXml = cells.map(function (c) {
+        const isNum = typeof c === `number` && !isNaN(c);
+        const type = isNum ? `Number` : `String`;
+        return `<Cell><Data ss:Type="${type}">${xmlEscape(c)}</Data></Cell>`;
+      }).join(``);
+      return `<Row>${cellsXml}</Row>`;
+    }
+
+    function exportExcelXls() {
+      const msg = document.getElementById(`export-status-msg`);
+      if (appState.players.length === 0) {
+        if (msg) {
+          msg.textContent = `Aggiungi almeno un partecipante prima di esportare.`;
+          msg.className = `status-msg is-warning`;
+          msg.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+
+      // Sheet 1: Riepilogo Gruppo
+      const summaryRows = [
+        buildXmlRow([`Partecipante`, `Tappe Completate`, `Risposte Date`, `Corrette 1° Tentativo`, `Precisione %`, `Errori Esplorati`, `LKM Praticata`, `W12.2 Già Praticati`, `W12.2 Da Aumentare`])
+      ];
+      appState.players.forEach(function (p) {
+        const qs = computePlayerQuizStats(p);
+        const ws = computePlayerW122Stats(p);
+        summaryRows.push(buildXmlRow([
+          p.name,
+          computeCompletedStagesCount(p),
+          qs.answered,
+          qs.firstCorrect,
+          qs.accuracyPct,
+          qs.totalWrongExplored,
+          p.lkmCompleted ? `Sì` : `No`,
+          ws.doing,
+          ws.increase
+        ]));
+      });
+
+      // Sheet 2: Riflessioni Personali
+      const reflRows = [
+        buildXmlRow([`Partecipante`, `Tappa`, `Titolo Tappa`, `Domanda di Riflessione`, `Risposta Personale`, `Data Salvataggio`, `Stato Google Sheets`])
+      ];
+      appState.players.forEach(function (p) {
+        STAGES.forEach(function (st, idx) {
+          const r = p.reflections && p.reflections[idx];
+          reflRows.push(buildXmlRow([
+            p.name,
+            idx + 1,
+            st.title,
+            st.reflectionPrompt,
+            r && r.text ? r.text : ``,
+            r && r.updatedAt ? r.updatedAt : ``,
+            r && r.syncStatus ? r.syncStatus : `non salvata`
+          ]));
+        });
+      });
+
+      // Sheet 3: Worksheet 12.2 Amicizie Genuine
+      const wRows = [
+        buildXmlRow([`Partecipante`, `Comportamento Amicizia Genuina`, `Scelta (Colonna A / Colonna B)`])
+      ];
+      appState.players.forEach(function (p) {
+        WORKSHEET_12_2_ITEMS.forEach(function (itemText, idx) {
+          const val = p.worksheet12_2 && p.worksheet12_2[idx] ? p.worksheet12_2[idx] : `non selezionato`;
+          const label = val === `doing` ? `Col. A - Già lo faccio` : (val === `increase` ? `Col. B - Voglio aumentarlo` : `Non selezionato`);
+          wRows.push(buildXmlRow([p.name, itemText, label]));
+        });
+      });
+
+      const xmlHeader = `<?xml version="1.0" encoding="UTF-8"?>\n` +
+        `<?mso-application progid="Excel.Sheet"?>\n` +
+        `<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">\n` +
+        `<Worksheet ss:Name="Riepilogo Gruppo"><Table>${summaryRows.join(``)}</Table></Worksheet>\n` +
+        `<Worksheet ss:Name="Riflessioni Personali"><Table>${reflRows.join(``)}</Table></Worksheet>\n` +
+        `<Worksheet ss:Name="Worksheet 12.2"><Table>${wRows.join(``)}</Table></Worksheet>\n` +
+        `</Workbook>`;
+
+      // Note: notebookAppApi accepts text/plain or text/csv
+      const mime = window.notebookAppApi ? `text/plain` : `application/vnd.ms-excel`;
+      triggerDownload(xmlHeader, mime, `RO_DBT_Livello12_Gruppo.xls`);
+
+      if (msg) {
+        msg.textContent = `File Excel (.xls) generato e scaricato.`;
+        msg.className = `status-msg`;
+        msg.classList.remove(`is-hidden`);
+      }
+    }
+
+    function csvCell(val) {
+      const s = String(val == null ? `` : val).replace(/"/g, `""`);
+      return `"${s}"`;
+    }
+
+    function exportExcelCsv() {
+      const msg = document.getElementById(`export-status-msg`);
+      if (appState.players.length === 0) {
+        if (msg) {
+          msg.textContent = `Aggiungi almeno un partecipante prima di esportare.`;
+          msg.className = `status-msg is-warning`;
+          msg.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+
+      const lines = [
+        [`Partecipante`, `Tappe Completate`, `Precisione 1° Tentativo %`, `Errori Esplorati`, `Tappa`, `Titolo Tappa`, `Riflessione Personale`, `Data Salvataggio`, `Stato Sync`]
+          .map(csvCell).join(`;`)
+      ];
+
+      appState.players.forEach(function (p) {
+        const qs = computePlayerQuizStats(p);
+        const done = computeCompletedStagesCount(p);
+        STAGES.forEach(function (st, idx) {
+          const r = p.reflections && p.reflections[idx];
+          lines.push([
+            p.name,
+            `${done}/6`,
+            qs.accuracyPct,
+            qs.totalWrongExplored,
+            idx + 1,
+            st.title,
+            r && r.text ? r.text : ``,
+            r && r.updatedAt ? r.updatedAt : ``,
+            r && r.syncStatus ? r.syncStatus : `non salvata`
+          ].map(csvCell).join(`;`));
+        });
+      });
+
+      const csvContent = `\uFEFF` + lines.join(`\r\n`);
+      triggerDownload(csvContent, `text/csv`, `RO_DBT_Livello12_Riflessioni.csv`);
+
+      if (msg) {
+        msg.textContent = `File CSV per Excel (.csv UTF-8) scaricato.`;
+        msg.className = `status-msg`;
+        msg.classList.remove(`is-hidden`);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? `` : str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    // =========================================================================
+    // INIT & READY SIGNAL
+    // =========================================================================
+
+    async function initApp() {
+      await loadInitialState();
+      if (window.notebookAppApi && window.notebookAppApi.clientType === `notebooklm-mobile`) {
+        document.body.classList.add(`is-mobile-client`);
+      }
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
