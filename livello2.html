@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Livello 2 — Capitolo 2 RO-DBT: OC vs UC, Temperamento ed Emotional Leakage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Canopy surface palette */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #fae3e2;
+      --on-error-container: #7d1d1b;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Semantic tokens */
+      --positive: #2d6a42;
+      --warning: #9a6018;
+      --focus: #366948;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Type scale (tool form, adapted for mobile readability) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: 1rem;
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Comic illustration palette (named tokens only) */
+      --comic-panel-bg: #fffcf6;
+      --comic-sky: #e7efe9;
+      --comic-warm-wall: #f4ead9;
+      --comic-ink: #252b26;
+      --comic-skin-a: #f2cfb6;
+      --comic-skin-b: #dfb090;
+      --comic-hair-dark: #37312e;
+      --comic-hair-chestnut: #6b442b;
+      --comic-shirt-sage: #4c7c5b;
+      --comic-shirt-ochre: #c88b4b;
+      --comic-shirt-slate: #4b6b78;
+      --comic-bubble: #ffffff;
+      --comic-thought: #f2eee6;
+      --comic-alert: #c04a3e;
+      --comic-calm-glow: #d8efe0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .app-shell * {
+      min-width: 0;
+    }
+
+    /* Top navigation bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .level-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .player-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: var(--border-soft);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn-danger {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    h1.page-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .prose-body {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .card.is-leaf-highlight .prose-lede,
+    .card.is-leaf-highlight .muted-note {
+      color: var(--on-primary-container);
+    }
+
+    .muted-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Form controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--comic-panel-bg);
+      color: var(--on-surface);
+      line-height: 1.5;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .field-input {
+      min-height: 44px;
+    }
+
+    .field-textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-glow);
+    }
+
+    .inline-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .inline-form-row .field-group {
+      flex: 1 1 240px;
+    }
+
+    /* Canopy Almanac / Stage Rhythm Strip */
+    .stage-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .stage-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .stage-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .stage-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      min-width: 34px;
+      min-height: 34px;
+      padding: 0 var(--space-xs);
+      border: 0;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: default;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .stage-cell.is-clickable {
+      cursor: pointer;
+    }
+
+    .stage-cell.is-clickable:hover {
+      transform: translateY(-1px);
+    }
+
+    .stage-cell.is-current {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+
+    .stage-cell.is-done {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    /* Welcome / Multi-player grid */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .profile-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .profile-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .profile-tile:hover {
+      background-color: var(--primary-container);
+      transform: translateY(-1px);
+    }
+
+    .profile-tile-name {
+      font-weight: 700;
+      display: block;
+    }
+
+    .profile-tile-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: block;
+    }
+
+    /* Comic strip container */
+    .comic-wrapper {
+      container-type: inline-size;
+    }
+
+    .comic-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 560px) {
+      .comic-board {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .comic-panel {
+      background-color: var(--comic-panel-bg);
+      border: 2px solid var(--comic-ink);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .comic-panel-header {
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .comic-panel-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .comic-svg-box {
+      width: 100%;
+      background-color: var(--comic-panel-bg);
+    }
+
+    .comic-svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .comic-caption {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Quiz multiple choice */
+    .choices-grid {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .choice-btn.is-wrong-tried {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    .choice-btn.is-correct-selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .choice-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choice-btn.is-correct-selected .choice-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .choice-btn.is-wrong-tried .choice-letter {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Feedback / Psychoeducational Box */
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-box.is-psychoed {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-left: 4px solid var(--tertiary);
+    }
+
+    .feedback-box.is-success {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--primary);
+    }
+
+    .feedback-box.is-error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border-left: 4px solid var(--error);
+    }
+
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .feedback-text {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Reflection card */
+    .reflection-panel {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlideUp var(--dur-long) var(--ease-out);
+    }
+
+    .stage-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .status-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .status-tag.is-ok {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-tag.is-warn {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Clinician Area */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      display: block;
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 2rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      background-color: var(--background);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      min-width: 520px;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      vertical-align: top;
+      border-bottom: var(--border-soft);
+    }
+
+    .matrix-table thead th {
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .matrix-table tbody th {
+      font-weight: 700;
+      color: var(--on-surface);
+      min-width: 240px;
+      background-color: var(--background);
+    }
+
+    .matrix-table tbody td {
+      min-width: 200px;
+      color: var(--on-surface-variant);
+    }
+
+    .clinician-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .participant-admin-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .participant-admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .qa-item {
+      padding: var(--space-sm) 0;
+      border-top: var(--border-soft);
+    }
+
+    .qa-question {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .qa-answer {
+      margin: 0;
+      color: var(--on-surface-variant);
+      white-space: pre-wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .page-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-md) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .welcome-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .card, .reflection-panel {
+        padding: var(--space-md);
+      }
+      .topbar {
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="index.html" class="btn btn-secondary btn-sm">
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+          <span>Menu principale</span>
+        </a>
+        <span class="level-pill">Livello 2 · Capitolo 2</span>
+      </div>
+      <div class="topbar-right">
+        <span id="active-player-badge" class="player-badge hidden">
+          <i data-lucide="user" aria-hidden="true"></i>
+          <span id="active-player-name-label"></span>
+        </span>
+        <button type="button" id="btn-switch-player" class="btn btn-ghost btn-sm hidden" onclick="showWelcomeView()">
+          <i data-lucide="users" aria-hidden="true"></i>
+          <span>Cambia profilo</span>
+        </button>
+        <button type="button" id="btn-open-clinician" class="btn btn-ghost btn-sm" onclick="openClinicianView()">
+          <i data-lucide="lock" aria-hidden="true"></i>
+          <span>Area Clinico</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: WELCOME / MULTI-PLAYER -->
+    <main id="view-welcome">
+      <div class="welcome-grid">
+        <section class="card is-interactive">
+          <p class="kicker">Percorso RO-DBT · Capitolo 2</p>
+          <h1 class="page-title">Conoscere il proprio stile: Ipercontrollo, Temperamento ed Emozioni</h1>
+          <p class="prose-lede">
+            In queste 8 tappe esplorerai con curiosità e senza giudizi come funziona il tuo autocontrollo,
+            quali sono i 5 tratti temperamentali di base e cosa accade quando le emozioni provano a uscire in silenzio.
+          </p>
+
+          <div style="margin-top: var(--space-lg); display: grid; gap: var(--space-md);">
+            <div class="inline-form-row">
+              <div class="field-group">
+                <label class="field-label" for="player-name-input">Nome o codice identificativo del partecipante</label>
+                <input id="player-name-input" class="field-input" type="text" maxlength="40" autocomplete="off"
+                       placeholder="Es. Giulia, Paziente_04, M.R." onkeydown="handlePlayerInputKey(event)">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="startOrResumePlayer()">
+                <i data-lucide="play" aria-hidden="true"></i>
+                <span>Inizia o riprendi</span>
+              </button>
+            </div>
+            <p id="welcome-error" class="muted-note hidden" style="color: var(--error); font-weight: 700;"></p>
+          </div>
+
+          <div id="saved-profiles-section" class="hidden" style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--border-soft);">
+            <h2 class="card-title">Profili salvati su questo dispositivo</h2>
+            <p class="muted-note">Tocca un profilo per riprendere esattamente dal punto in cui avevi interrotto.</p>
+            <div id="saved-profiles-list" class="profile-list"></div>
+          </div>
+        </section>
+
+        <aside class="card is-leaf-highlight">
+          <p class="kicker">Come funziona questo livello</p>
+          <h2 class="section-title">Un passo alla volta, al tuo ritmo</h2>
+          <ul style="margin: var(--space-md) 0 0 0; padding-left: var(--space-lg); display: grid; gap: var(--space-sm);">
+            <li><strong>Scene a fumetto:</strong> ogni tappa parte da una situazione quotidiana in cui è facile riconoscersi.</li>
+            <li><strong>Sbagliare aiuta a capire:</strong> se scegli una risposta non corretta, si aprirà una breve scheda psicoeducativa per ragionarci insieme prima di riprovare.</li>
+            <li><strong>Spazio personale:</strong> dopo ogni tappa potrai scrivere una breve riflessione su di te, salvata in modo privato per il tuo profilo.</li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 2: STAGE GAME -->
+    <section id="view-stage" class="hidden" style="display: grid; gap: var(--space-lg);">
+      <nav class="stage-strip" aria-label="Avanzamento tappe del Capitolo 2">
+        <span id="stage-progress-label" class="stage-strip-label">Tappa 1 di 8</span>
+        <div id="stage-cells" class="stage-cells"></div>
+      </nav>
+
+      <article class="card" style="display: grid; gap: var(--space-md);">
+        <div>
+          <p id="stage-kicker" class="kicker"></p>
+          <h2 id="stage-title" class="section-title"></h2>
+          <p id="stage-intro" class="prose-lede"></p>
+        </div>
+
+        <div class="comic-wrapper">
+          <div id="comic-board" class="comic-board"></div>
+        </div>
+      </article>
+
+      <section class="card is-interactive">
+        <p class="kicker">Riflessione guidata</p>
+        <h3 id="quiz-question" class="card-title"></h3>
+        <div id="quiz-choices" class="choices-grid"></div>
+        <div id="quiz-feedback" class="hidden"></div>
+      </section>
+
+      <section id="reflection-card" class="reflection-panel hidden">
+        <div>
+          <p class="kicker">Il tuo spazio personale</p>
+          <h3 class="card-title">Porta il principio nella tua storia</h3>
+        </div>
+        <div class="field-group">
+          <label id="reflection-label" class="field-label" for="reflection-textarea"></label>
+          <textarea id="reflection-textarea" class="field-textarea"
+                    placeholder="Scrivi liberamente qualche pensiero o un esempio personale..."></textarea>
+        </div>
+        <p class="muted-note">
+          Non ci sono risposte giuste o sbagliate: conta solo ciò che noti con onestà e gentilezza verso di te.
+        </p>
+        <div id="reflection-status" class="hidden"></div>
+        <div class="stage-nav-row">
+          <button type="button" id="btn-prev-stage" class="btn btn-secondary" onclick="goToPreviousStage()">
+            <i data-lucide="chevron-left" aria-hidden="true"></i>
+            <span>Tappa precedente</span>
+          </button>
+          <button type="button" id="btn-save-next" class="btn btn-primary" onclick="saveReflectionAndAdvance()">
+            <span id="btn-save-next-label">Salva riflessione e prosegui</span>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 3: COMPLETION SUMMARY -->
+    <section id="view-complete" class="hidden" style="display: grid; gap: var(--space-lg);">
+      <article class="card is-leaf-highlight">
+        <p class="kicker">Livello 2 completato</p>
+        <h2 class="section-title">Hai esplorato tutto il Capitolo 2!</h2>
+        <p class="prose-lede">
+          Comprendere come funzionano il tuo autocontrollo, i tuoi 5 tratti temperamentali e il modo in cui le emozioni
+          trapelano è già un atto di coraggio e apertura. Non serve essere perfetti: basta iniziare a osservarsi con curiosità.
+        </p>
+      </article>
+
+      <section class="reflection-panel">
+        <div>
+          <p class="kicker">Sintesi personale</p>
+          <h3 class="card-title">Un ultimo pensiero da portare con te</h3>
+        </div>
+        <div class="field-group">
+          <label id="final-reflection-label" class="field-label" for="final-reflection-textarea">
+            9. Sintesi Capitolo 2: Qual è la cosa più importante che hai scoperto su di te e sul tuo stile in questo livello?
+          </label>
+          <textarea id="final-reflection-textarea" class="field-textarea"
+                    placeholder="Scrivi qui la tua sintesi finale..."></textarea>
+        </div>
+        <div id="final-reflection-status" class="hidden"></div>
+        <div class="stage-nav-row">
+          <button type="button" class="btn btn-primary" onclick="saveFinalReflection()">
+            <i data-lucide="check" aria-hidden="true"></i>
+            <span>Salva sintesi finale</span>
+          </button>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="reviewStagesFromComplete()">
+              <span>Rivedi le tappe</span>
+            </button>
+            <a href="index.html" class="btn btn-ghost">
+              <span>Torna al menu principale</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">Riepilogo delle tue riflessioni</h3>
+        <p class="muted-note" style="margin-top: var(--space-xs);">Puoi rileggere tutto quello che hai scritto in questo capitolo.</p>
+        <div id="complete-summary-list" style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);"></div>
+      </section>
+    </section>
+
+    <!-- VIEW 4: CLINICIAN AREA -->
+    <section id="view-clinician" class="hidden" style="display: grid; gap: var(--space-lg);">
+      <!-- PIN Gate -->
+      <div id="clinician-pin-gate" class="card" style="max-width: 480px;">
+        <p class="kicker">Accesso riservato</p>
+        <h2 class="section-title">Area Clinico</h2>
+        <p class="prose-lede">
+          Inserisci il PIN per consultare le riflessioni dei partecipanti, esportare il file Excel (.xlsx)
+          e configurare l'invio online tramite Google Apps Script.
+        </p>
+        <div style="margin-top: var(--space-md); display: grid; gap: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="clinician-pin-input">PIN di accesso</label>
+            <input id="clinician-pin-input" class="field-input" type="password" inputmode="numeric" maxlength="12"
+                   placeholder="Inserisci il PIN" onkeydown="handlePinInputKey(event)">
+          </div>
+          <p class="muted-note">PIN predefinito: 1234</p>
+          <p id="clinician-pin-error" class="muted-note hidden" style="color: var(--error); font-weight: 700;"></p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="verifyClinicianPin()">
+              <i data-lucide="unlock" aria-hidden="true"></i>
+              <span>Sblocca Area Clinico</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exitClinicianView()">
+              <span>Torna al gioco</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unlocked Clinician Dashboard -->
+      <div id="clinician-dashboard" class="hidden clinician-grid">
+        <div class="stage-nav-row">
+          <div>
+            <p class="kicker">Area Clinico · Capitolo 2</p>
+            <h2 class="section-title">Monitoraggio Riflessioni ed Esportazione</h2>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="lockClinicianArea()">
+              <i data-lucide="lock" aria-hidden="true"></i>
+              <span>Blocca</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="exitClinicianView()">
+              <span>Torna al percorso</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Partecipanti registrati</span>
+            <span id="stat-participants" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Livelli completati</span>
+            <span id="stat-completed" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Riflessioni salvate</span>
+            <span id="stat-reflections" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <!-- Export & Google Apps Script Card -->
+        <section class="card" style="display: grid; gap: var(--space-md);">
+          <div>
+            <h3 class="card-title">Esportazione Excel e Invio Online</h3>
+            <p class="muted-note" style="margin-top: var(--space-xs);">
+              Il file Excel (.xlsx) contiene il foglio <strong>"Capitolo 2"</strong> con i nomi dei partecipanti sulle colonne
+              (ascissa) e tutte le domande/riflessioni sulle righe (ordinata).
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="exportExcelXlsx()">
+              <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
+              <span>Esporta Excel (.xlsx)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportCsvFallback()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Esporta CSV (UTF-8)</span>
+            </button>
+          </div>
+
+          <div id="export-status" class="hidden"></div>
+
+          <div style="padding-top: var(--space-md); border-top: var(--border-soft); display: grid; gap: var(--space-sm);">
+            <div class="inline-form-row">
+              <div class="field-group">
+                <label class="field-label" for="gas-url-input">URL Google Apps Script (Web App)</label>
+                <input id="gas-url-input" class="field-input" type="url"
+                       placeholder="Incolla qui l'URL della Web App Google Apps Script">
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="saveGasUrl()">
+                <span>Salva URL</span>
+              </button>
+              <button type="button" class="btn btn-primary" onclick="syncAllResponsesToGas()">
+                <i data-lucide="send" aria-hidden="true"></i>
+                <span>Invia tutte le risposte</span>
+              </button>
+            </div>
+            <p class="muted-note">
+              Ogni risposta salvata invia automaticamente un JSON POST con i campi:
+              <code>chapter: "Capitolo 2"</code>, <code>participant</code>, <code>questionText</code>, <code>answer</code>.
+            </p>
+            <div id="gas-sync-status" class="hidden"></div>
+          </div>
+
+          <div style="padding-top: var(--space-md); border-top: var(--border-soft); display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-sm);">
+            <div class="field-group" style="max-width: 220px;">
+              <label class="field-label" for="new-pin-input">Modifica PIN Clinico</label>
+              <input id="new-pin-input" class="field-input" type="text" inputmode="numeric" maxlength="12" placeholder="Nuovo PIN">
+            </div>
+            <button type="button" class="btn btn-ghost" onclick="updateClinicianPin()">
+              <span>Aggiorna PIN</span>
+            </button>
+            <span id="pin-update-status" class="muted-note hidden"></span>
+          </div>
+        </section>
+
+        <!-- Matrix View -->
+        <section class="card" style="display: grid; gap: var(--space-md);">
+          <div>
+            <h3 class="card-title">Tabella Comparativa (Foglio "Capitolo 2")</h3>
+            <p class="muted-note">Anteprima della struttura esportata: domande sulle righe e partecipanti sulle colonne.</p>
+          </div>
+          <div id="clinician-matrix-container" class="table-scroll"></div>
+        </section>
+
+        <!-- Per-participant detailed cards -->
+        <section style="display: grid; gap: var(--space-md);">
+          <h3 class="card-title">Dettaglio per Partecipante</h3>
+          <div id="clinician-participants-list" style="display: grid; gap: var(--space-md);"></div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Adattamento psicoeducativo basato su <em>The Radically Open DBT Workbook for Eating Disorders</em> (Hall, Astrachan-Fletcher, Simic).</span>
+      <span>Capitolo 2 · Autovalutazione OC vs UC, 5 Fattori Temperamentali ed Emotional Leakage</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CHAPTER_NAME = `Capitolo 2`;
+
+    const QUESTIONS = [
+      {
+        id: `q1`,
+        text: `1. Bussola OC vs UC: In quali momenti della tua giornata senti di usare un controllo rigido (OC) per proteggerti e quando vorresti sentirti più flessibile?`
+      },
+      {
+        id: `q2`,
+        text: `2. Autovalutazione OC vs UC: Quali segnali riconosci di più in te (es. maschera emotiva, iper-pianificazione, tolleranza silenziosa del disagio oppure impulsività)?`
+      },
+      {
+        id: `q3`,
+        text: `3. Alta Sensibilità alla Minaccia: Quando il tuo "radar della minaccia" suona più forte (paura di sbagliare, del giudizio o di perdere il controllo), cosa ti racconta?`
+      },
+      {
+        id: `q4`,
+        text: `4. Bassa Sensibilità alla Ricompensa: Ti capita di faticare a goderti un traguardo, una pausa o un momento piacevole senza sentirti in colpa? Racconta un esempio.`
+      },
+      {
+        id: `q5`,
+        text: `5. Alto Controllo Inibitorio: In quali situazioni senti di tirare il "freno a mano" sui tuoi bisogni (fame, stanchezza, pianto, risata spontanea) per seguire una regola interna?`
+      },
+      {
+        id: `q6`,
+        text: `6. Alta Attenzione ai Dettagli: Su quali dettagli ti capita di fare più "zoom" quando sei stressato/a (corpo, cibo, un voto, una parola)? Cosa vedresti allargando l'inquadratura?`
+      },
+      {
+        id: `q7`,
+        text: `7. Bassa Ricerca di Novità e Ambiente: Come reagisci davanti a un imprevisto e cosa nell'ambiente intorno a te ti ha fatto sentire di dover avere tutto sotto controllo?`
+      },
+      {
+        id: `q8`,
+        text: `8. Emotional Leakage: Quando cerchi di nascondere un'emozione difficile, in che modo potrebbe comunque "trapelare" e cosa ti aiuterebbe a esprimerla in modo più sicuro?`
+      },
+      {
+        id: `q9`,
+        text: `9. Sintesi Capitolo 2: Qual è la cosa più importante che hai scoperto su di te e sul tuo stile in questo livello?`
+      }
+    ];
+
+    const STAGES = [
+      {
+        id: 1,
+        shortLabel: `T1`,
+        kicker: `Argomento 1 · Il Continuum dell'Autocontrollo`,
+        title: `La Bussola tra Ipercontrollo (OC) e Sottocontrollo (UC)`,
+        intro: `L'autocontrollo è la capacità di frenare gli impulsi e aspettare prima di agire. Nella nostra società viene spesso lodato sempre e comunque, ma la RO-DBT mostra che sia averne troppo poco (UC) sia averne troppo e in modo rigido (OC) può creare sofferenza.`,
+        panels: [
+          {
+            label: `Vignetta 1 · Due modi opposti`,
+            caption: `Marco agisce d'impulso senza pensarci; Sofia invece non si concede un minuto di tregua finché tutto non è perfetto.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-sky)"/>
+                <rect x="0" y="148" width="360" height="52" fill="var(--comic-warm-wall)"/>
+                <!-- Marco (left) -->
+                <circle cx="88" cy="84" r="24" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M64 80 C66 56, 110 56, 112 80 C102 68, 74 68, 64 80 Z" fill="var(--comic-hair-chestnut)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <path d="M56 150 C58 118, 118 118, 120 150 Z" fill="var(--comic-shirt-ochre)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <circle cx="81" cy="83" r="2.2" fill="var(--comic-ink)"/>
+                <circle cx="96" cy="83" r="2.2" fill="var(--comic-ink)"/>
+                <path d="M81 94 Q88 100 96 93" fill="none" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Bubble left -->
+                <rect x="14" y="12" width="146" height="44" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <polygon points="62,56 76,56 72,66" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <line x1="63" y1="56" x2="75" y2="56" stroke="var(--comic-bubble)" stroke-width="3"/>
+                <text x="87" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--comic-ink)">Ho mollato tutto e</text>
+                <text x="87" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--comic-ink)">sono uscito d'impulso!</text>
+
+                <!-- Sofia (right) -->
+                <circle cx="270" cy="84" r="24" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M244 88 C244 54, 296 54, 296 88 L292 108 L286 84 C278 72, 262 72, 254 84 L248 108 Z" fill="var(--comic-hair-dark)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <path d="M238 150 C240 118, 300 118, 302 150 Z" fill="var(--comic-shirt-sage)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <circle cx="262" cy="84" r="2.2" fill="var(--comic-ink)"/>
+                <circle cx="278" cy="84" r="2.2" fill="var(--comic-ink)"/>
+                <line x1="262" y1="95" x2="278" y2="95" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Bubble right -->
+                <rect x="190" y="12" width="156" height="44" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <polygon points="274,56 288,56 278,66" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <line x1="275" y1="56" x2="287" y2="56" stroke="var(--comic-bubble)" stroke-width="3"/>
+                <text x="268" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--comic-ink)">Devo finire tutto perfetto</text>
+                <text x="268" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--comic-ink)">o non posso riposare.</text>
+              </svg>
+            `
+          },
+          {
+            label: `Vignetta 2 · Il Continuum`,
+            caption: `L'obiettivo non è avere zero regole né regole di ferro: la salute sta nel controllo flessibile.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-panel-bg)"/>
+                <rect x="26" y="88" width="308" height="16" rx="8" fill="var(--surface-container)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <rect x="132" y="84" width="96" height="24" rx="12" fill="var(--comic-calm-glow)" stroke="var(--primary)" stroke-width="2.5"/>
+                <circle cx="52" cy="96" r="10" fill="var(--comic-shirt-ochre)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <circle cx="180" cy="96" r="10" fill="var(--primary)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <circle cx="308" cy="96" r="10" fill="var(--comic-shirt-slate)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="58" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">Sottocontrollo (UC)</text>
+                <text x="58" y="69" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">Impulsi poco frenati</text>
+                <text x="180" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">Controllo Flessibile</text>
+                <text x="180" y="59" text-anchor="middle" font-size="9.5" fill="var(--on-primary-container)">Equilibrio e adattamento</text>
+                <text x="302" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="var(--comic-shirt-slate)">Ipercontrollo (OC)</text>
+                <text x="302" y="69" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">Rigidità eccessiva</text>
+                <rect x="52" y="132" width="256" height="44" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <text x="180" y="151" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Come le corde di una chitarra:</text>
+                <text x="180" y="166" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">troppo lente non suonano, troppo tese si spezzano.</text>
+              </svg>
+            `
+          }
+        ],
+        question: `Nella nostra società chi mostra molto autocontrollo viene spesso ammirato. Qual è invece il principio chiave della RO-DBT?`,
+        choices: [
+          {
+            text: `Più autocontrollo si ha, meglio si sta: solo la mancanza di controllo (UC) crea problemi nei disturbi alimentari.`,
+            isCorrect: false,
+            feedback: `Attenzione a questa trappola culturale! Spesso ci dicono che "più disciplina = più benessere", ma nei disturbi alimentari (come l'anoressia restrittiva) è proprio l'eccesso rigido di autocontrollo (OC) a imprigionare la persona, togliendole spontaneità, gioia e connessione con gli altri.`
+          },
+          {
+            text: `Sia il troppo poco controllo (UC) sia il controllo eccessivo e rigido (OC) possono far soffrire: il benessere sta nella flessibilità.`,
+            isCorrect: true,
+            feedback: `Esatto! La RO-DBT ci aiuta a trovare il giusto accordo tra capacità di guidare le nostre azioni e libertà di essere flessibili, spontanei e connessi.`
+          },
+          {
+            text: `OC e UC sono etichette permanenti del carattere: se una persona è OC non può modificare il proprio stile.`,
+            isCorrect: false,
+            feedback: `Nessuno è "condannato" a un'etichetta! OC e UC descrivono uno stile di coping abituale lungo un continuum: capire dove ci troviamo oggi è il primo passo per imparare gradualmente nuove risposte più flessibili.`
+          }
+        ],
+        questionId: `q1`
+      },
+      {
+        id: 2,
+        shortLabel: `T2`,
+        kicker: `Argomento 2 · Autovalutazione OC vs UC`,
+        title: `La "Maschera Calma" e i Segnali Quotidiani`,
+        intro: `Nell'autovalutazione del Capitolo 2 impariamo a riconoscere come si manifestano OC e UC nella vita di tutti i giorni. Chi ha uno stile OC sopporta spesso grandi carichi in silenzio, pianifica tutto nei minimi dettagli e fatica a mostrare fragilità.`,
+        panels: [
+          {
+            label: `Vignetta 1 · Davanti agli altri`,
+            caption: `Anche quando qualcosa fa male o crea ansia, il volto resta composto e le parole minimizzano tutto.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-warm-wall)"/>
+                <rect x="0" y="148" width="360" height="52" fill="var(--surface-container)"/>
+                <!-- Friend -->
+                <circle cx="84" cy="86" r="22" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M62 82 C64 56, 104 56, 106 82 Z" fill="var(--comic-hair-chestnut)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <path d="M54 150 C56 118, 112 118, 114 150 Z" fill="var(--comic-shirt-slate)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <circle cx="78" cy="85" r="2" fill="var(--comic-ink)"/>
+                <circle cx="91" cy="85" r="2" fill="var(--comic-ink)"/>
+                <path d="M79 95 Q85 92 91 96" fill="none" stroke="var(--comic-ink)" stroke-width="2" stroke-linecap="round"/>
+                <rect x="18" y="14" width="138" height="38" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="87" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--comic-ink)">Come stai? Mi sembri tesa…</text>
+
+                <!-- Main character wearing calm mask -->
+                <circle cx="256" cy="86" r="24" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M230 88 C230 52, 282 52, 282 88 L278 112 L272 84 C264 72, 248 72, 240 84 L234 112 Z" fill="var(--comic-hair-dark)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <path d="M222 150 C224 118, 288 118, 290 150 Z" fill="var(--comic-shirt-sage)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <!-- Tight smile -->
+                <circle cx="248" cy="84" r="2.2" fill="var(--comic-ink)"/>
+                <circle cx="264" cy="84" r="2.2" fill="var(--comic-ink)"/>
+                <path d="M247 95 Q256 98 265 95" fill="none" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Clenched hands -->
+                <circle cx="256" cy="144" r="8" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <rect x="184" y="14" width="160" height="38" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="264" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--comic-ink)">Tutto benissimo! Nessun problema.</text>
+              </svg>
+            `
+          },
+          {
+            label: `Vignetta 2 · La sera da soli`,
+            caption: `Senza pubblico, emerge la stanchezza di tenere tutto dentro e la sensazione di dover gestire ogni cosa in solitudine.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--surface-container-low)"/>
+                <rect x="24" y="24" width="90" height="68" rx="6" fill="var(--comic-shirt-slate)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <circle cx="90" cy="46" r="10" fill="var(--tertiary-container)"/>
+                <rect x="0" y="152" width="360" height="48" fill="var(--surface-container)"/>
+                <!-- Character sitting -->
+                <circle cx="204" cy="94" r="24" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M178 96 C178 60, 230 60, 230 96 L226 120 L220 92 C212 80, 196 80, 188 92 L182 120 Z" fill="var(--comic-hair-dark)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <path d="M172 154 C174 124, 234 124, 236 154 Z" fill="var(--comic-shirt-sage)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M192 92 L200 94" stroke="var(--comic-ink)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M216 92 L208 94" stroke="var(--comic-ink)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M197 107 Q204 102 211 107" fill="none" stroke="var(--comic-ink)" stroke-width="2" stroke-linecap="round"/>
+                <!-- Thought cloud -->
+                <circle cx="242" cy="70" r="4" fill="var(--comic-thought)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+                <circle cx="254" cy="58" r="6" fill="var(--comic-thought)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+                <rect x="138" y="14" width="204" height="42" rx="14" fill="var(--comic-thought)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="240" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--comic-ink)">Sono esausta, ma non posso</text>
+                <text x="240" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="var(--comic-ink)">mostrare agli altri che sto male.</text>
+              </svg>
+            `
+          }
+        ],
+        question: `Nell'autovalutazione OC vs UC, quale affermazione descrive più accuratamente lo stile Ipercontrollato (OC)?`,
+        choices: [
+          {
+            text: `Sopportare il disagio in silenzio, nascondere le emozioni dietro una facciata composta e preferire che tutto sia previsto in anticipo.`,
+            isCorrect: true,
+            feedback: `Centrato! Chi ha uno stile OC spesso appare "bravo, autonomo e calmo" fuori, mentre dentro porta un grande peso e fatica a chiedere aiuto.`
+          },
+          {
+            text: `Esprimere subito ogni emozione con grande intensità e agire d'impulso senza preoccuparsi delle regole.`,
+            isCorrect: false,
+            feedback: `Qui stai descrivendo lo stile Sottocontrollato (UC)! Nello stile UC le emozioni traboccano velocemente all'esterno e si fa fatica a frenare gli impulsi. Lo stile OC fa esattamente l'opposto: frena, nasconde e iper-controlla.`
+          },
+          {
+            text: `Non provare proprio sentimenti: le persone OC sono emotivamente vuote o fredde dentro.`,
+            isCorrect: false,
+            feedback: `Questo è un malinteso molto comune! Le persone ipercontrollate provano emozioni profonde e intense esattamente come tutti gli altri (a volte anche di più), ma hanno imparato a bloccarne l'espressione esterna.`
+          }
+        ],
+        questionId: `q2`
+      },
+      {
+        id: 3,
+        shortLabel: `T3`,
+        kicker: `Fattore Temperamentale 1 · Biotemperamento`,
+        title: `Alta Sensibilità alla Minaccia`,
+        intro: `Il nostro temperamento biologico è il punto di partenza con cui nasciamo. Il primo dei 5 fattori è l'Alta Sensibilità alla Minaccia: un "radar" neurologico molto rapido nel captare possibili errori, critiche, cambiamenti o pericoli.`,
+        panels: [
+          {
+            label: `Vignetta 1 · Il messaggio breve`,
+            caption: `Bastano due parole ambigue ("Poi parliamo") perché il radar suoni subito l'allarme: "Ho fatto qualcosa di sbagliato!"`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-sky)"/>
+                <!-- Phone -->
+                <rect x="34" y="54" width="84" height="122" rx="12" fill="var(--surface-container-high)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <rect x="42" y="68" width="68" height="92" rx="4" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+                <rect x="48" y="82" width="56" height="24" rx="6" fill="var(--tertiary-container)"/>
+                <text x="76" y="97" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-tertiary-container)">Poi parliamo.</text>
+                <!-- Radar waves above head -->
+                <path d="M210 42 Q245 20 280 42" fill="none" stroke="var(--comic-alert)" stroke-width="2.5"/>
+                <path d="M222 52 Q245 36 268 52" fill="none" stroke="var(--comic-alert)" stroke-width="2.5"/>
+                <circle cx="245" cy="96" r="24" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M220 94 C222 64, 268 64, 270 94 Z" fill="var(--comic-hair-chestnut)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <circle cx="237" cy="96" r="3" fill="var(--comic-ink)"/>
+                <circle cx="253" cy="96" r="3" fill="var(--comic-ink)"/>
+                <ellipse cx="245" cy="109" rx="4" ry="3" fill="var(--comic-ink)"/>
+                <path d="M212 162 C214 128, 276 128, 278 162 Z" fill="var(--comic-shirt-slate)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <rect x="148" y="136" width="194" height="44" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="245" y="155" text-anchor="middle" font-size="10" font-weight="700" fill="var(--comic-alert)">ALLARME! È arrabbiata con me!</text>
+                <text x="245" y="170" text-anchor="middle" font-size="9.5" fill="var(--comic-ink)">Cosa ho sbagliato ieri?!</text>
+              </svg>
+            `
+          },
+          {
+            label: `Vignetta 2 · Un rilevatore ipersensibile`,
+            caption: `Non è "paranoia" né colpa tua: è come un rilevatore di fumo che scatta anche per un po' di vapore dalla doccia.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-panel-bg)"/>
+                <!-- Detector circle -->
+                <circle cx="110" cy="92" r="46" fill="var(--surface-container-low)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <circle cx="110" cy="92" r="30" fill="var(--error-container)" stroke="var(--comic-alert)" stroke-width="2"/>
+                <text x="110" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--comic-alert)">BEEP!</text>
+                <path d="M168 78 L194 78" stroke="var(--comic-ink)" stroke-width="2.5" stroke-linecap="round"/>
+                <polygon points="194,72 204,78 194,84" fill="var(--comic-ink)"/>
+                <rect x="212" y="42" width="126" height="102" rx="12" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <text x="275" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Sensibilità alla Minaccia</text>
+                <text x="275" y="90" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">• Coglie subito i rischi</text>
+                <text x="275" y="108" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">• Teme errori e giudizi</text>
+                <text x="275" y="126" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">• Spinge alla prudenza</text>
+              </svg>
+            `
+          }
+        ],
+        question: `Che cos'è l'Alta Sensibilità alla Minaccia nei 5 fattori temperamentali?`,
+        choices: [
+          {
+            text: `È un difetto personale di chi è troppo ansioso e dovrebbe semplicemente "farsi passare la paura".`,
+            isCorrect: false,
+            feedback: `Non è un difetto né qualcosa che si spegne a comando! È una caratteristica biologica del sistema nervoso: rimproverarsi di avere un radar sensibile aumenta solo lo stress. Capirlo ci permette invece di verificare con calma se c'è davvero un pericolo reale.`
+          },
+          {
+            text: `Significa amare il rischio e cercare situazioni pericolose per provare emozioni forti.`,
+            isCorrect: false,
+            feedback: `Quella sarebbe una ricerca estrema di novità o adrenalina. L'alta sensibilità alla minaccia fa l'opposto: ci rende molto attenti a evitare sbagli, pericoli o possibili rifiuti.`
+          },
+          {
+            text: `È una predisposizione biologica simile a un "radar" sempre acceso che nota subito possibili errori, critiche o cambiamenti imprevisti.`,
+            isCorrect: true,
+            feedback: `Esatto! Riconoscere che il nostro radar è tarato su "alta sensibilità" ci aiuta a chiederci con gentilezza: "È un pericolo vero o è solo il mio allarme ipersensibile?"`
+          }
+        ],
+        questionId: `q3`
+      },
+      {
+        id: 4,
+        shortLabel: `T4`,
+        kicker: `Fattore Temperamentale 2 · Biotemperamento`,
+        title: `Bassa Sensibilità alla Ricompensa`,
+        intro: `Il secondo fattore riguarda il modo in cui il cervello risponde a premi, piaceri, lodi e momenti di svago. Quando la sensibilità alla ricompensa è bassa, le cose piacevoli sembrano meno "luminose" rispetto al timore di sbagliare o al senso del dovere.`,
+        panels: [
+          {
+            label: `Vignetta 1 · Dopo un successo`,
+            caption: `Gli amici festeggiano subito un bel risultato, ma chi ha bassa sensibilità alla ricompensa fatica a sentire gioia piena.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-warm-wall)"/>
+                <!-- Friend cheering -->
+                <circle cx="88" cy="92" r="22" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M58 156 C60 124, 116 124, 118 156 Z" fill="var(--comic-shirt-ochre)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M78 100 Q88 110 98 100" fill="none" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="81" cy="89" r="2.2" fill="var(--comic-ink)"/>
+                <circle cx="95" cy="89" r="2.2" fill="var(--comic-ink)"/>
+                <rect x="18" y="16" width="142" height="40" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="89" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--comic-ink)">Grandissima! Dai,</text>
+                <text x="89" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--comic-ink)">oggi si festeggia!</text>
+
+                <!-- Character checking next task -->
+                <circle cx="262" cy="92" r="23" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M238 92 C238 60, 286 60, 286 92 Z" fill="var(--comic-hair-dark)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <path d="M232 156 C234 124, 290 124, 292 156 Z" fill="var(--comic-shirt-sage)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <circle cx="255" cy="90" r="2.2" fill="var(--comic-ink)"/>
+                <circle cx="270" cy="90" r="2.2" fill="var(--comic-ink)"/>
+                <line x1="255" y1="102" x2="269" y2="101" stroke="var(--comic-ink)" stroke-width="2"/>
+                <rect x="176" y="16" width="168" height="44" rx="14" fill="var(--comic-thought)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="260" y="35" text-anchor="middle" font-size="10" font-weight="700" fill="var(--comic-ink)">Sì, ok… ma ho fatto un</text>
+                <text x="260" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="var(--comic-ink)">mezzo errore al punto 4.</text>
+              </svg>
+            `
+          },
+          {
+            label: `Vignetta 2 · Il volume del piacere`,
+            caption: `Non è che il piacere non esista: semplicemente, senza allenamento e sicurezza, la "spia" del premio resta più fioca.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-panel-bg)"/>
+                <!-- Left small faded star -->
+                <rect x="28" y="36" width="136" height="128" rx="12" fill="var(--surface-container-low)"/>
+                <polygon points="96,58 103,74 120,76 107,88 110,104 96,96 82,104 85,88 72,76 89,74" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="96" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Premio / Svago</text>
+                <text x="96" y="144" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">Segnale più debole</text>
+                <!-- Right large alert -->
+                <rect x="196" y="36" width="136" height="128" rx="12" fill="var(--error-container)"/>
+                <polygon points="264,54 294,104 234,104" fill="var(--comic-alert)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="264" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="var(--on-error)">!</text>
+                <text x="264" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-error-container)">Peso dell'Errore</text>
+                <text x="264" y="144" text-anchor="middle" font-size="9.5" fill="var(--on-error-container)">Segnale fortissimo</text>
+              </svg>
+            `
+          }
+        ],
+        question: `Come si riflette la Bassa Sensibilità alla Ricompensa nella vita di chi vive un disturbo alimentare di tipo OC?`,
+        choices: [
+          {
+            text: `Porta a inseguire continuamente feste, piaceri e gratificazioni immediate trascurando gli impegni.`,
+            isCorrect: false,
+            feedback: `Al contrario! Chi ha un'alta sensibilità alla ricompensa è molto attratto da premi immediati. Con una *bassa* sensibilità alla ricompensa, invece, i momenti di svago o riposo sembrano quasi "una perdita di tempo" rispetto al dovere.`
+          },
+          {
+            text: `Rende difficile rilassarsi, celebrare i traguardi o godersi un momento di piacere senza sentirsi in colpa o pensare subito al dovere.`,
+            isCorrect: true,
+            feedback: `Proprio così! Ecco perché in RO-DBT si allena intenzionalmente il riposo e il gioco: non sono premi da "meritare" solo dopo la perfezione, ma bisogni umani essenziali.`
+          },
+          {
+            text: `Significa che provare gioia è biologicamente impossibile per tutta la vita.`,
+            isCorrect: false,
+            feedback: `Assolutamente no! Avere una soglia diversa per la ricompensa significa solo che il piacere ha bisogno di più tempo, meno giudizio e contesti sicuri per essere percepito pienamente.`
+          }
+        ],
+        questionId: `q4`
+      },
+      {
+        id: 5,
+        shortLabel: `T5`,
+        kicker: `Fattore Temperamentale 3 · Biotemperamento`,
+        title: `Alto Controllo Inibitorio`,
+        intro: `Il terzo fattore è l'Alto Controllo Inibitorio: una forte capacità di frenare gli impulsi, sopprimere desideri spontanei e ignorare perfino i bisogni fisici pur di rispettare regole interne molto rigide.`,
+        panels: [
+          {
+            label: `Vignetta 1 · Il freno sui bisogni`,
+            caption: `Il corpo manda segnali chiari di fame o stanchezza, ma la mente tira il freno a mano per obbedire alla regola.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-sky)"/>
+                <circle cx="110" cy="96" r="26" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M84 96 C84 62, 136 62, 136 96 Z" fill="var(--comic-hair-chestnut)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <path d="M76 164 C78 130, 142 130, 144 164 Z" fill="var(--comic-shirt-sage)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <line x1="100" y1="95" x2="106" y2="95" stroke="var(--comic-ink)" stroke-width="2.2"/>
+                <line x1="115" y1="95" x2="121" y2="95" stroke="var(--comic-ink)" stroke-width="2.2"/>
+                <line x1="103" y1="108" x2="117" y2="108" stroke="var(--comic-ink)" stroke-width="2.2"/>
+                <!-- Body signal -->
+                <rect x="16" y="18" width="136" height="38" rx="10" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+                <text x="84" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-tertiary-container)">Corpo: Ho fame e sonno…</text>
+                <!-- Stop sign -->
+                <polygon points="244,44 284,44 310,70 310,110 284,136 244,136 218,110 218,70" fill="var(--comic-alert)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <text x="264" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-error)">STOP</text>
+                <text x="264" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-error)">Devo resistere!</text>
+                <text x="264" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">Regola rigida &gt; Bisogno</text>
+              </svg>
+            `
+          },
+          {
+            label: `Vignetta 2 · Frenare anche la spontaneità`,
+            caption: `L'inibizione può bloccare perfino una risata spontanea o una lacrima quando ci si sente osservati.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-warm-wall)"/>
+                <!-- Laughing peers -->
+                <circle cx="80" cy="96" r="21" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <path d="M54 156 C56 126, 104 126, 106 156 Z" fill="var(--comic-shirt-ochre)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <path d="M72 101 Q80 112 88 101" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="80" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tertiary)">Ahahah!</text>
+
+                <!-- Inhibited person -->
+                <circle cx="248" cy="96" r="24" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M222 96 C222 60, 274 60, 274 96 Z" fill="var(--comic-hair-dark)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <path d="M216 156 C218 124, 278 124, 280 156 Z" fill="var(--comic-shirt-slate)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <circle cx="240" cy="94" r="2.2" fill="var(--comic-ink)"/>
+                <circle cx="256" cy="94" r="2.2" fill="var(--comic-ink)"/>
+                <!-- Hand covering mouth slightly -->
+                <rect x="236" y="104" width="24" height="14" rx="6" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <rect x="166" y="16" width="174" height="38" rx="12" fill="var(--comic-thought)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="253" y="39" text-anchor="middle" font-size="10" font-weight="700" fill="var(--comic-ink)">Devo restare composto/a…</text>
+              </svg>
+            `
+          }
+        ],
+        question: `Qual è il rischio principale di un Alto Controllo Inibitorio usato in modo eccessivo?`,
+        choices: [
+          {
+            text: `Ignorare segnali fisici ed emotivi vitali (come fame, stanchezza, tristezza o gioia) pur di obbedire a regole inflessibili.`,
+            isCorrect: true,
+            feedback: `Esatto! La capacità di aspettare è utile quando serve, ma se il freno rimane sempre tirato finiamo per disconnetterci dal corpo e dalla spontaneità.`
+          },
+          {
+            text: `Dire sempre tutto ciò che si pensa senza filtri, creando caos nei gruppi.`,
+            isCorrect: false,
+            feedback: `Quello accade quando il controllo inibitorio è *basso*. Chi ha un *alto* controllo inibitorio, al contrario, si morde spesso la lingua, trattiene le reazioni e si impone divieti severi.`
+          },
+          {
+            text: `Nessun rischio: ignorare fame e stanchezza dimostra forza mentale e fa sempre bene.`,
+            isCorrect: false,
+            feedback: `Nel disturbo alimentare questa illusione di "forza" è una delle trappole più insidiose. Ascoltare e nutrire il corpo non è debolezza: è cura, salute e libertà.`
+          }
+        ],
+        questionId: `q5`
+      },
+      {
+        id: 6,
+        shortLabel: `T6`,
+        kicker: `Fattore Temperamentale 4 · Biotemperamento`,
+        title: `Alta Attenzione ai Dettagli`,
+        intro: `Il quarto fattore riguarda il modo in cui elaboriamo le informazioni: invece di guardare prima il quadro d'insieme (visione globale), la mente zooma subito sui singoli dettagli, sulle piccole discrepanze e su ciò che "non torna".`,
+        panels: [
+          {
+            label: `Vignetta 1 · Lo zoom sulla virgola`,
+            caption: `Anche dentro un bellissimo risultato, l'occhio corre subito all'unico piccolo segno fuori posto.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-panel-bg)"/>
+                <!-- Big artwork faded -->
+                <rect x="34" y="28" width="180" height="140" rx="10" fill="var(--comic-calm-glow)" stroke="var(--outline-variant)" stroke-width="2"/>
+                <circle cx="96" cy="92" r="34" fill="var(--primary)" opacity="0.25"/>
+                <path d="M52 138 Q124 88 192 128" fill="none" stroke="var(--primary)" stroke-width="3" opacity="0.35"/>
+                <!-- Tiny dot -->
+                <circle cx="172" cy="80" r="3.5" fill="var(--comic-alert)"/>
+                <!-- Magnifying glass -->
+                <circle cx="172" cy="80" r="28" fill="none" stroke="var(--comic-ink)" stroke-width="3.5"/>
+                <line x1="192" y1="100" x2="220" y2="128" stroke="var(--comic-ink)" stroke-width="5" stroke-linecap="round"/>
+                <!-- Text callout -->
+                <rect x="226" y="42" width="114" height="106" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="283" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--comic-alert)">Guarda lì!</text>
+                <text x="283" y="88" text-anchor="middle" font-size="9.5" fill="var(--comic-ink)">C'è una sbavatura</text>
+                <text x="283" y="102" text-anchor="middle" font-size="9.5" fill="var(--comic-ink)">di 1 millimetro!</text>
+                <text x="283" y="126" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)">(Tutto il resto sparisce)</text>
+              </svg>
+            `
+          },
+          {
+            label: `Vignetta 2 · Allargare l'inquadratura`,
+            caption: `L'attenzione ai dettagli è una risorsa nello studio o nell'arte, ma diventa dolorosa se applicata in modo ossessivo a cibo e corpo.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--surface-container-low)"/>
+                <rect x="24" y="34" width="144" height="132" rx="12" fill="var(--error-container)"/>
+                <text x="96" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-error-container)">Solo Zoom</text>
+                <text x="96" y="88" text-anchor="middle" font-size="9.5" fill="var(--on-error-container)">• Grammi e porzioni</text>
+                <text x="96" y="106" text-anchor="middle" font-size="9.5" fill="var(--on-error-container)">• Micro-dettagli corpo</text>
+                <text x="96" y="124" text-anchor="middle" font-size="9.5" fill="var(--on-error-container)">• Un commento negativo</text>
+
+                <rect x="192" y="34" width="144" height="132" rx="12" fill="var(--primary-container)"/>
+                <text x="264" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">Visione Globale</text>
+                <text x="264" y="88" text-anchor="middle" font-size="9.5" fill="var(--on-primary-container)">• Chi sono nel complesso</text>
+                <text x="264" y="106" text-anchor="middle" font-size="9.5" fill="var(--on-primary-container)">• I miei valori e affetti</text>
+                <text x="264" y="124" text-anchor="middle" font-size="9.5" fill="var(--on-primary-container)">• L'intera giornata</text>
+              </svg>
+            `
+          }
+        ],
+        question: `In che modo l'Alta Attenzione ai Dettagli può alimentare un disturbo alimentare?`,
+        choices: [
+          {
+            text: `Impedisce di essere precisi nello studio e porta a dimenticare tutti gli impegni.`,
+            isCorrect: false,
+            feedback: `In realtà chi ha alta attenzione ai dettagli è spesso molto preciso e affidabile! La difficoltà nasce quando questo "super-zoom" non si spegne mai e ci costringe a fissare solo i presunti difetti o i numeri del cibo.`
+          },
+          {
+            text: `Fa vedere sempre il quadro generale delle situazioni senza notare le sfumature.`,
+            isCorrect: false,
+            feedback: `Vedere subito l'insieme è l'elaborazione globale. L'alta attenzione ai dettagli fa l'opposto: ingrandisce il particolare e lascia sfocato tutto ciò che c'è di buono e completo attorno.`
+          },
+          {
+            text: `Spinge a fare "zoom" ossessivo su piccoli numeri, porzioni o dettagli del corpo, facendo perdere il senso complessivo di chi siamo.`,
+            isCorrect: true,
+            feedback: `Esatto! Allenare la "visione panoramica" ci ricorda che una persona, una giornata o una relazione valgono immensamente di più di un singolo dettaglio.`
+          }
+        ],
+        questionId: `q6`
+      },
+      {
+        id: 7,
+        shortLabel: `T7`,
+        kicker: `Fattore Temperamentale 5 & Modello Biosociale`,
+        title: `Bassa Ricerca di Novità e Incontro con l'Ambiente`,
+        intro: `Il quinto fattore è la preferenza per ciò che è familiare, noto e prevedibile rispetto alle sorprese. Quando questi 5 tratti biologici incontrano un ambiente che premia la perfezione, l'ipercontrollo diventa uno scudo protettivo.`,
+        panels: [
+          {
+            label: `Vignetta 1 · Cambio di programma`,
+            caption: `Una proposta improvvisa può scatenare ansia non per capriccio, ma perché l'imprevisto rompe la mappa rassicurante.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-warm-wall)"/>
+                <!-- Friend -->
+                <circle cx="88" cy="92" r="22" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M58 156 C60 124, 116 124, 118 156 Z" fill="var(--comic-shirt-ochre)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <circle cx="81" cy="89" r="2.2" fill="var(--comic-ink)"/>
+                <circle cx="95" cy="89" r="2.2" fill="var(--comic-ink)"/>
+                <path d="M80 99 Q88 106 96 99" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+                <rect x="14" y="14" width="150" height="42" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="89" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="var(--comic-ink)">Proviamo quel posto nuovo</text>
+                <text x="89" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="var(--comic-ink)">stasera al posto del solito?</text>
+
+                <!-- OC character -->
+                <circle cx="264" cy="92" r="23" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M240 92 C240 60, 288 60, 288 92 Z" fill="var(--comic-hair-dark)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <path d="M234 156 C236 124, 292 124, 294 156 Z" fill="var(--comic-shirt-slate)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <circle cx="256" cy="90" r="2.5" fill="var(--comic-ink)"/>
+                <circle cx="272" cy="90" r="2.5" fill="var(--comic-ink)"/>
+                <path d="M256 103 Q264 98 272 103" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+                <rect x="184" y="14" width="160" height="44" rx="14" fill="var(--comic-thought)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="264" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="var(--comic-alert)">Non conosco il menu!</text>
+                <text x="264" y="47" text-anchor="middle" font-size="9.5" fill="var(--comic-ink)">Non l'avevo pianificato…</text>
+              </svg>
+            `
+          },
+          {
+            label: `Vignetta 2 · Come nasce lo scudo OC`,
+            caption: `Biologia + ambiente che premia il controllo creano una strategia che calma l'ansia oggi, ma isola domani.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-panel-bg)"/>
+                <circle cx="106" cy="80" r="46" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" opacity="0.85"/>
+                <circle cx="254" cy="80" r="46" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" opacity="0.85"/>
+                <text x="106" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-primary-container)">5 Fattori</text>
+                <text x="106" y="92" text-anchor="middle" font-size="9.5" fill="var(--on-primary-container)">Temperamentali</text>
+                <text x="254" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-tertiary-container)">Ambiente</text>
+                <text x="254" y="92" text-anchor="middle" font-size="9.5" fill="var(--on-tertiary-container)">"Sii perfetto/a!"</text>
+                <path d="M154 114 L180 140 L206 114" fill="none" stroke="var(--comic-ink)" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="82" y="144" width="196" height="36" rx="10" fill="var(--surface-container)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="180" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--comic-ink)">Scudo di Ipercontrollo (Coping)</text>
+              </svg>
+            `
+          }
+        ],
+        question: `Secondo il modello biosociale RO-DBT, come si sviluppa uno stile di ipercontrollo rigido?`,
+        choices: [
+          {
+            text: `Dipende solo da errori dei genitori o degli insegnanti: i tratti biologici innati non hanno alcun ruolo.`,
+            isCorrect: false,
+            feedback: `In RO-DBT non si cerca un "colpevole"! L'ambiente ha un peso importante, ma incontra sempre una predisposizione biologica innata (i 5 fattori temperamentali). Comprendere questo intreccio toglie la colpa e apre alla possibilità di cambiare.`
+          },
+          {
+            text: `Nasce dall'incontro tra i 5 tratti temperamentali innati, un ambiente che premia controllo e perfezione, e l'uso dell'OC come "scudo" contro l'ansia.`,
+            isCorrect: true,
+            feedback: `Esatto! L'ipercontrollo è stato un modo intelligente per cercare di proteggersi quando ci si sentiva vulnerabili; oggi possiamo imparare modi più gentili e sicuri per stare nel mondo.`
+          },
+          {
+            text: `Chi ha bassa ricerca di novità non potrà mai affrontare un imprevisto o provare qualcosa di nuovo.`,
+            isCorrect: false,
+            feedback: `Preferire ciò che è familiare è naturale, ma non è una gabbia fissa! Con piccoli passi graduali e sentendosi al sicuro, chiunque può allenare la propria flessibilità verso le novità.`
+          }
+        ],
+        questionId: `q7`
+      },
+      {
+        id: 8,
+        shortLabel: `T8`,
+        kicker: `Argomento 3 · Comunicazione Emotiva`,
+        title: `Emotional Leakage: Quando le Emozioni Trapelano`,
+        intro: `Possiamo provare a chiudere a chiave rabbia, paura, tristezza o bisogno di vicinanza sotto una faccia "perfettamente calma". Ma le emozioni trovano sempre una via d'uscita: in RO-DBT questo si chiama Emotional Leakage (trapelamento emotivo).`,
+        panels: [
+          {
+            label: `Vignetta 1 · La diga con le crepe`,
+            caption: `Anche se le parole dicono "Va tutto bene", il corpo lascia trapelare tensione, silenzio rigido o tono tagliente.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-sky)"/>
+                <!-- Pressure jar / mask -->
+                <rect x="78" y="48" width="108" height="122" rx="18" fill="var(--surface-container-low)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <rect x="92" y="34" width="80" height="18" rx="6" fill="var(--surface-container-high)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="132" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">"Va tutto ok!"</text>
+                <!-- Cracks and leaks -->
+                <path d="M186 84 L204 78 L216 88" fill="none" stroke="var(--comic-alert)" stroke-width="2.5"/>
+                <path d="M186 122 L206 126 L220 118" fill="none" stroke="var(--comic-alert)" stroke-width="2.5"/>
+                <path d="M78 106 L58 100 L46 110" fill="none" stroke="var(--comic-alert)" stroke-width="2.5"/>
+                <!-- Labels -->
+                <rect x="218" y="64" width="128" height="28" rx="8" fill="var(--error-container)"/>
+                <text x="282" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-error-container)">Tono freddo / sarcasmo</text>
+                <rect x="218" y="104" width="128" height="28" rx="8" fill="var(--error-container)"/>
+                <text x="282" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-error-container)">Mascella e spalle tese</text>
+                <rect x="14" y="136" width="124" height="28" rx="8" fill="var(--tertiary-container)"/>
+                <text x="76" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-tertiary-container)">Silenzio e chiusura</text>
+              </svg>
+            `
+          },
+          {
+            label: `Vignetta 2 · L'effetto sulle relazioni`,
+            caption: `Gli altri sentono l'incongruenza tra parole e corpo, si sentono poco al sicuro e spesso si allontanano — aumentando la solitudine.`,
+            svg: `
+              <svg viewBox="0 0 360 200" aria-hidden="true">
+                <rect x="0" y="0" width="360" height="200" fill="var(--comic-warm-wall)"/>
+                <circle cx="96" cy="96" r="23" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M66 158 C68 126, 124 126, 126 158 Z" fill="var(--comic-shirt-sage)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <line x1="86" y1="94" x2="94" y2="94" stroke="var(--comic-ink)" stroke-width="2"/>
+                <line x1="100" y1="94" x2="108" y2="94" stroke="var(--comic-ink)" stroke-width="2"/>
+                <line x1="88" y1="107" x2="104" y2="107" stroke="var(--comic-ink)" stroke-width="2"/>
+                <rect x="20" y="16" width="144" height="36" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="92" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="var(--comic-ink)">Non ho proprio niente.</text>
+
+                <!-- Friend stepping away -->
+                <circle cx="268" cy="96" r="22" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <path d="M238 158 C240 126, 296 126, 298 158 Z" fill="var(--comic-shirt-ochre)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+                <circle cx="261" cy="94" r="2" fill="var(--comic-ink)"/>
+                <circle cx="275" cy="94" r="2" fill="var(--comic-ink)"/>
+                <path d="M261 106 Q268 102 275 106" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+                <rect x="184" y="16" width="162" height="44" rx="14" fill="var(--comic-thought)" stroke="var(--comic-ink)" stroke-width="2"/>
+                <text x="265" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--comic-ink)">Sembra arrabbiata con me…</text>
+                <text x="265" y="48" text-anchor="middle" font-size="9.5" fill="var(--comic-ink)">Meglio se mi faccio da parte.</text>
+                <!-- Gap arrow -->
+                <path d="M148 134 L212 134" stroke="var(--comic-alert)" stroke-width="2" stroke-dasharray="4 4"/>
+              </svg>
+            `
+          }
+        ],
+        question: `Che cos'è l'Emotional Leakage e perché è così centrale nella RO-DBT?`,
+        choices: [
+          {
+            text: `È il segnale che quando reprimiamo un'emozione questa trapela lo stesso in segnali rigidi o freddi, allontanando proprio le persone di cui avremmo bisogno.`,
+            isCorrect: true,
+            feedback: `Bravissimo/a! Imparare a segnalare in modo diretto, calmo e sincero come stiamo ("Oggi sono un po' teso/a, non è colpa tua") trasforma i muri in ponti.`
+          },
+          {
+            text: `È quando si racconta a un amico che si è tristi e si chiede un abbraccio.`,
+            isCorrect: false,
+            feedback: `Raccontare con sincerità la propria tristezza e chiedere vicinanza è espressione emotiva aperta e sana, non trapelamento! L'emotional leakage accade quando *cerchiamo di nascondere* ciò che proviamo.`
+          },
+          {
+            text: `È una tecnica efficace per non far mai capire agli altri cosa stiamo provando dentro.`,
+            isCorrect: false,
+            feedback: `Sembra protettivo, ma in realtà gli esseri umani leggono istintivamente i micro-segnali del corpo e del tono di voce: quando nascondiamo tutto, chi ci sta vicino percepisce disagio o freddezza e tende ad allontanarsi.`
+          }
+        ],
+        questionId: `q8`
+      }
+    ];
+
+    let appState = {
+      clinicianPin: `1234`,
+      gasUrl: ``,
+      activeParticipantId: null,
+      participants: {}
+    };
+
+    let uiState = {
+      currentView: `welcome`,
+      currentStageIdx: 0,
+      clinicianUnlocked: false,
+      wrongFeedbackHtml: ``,
+      correctFeedbackHtml: ``,
+      deleteArmedId: null
+    };
+
+    function createEmptyParticipant(name) {
+      return {
+        name: name,
+        currentStageIdx: 0,
+        completedStages: [],
+        completedAll: false,
+        reflections: {},
+        syncStatus: {},
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function getActiveParticipant() {
+      if (!appState.activeParticipantId) return null;
+      return appState.participants[appState.activeParticipantId] || null;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback if host limit or offline occurs
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function switchView(viewName) {
+      uiState.currentView = viewName;
+      const views = [`welcome`, `stage`, `complete`, `clinician`];
+      views.forEach(function (v) {
+        const el = document.getElementById(`view-` + v);
+        if (el) {
+          if (v === viewName) {
+            el.classList.remove(`hidden`);
+          } else {
+            el.classList.add(`hidden`);
+          }
+        }
+      });
+      updateTopbar();
+      refreshIcons();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function updateTopbar() {
+      const p = getActiveParticipant();
+      const badge = document.getElementById(`active-player-badge`);
+      const nameLabel = document.getElementById(`active-player-name-label`);
+      const switchBtn = document.getElementById(`btn-switch-player`);
+
+      if (p && uiState.currentView !== `welcome` && uiState.currentView !== `clinician`) {
+        if (badge) badge.classList.remove(`hidden`);
+        if (nameLabel) nameLabel.textContent = p.name;
+        if (switchBtn) switchBtn.classList.remove(`hidden`);
+      } else {
+        if (badge) badge.classList.add(`hidden`);
+        if (switchBtn) switchBtn.classList.add(`hidden`);
+      }
+    }
+
+    function renderWelcomeView() {
+      const section = document.getElementById(`saved-profiles-section`);
+      const list = document.getElementById(`saved-profiles-list`);
+      const errEl = document.getElementById(`welcome-error`);
+      if (errEl) errEl.classList.add(`hidden`);
+
+      const keys = Object.keys(appState.participants || {});
+      if (!section || !list) return;
+
+      if (keys.length === 0) {
+        section.classList.add(`hidden`);
+        list.innerHTML = ``;
+        return;
+      }
+
+      section.classList.remove(`hidden`);
+      list.innerHTML = keys.map(function (key) {
+        const p = appState.participants[key];
+        const doneCount = Array.isArray(p.completedStages) ? p.completedStages.length : 0;
+        const statusText = p.completedAll ? `Completato (8/8)` : `${doneCount} / 8 tappe`;
+        return `
+          <button type="button" class="profile-tile" data-participant-id="${escapeHtml(key)}" onclick="selectSavedProfile(this.getAttribute('data-participant-id'))">
+            <span>
+              <span class="profile-tile-name">${escapeHtml(p.name)}</span>
+              <span class="profile-tile-meta">${escapeHtml(statusText)}</span>
+            </span>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    function showWelcomeView() {
+      renderWelcomeView();
+      switchView(`welcome`);
+    }
+
+    function handlePlayerInputKey(event) {
+      if (event && event.key === `Enter`) {
+        event.preventDefault();
+        startOrResumePlayer();
+      }
+    }
+
+    async function startOrResumePlayer() {
+      const input = document.getElementById(`player-name-input`);
+      const errEl = document.getElementById(`welcome-error`);
+      if (!input) return;
+
+      const rawName = input.value.trim();
+      if (!rawName) {
+        if (errEl) {
+          errEl.textContent = `Inserisci un nome o un codice identificativo prima di iniziare.`;
+          errEl.classList.remove(`hidden`);
+        }
+        input.focus();
+        return;
+      }
+
+      const id = rawName.toLowerCase();
+      if (!appState.participants[id]) {
+        appState.participants[id] = createEmptyParticipant(rawName);
+      }
+      appState.activeParticipantId = id;
+      input.value = ``;
+      await persistState();
+
+      const p = getActiveParticipant();
+      if (p && p.completedAll) {
+        renderCompleteView();
+        switchView(`complete`);
+      } else {
+        uiState.currentStageIdx = p ? (p.currentStageIdx || 0) : 0;
+        renderStageView();
+        switchView(`stage`);
+      }
+    }
+
+    async function selectSavedProfile(id) {
+      if (!appState.participants[id]) return;
+      appState.activeParticipantId = id;
+      await persistState();
+
+      const p = getActiveParticipant();
+      if (p && p.completedAll) {
+        renderCompleteView();
+        switchView(`complete`);
+      } else {
+        uiState.currentStageIdx = p ? (p.currentStageIdx || 0) : 0;
+        renderStageView();
+        switchView(`stage`);
+      }
+    }
+
+    function renderStageView() {
+      const p = getActiveParticipant();
+      if (!p) {
+        showWelcomeView();
+        return;
+      }
+
+      const idx = Math.max(0, Math.min(STAGES.length - 1, uiState.currentStageIdx));
+      uiState.currentStageIdx = idx;
+      const stage = STAGES[idx];
+
+      // Progress strip
+      const progLabel = document.getElementById(`stage-progress-label`);
+      if (progLabel) progLabel.textContent = `Tappa ${idx + 1} di ${STAGES.length}`;
+
+      const cellsEl = document.getElementById(`stage-cells`);
+      if (cellsEl) {
+        const completed = Array.isArray(p.completedStages) ? p.completedStages : [];
+        cellsEl.innerHTML = STAGES.map(function (st, i) {
+          const isDone = completed.indexOf(st.id) !== -1;
+          const isCurr = i === idx;
+          const canJump = isDone || i <= (p.currentStageIdx || 0);
+          let cls = `stage-cell`;
+          if (isCurr) cls += ` is-current`;
+          else if (isDone) cls += ` is-done`;
+          if (canJump) cls += ` is-clickable`;
+          const disabledAttr = canJump ? `` : `disabled`;
+          return `<button type="button" class="${cls}" ${disabledAttr} onclick="jumpToStage(${i})" title="Tappa ${i + 1}">${st.shortLabel}</button>`;
+        }).join(``);
+      }
+
+      // Header & Intro
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const titleEl = document.getElementById(`stage-title`);
+      const introEl = document.getElementById(`stage-intro`);
+      if (kickerEl) kickerEl.textContent = stage.kicker;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (introEl) introEl.textContent = stage.intro;
+
+      // Comic panels
+      const boardEl = document.getElementById(`comic-board`);
+      if (boardEl) {
+        boardEl.innerHTML = stage.panels.map(function (panel) {
+          return `
+            <figure class="comic-panel" style="margin: 0;">
+              <div class="comic-panel-header">
+                <span class="comic-panel-num">${escapeHtml(panel.label)}</span>
+              </div>
+              <div class="comic-svg-box">${panel.svg}</div>
+              <figcaption class="comic-caption">${escapeHtml(panel.caption)}</figcaption>
+            </figure>
+          `;
+        }).join(``);
+      }
+
+      // Quiz
+      const qEl = document.getElementById(`quiz-question`);
+      if (qEl) qEl.textContent = stage.question;
+
+      const isAlreadyDone = Array.isArray(p.completedStages) && p.completedStages.indexOf(stage.id) !== -1;
+      renderChoices(stage, isAlreadyDone);
+
+      // Reset transient feedback unless already done
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const reflCard = document.getElementById(`reflection-card`);
+      const reflLabel = document.getElementById(`reflection-label`);
+      const reflTextarea = document.getElementById(`reflection-textarea`);
+      const reflStatus = document.getElementById(`reflection-status`);
+      const prevBtn = document.getElementById(`btn-prev-stage`);
+      const nextBtnLabel = document.getElementById(`btn-save-next-label`);
+
+      const qObj = QUESTIONS.find(function (q) { return q.id === stage.questionId; });
+      if (reflLabel && qObj) reflLabel.textContent = qObj.text;
+      if (reflTextarea) reflTextarea.value = (p.reflections && p.reflections[stage.questionId]) ? p.reflections[stage.questionId] : ``;
+      if (reflStatus) reflStatus.classList.add(`hidden`);
+
+      if (prevBtn) {
+        if (idx === 0) prevBtn.classList.add(`hidden`);
+        else prevBtn.classList.remove(`hidden`);
+      }
+
+      if (nextBtnLabel) {
+        nextBtnLabel.textContent = (idx === STAGES.length - 1)
+          ? `Salva riflessione e completa il Livello 2`
+          : `Salva riflessione e prosegui`;
+      }
+
+      if (isAlreadyDone) {
+        const correctChoice = stage.choices.find(function (c) { return c.isCorrect; });
+        if (fbEl && correctChoice) {
+          fbEl.className = `feedback-box is-success`;
+          fbEl.innerHTML = `
+            <p class="feedback-title">Principio RO-DBT acquisito</p>
+            <p class="feedback-text">${escapeHtml(correctChoice.feedback)}</p>
+          `;
+          fbEl.classList.remove(`hidden`);
+        }
+        if (reflCard) reflCard.classList.remove(`hidden`);
+      } else {
+        if (fbEl) fbEl.classList.add(`hidden`);
+        if (reflCard) reflCard.classList.add(`hidden`);
+      }
+
+      refreshIcons();
+    }
+
+    function renderChoices(stage, stageCompleted, triedWrongIndices) {
+      const choicesEl = document.getElementById(`quiz-choices`);
+      if (!choicesEl) return;
+      const letters = [`A`, `B`, `C`];
+      const tried = triedWrongIndices || [];
+
+      choicesEl.innerHTML = stage.choices.map(function (c, i) {
+        let cls = `choice-btn`;
+        if (stageCompleted && c.isCorrect) {
+          cls += ` is-correct-selected`;
+        } else if (tried.indexOf(i) !== -1) {
+          cls += ` is-wrong-tried`;
+        }
+        return `
+          <button type="button" class="${cls}" onclick="handleChoiceSelect(${i})">
+            <span class="choice-letter">${letters[i]}</span>
+            <span>${escapeHtml(c.text)}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    let currentTriedWrong = {};
+
+    async function handleChoiceSelect(choiceIdx) {
+      const p = getActiveParticipant();
+      if (!p) return;
+      const stage = STAGES[uiState.currentStageIdx];
+      const choice = stage.choices[choiceIdx];
+      if (!choice) return;
+
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const reflCard = document.getElementById(`reflection-card`);
+      const key = (appState.activeParticipantId || p.name) + `_` + stage.id;
+      if (!currentTriedWrong[key]) currentTriedWrong[key] = [];
+
+      if (choice.isCorrect) {
+        if (!Array.isArray(p.completedStages)) p.completedStages = [];
+        if (p.completedStages.indexOf(stage.id) === -1) {
+          p.completedStages.push(stage.id);
+        }
+        renderChoices(stage, true, currentTriedWrong[key]);
+        if (fbEl) {
+          fbEl.className = `feedback-box is-success`;
+          fbEl.innerHTML = `
+            <p class="feedback-title">Risposta corretta — Principio RO-DBT sbloccato</p>
+            <p class="feedback-text">${escapeHtml(choice.feedback)}</p>
+          `;
+          fbEl.classList.remove(`hidden`);
+        }
+        if (reflCard) {
+          reflCard.classList.remove(`hidden`);
+          reflCard.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+        }
+        await persistState();
+      } else {
+        if (currentTriedWrong[key].indexOf(choiceIdx) === -1) {
+          currentTriedWrong[key].push(choiceIdx);
+        }
+        renderChoices(stage, false, currentTriedWrong[key]);
+        if (fbEl) {
+          fbEl.className = `feedback-box is-psychoed`;
+          fbEl.innerHTML = `
+            <p class="feedback-title">Approfondimento psicoeducativo — Ragioniamoci insieme</p>
+            <p class="feedback-text">${escapeHtml(choice.feedback)}</p>
+            <p class="feedback-text" style="margin-top: var(--space-sm); font-weight: 700;">
+              Prova ora a selezionare un'altra risposta per proseguire alla riflessione personale.
+            </p>
+          `;
+          fbEl.classList.remove(`hidden`);
+          fbEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+        }
+      }
+      refreshIcons();
+    }
+
+    function jumpToStage(targetIdx) {
+      const p = getActiveParticipant();
+      if (!p) return;
+      if (targetIdx < 0 || targetIdx >= STAGES.length) return;
+      uiState.currentStageIdx = targetIdx;
+      renderStageView();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function goToPreviousStage() {
+      if (uiState.currentStageIdx > 0) {
+        uiState.currentStageIdx -= 1;
+        renderStageView();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      }
+    }
+
+    async function sendToGoogleAppsScript(participantName, questionText, answer) {
+      const targetUrl = (appState.gasUrl || ``).trim();
+      if (!targetUrl) return `local-only`;
+      try {
+        await fetch(targetUrl, {
+          method: `POST`,
+          mode: `no-cors`,
+          headers: { 'Content-Type': `text/plain;charset=utf-8` },
+          body: JSON.stringify({
+            chapter: CHAPTER_NAME,
+            participant: participantName,
+            questionText: questionText,
+            answer: answer
+          })
+        });
+        return `sent`;
+      } catch (err) {
+        return `pending`;
+      }
+    }
+
+    async function saveReflectionAndAdvance() {
+      const p = getActiveParticipant();
+      if (!p) return;
+      const stage = STAGES[uiState.currentStageIdx];
+      const textarea = document.getElementById(`reflection-textarea`);
+      const statusEl = document.getElementById(`reflection-status`);
+      if (!textarea) return;
+
+      const answer = textarea.value.trim();
+      if (!answer) {
+        if (statusEl) {
+          statusEl.className = `feedback-box is-psychoed`;
+          statusEl.innerHTML = `<p class="feedback-text">Scrivi anche solo una o due righe per salvare la tua riflessione prima di procedere.</p>`;
+          statusEl.classList.remove(`hidden`);
+        }
+        textarea.focus();
+        return;
+      }
+
+      if (!p.reflections) p.reflections = {};
+      if (!p.syncStatus) p.syncStatus = {};
+      p.reflections[stage.questionId] = answer;
+      p.updatedAt = new Date().toISOString();
+
+      if (!Array.isArray(p.completedStages)) p.completedStages = [];
+      if (p.completedStages.indexOf(stage.id) === -1) {
+        p.completedStages.push(stage.id);
+      }
+
+      const qObj = QUESTIONS.find(function (q) { return q.id === stage.questionId; });
+      const syncRes = await sendToGoogleAppsScript(p.name, qObj ? qObj.text : stage.title, answer);
+      p.syncStatus[stage.questionId] = syncRes;
+
+      if (uiState.currentStageIdx < STAGES.length - 1) {
+        uiState.currentStageIdx += 1;
+        p.currentStageIdx = Math.max(p.currentStageIdx || 0, uiState.currentStageIdx);
+        await persistState();
+        renderStageView();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      } else {
+        p.completedAll = true;
+        p.currentStageIdx = STAGES.length - 1;
+        await persistState();
+        renderCompleteView();
+        switchView(`complete`);
+      }
+    }
+
+    function renderCompleteView() {
+      const p = getActiveParticipant();
+      if (!p) {
+        showWelcomeView();
+        return;
+      }
+      const finalTextarea = document.getElementById(`final-reflection-textarea`);
+      const finalStatus = document.getElementById(`final-reflection-status`);
+      if (finalTextarea) {
+        finalTextarea.value = (p.reflections && p.reflections.q9) ? p.reflections.q9 : ``;
+      }
+      if (finalStatus) finalStatus.classList.add(`hidden`);
+
+      const listEl = document.getElementById(`complete-summary-list`);
+      if (listEl) {
+        listEl.innerHTML = QUESTIONS.map(function (q) {
+          const ans = (p.reflections && p.reflections[q.id]) ? p.reflections[q.id] : `Non ancora compilata`;
+          return `
+            <div class="qa-item">
+              <p class="qa-question">${escapeHtml(q.text)}</p>
+              <p class="qa-answer">${escapeHtml(ans)}</p>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    async function saveFinalReflection() {
+      const p = getActiveParticipant();
+      if (!p) return;
+      const textarea = document.getElementById(`final-reflection-textarea`);
+      const statusEl = document.getElementById(`final-reflection-status`);
+      if (!textarea) return;
+
+      const ans = textarea.value.trim();
+      if (!ans) {
+        if (statusEl) {
+          statusEl.className = `feedback-box is-psychoed`;
+          statusEl.innerHTML = `<p class="feedback-text">Scrivi un breve pensiero finale prima di salvare.</p>`;
+          statusEl.classList.remove(`hidden`);
+        }
+        return;
+      }
+
+      if (!p.reflections) p.reflections = {};
+      if (!p.syncStatus) p.syncStatus = {};
+      p.reflections.q9 = ans;
+      p.updatedAt = new Date().toISOString();
+
+      const q9 = QUESTIONS.find(function (q) { return q.id === `q9`; });
+      const syncRes = await sendToGoogleAppsScript(p.name, q9 ? q9.text : `Sintesi finale`, ans);
+      p.syncStatus.q9 = syncRes;
+      await persistState();
+      renderCompleteView();
+
+      if (statusEl) {
+        statusEl.className = `feedback-box is-success`;
+        statusEl.innerHTML = `<p class="feedback-text">Sintesi finale salvata con successo!</p>`;
+        statusEl.classList.remove(`hidden`);
+      }
+    }
+
+    function reviewStagesFromComplete() {
+      uiState.currentStageIdx = 0;
+      renderStageView();
+      switchView(`stage`);
+    }
+
+    /* ---------------- CLINICIAN AREA ---------------- */
+
+    function openClinicianView() {
+      const errEl = document.getElementById(`clinician-pin-error`);
+      if (errEl) errEl.classList.add(`hidden`);
+      const pinInput = document.getElementById(`clinician-pin-input`);
+      if (pinInput) pinInput.value = ``;
+      renderClinicianGateState();
+      switchView(`clinician`);
+    }
+
+    function exitClinicianView() {
+      const p = getActiveParticipant();
+      if (p) {
+        if (p.completedAll) {
+          renderCompleteView();
+          switchView(`complete`);
+        } else {
+          renderStageView();
+          switchView(`stage`);
+        }
+      } else {
+        showWelcomeView();
+      }
+    }
+
+    function handlePinInputKey(event) {
+      if (event && event.key === `Enter`) {
+        event.preventDefault();
+        verifyClinicianPin();
+      }
+    }
+
+    function verifyClinicianPin() {
+      const input = document.getElementById(`clinician-pin-input`);
+      const errEl = document.getElementById(`clinician-pin-error`);
+      if (!input) return;
+
+      const entered = input.value.trim();
+      const expected = appState.clinicianPin || `1234`;
+      if (entered === expected) {
+        uiState.clinicianUnlocked = true;
+        input.value = ``;
+        if (errEl) errEl.classList.add(`hidden`);
+        renderClinicianGateState();
+        renderClinicianDashboard();
+      } else {
+        if (errEl) {
+          errEl.textContent = `PIN non corretto. Verifica il codice e riprova.`;
+          errEl.classList.remove(`hidden`);
+        }
+      }
+    }
+
+    function lockClinicianArea() {
+      uiState.clinicianUnlocked = false;
+      renderClinicianGateState();
+    }
+
+    function renderClinicianGateState() {
+      const gate = document.getElementById(`clinician-pin-gate`);
+      const dash = document.getElementById(`clinician-dashboard`);
+      if (!gate || !dash) return;
+      if (uiState.clinicianUnlocked) {
+        gate.classList.add(`hidden`);
+        dash.classList.remove(`hidden`);
+      } else {
+        gate.classList.remove(`hidden`);
+        dash.classList.add(`hidden`);
+      }
+    }
+
+    function renderClinicianDashboard() {
+      const keys = Object.keys(appState.participants || {});
+      const statPart = document.getElementById(`stat-participants`);
+      const statComp = document.getElementById(`stat-completed`);
+      const statRefl = document.getElementById(`stat-reflections`);
+      const gasInput = document.getElementById(`gas-url-input`);
+
+      let completedCount = 0;
+      let reflectionsCount = 0;
+      keys.forEach(function (k) {
+        const p = appState.participants[k];
+        if (p.completedAll) completedCount += 1;
+        if (p.reflections) {
+          Object.keys(p.reflections).forEach(function (qid) {
+            if ((p.reflections[qid] || ``).trim()) reflectionsCount += 1;
+          });
+        }
+      });
+
+      if (statPart) statPart.textContent = String(keys.length);
+      if (statComp) statComp.textContent = String(completedCount);
+      if (statRefl) statRefl.textContent = String(reflectionsCount);
+      if (gasInput) gasInput.value = appState.gasUrl || ``;
+
+      renderClinicianMatrix(keys);
+      renderClinicianParticipantCards(keys);
+      refreshIcons();
+    }
+
+    function renderClinicianMatrix(keys) {
+      const container = document.getElementById(`clinician-matrix-container`);
+      if (!container) return;
+
+      if (keys.length === 0) {
+        container.innerHTML = `<p style="padding: var(--space-md); margin: 0;" class="muted-note">Nessun partecipante registrato finora. Quando un paziente inserisce il proprio profilo e salva le riflessioni, la tabella comparativa apparirà qui.</p>`;
+        return;
+      }
+
+      const headerCols = keys.map(function (k) {
+        return `<th>${escapeHtml(appState.participants[k].name)}</th>`;
+      }).join(``);
+
+      const rowsHtml = QUESTIONS.map(function (q) {
+        const cells = keys.map(function (k) {
+          const p = appState.participants[k];
+          const val = (p.reflections && p.reflections[q.id]) ? p.reflections[q.id] : `—`;
+          return `<td>${escapeHtml(val)}</td>`;
+        }).join(``);
+        return `
+          <tr>
+            <th>${escapeHtml(q.text)}</th>
+            ${cells}
+          </tr>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Domanda / Riflessione</th>
+              ${headerCols}
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderClinicianParticipantCards(keys) {
+      const list = document.getElementById(`clinician-participants-list`);
+      if (!list) return;
+
+      if (keys.length === 0) {
+        list.innerHTML = `<p class="muted-note">Nessun profilo salvato.</p>`;
+        return;
+      }
+
+      list.innerHTML = keys.map(function (k) {
+        const p = appState.participants[k];
+        const doneStages = Array.isArray(p.completedStages) ? p.completedStages.length : 0;
+        const armed = uiState.deleteArmedId === k;
+        const delLabel = armed ? `Conferma eliminazione` : `Elimina profilo`;
+
+        const qaHtml = QUESTIONS.map(function (q) {
+          const ans = (p.reflections && p.reflections[q.id]) ? p.reflections[q.id] : ``;
+          if (!ans) return ``;
+          const sync = (p.syncStatus && p.syncStatus[q.id]) ? p.syncStatus[q.id] : `local-only`;
+          const syncBadge = sync === `sent`
+            ? `<span class="status-tag is-ok">Inviato online</span>`
+            : `<span class="status-tag is-warn">Solo locale</span>`;
+          return `
+            <div class="qa-item">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); margin-bottom: var(--space-xs);">
+                <p class="qa-question" style="margin: 0;">${escapeHtml(q.text)}</p>
+                ${syncBadge}
+              </div>
+              <p class="qa-answer">${escapeHtml(ans)}</p>
+            </div>
+          `;
+        }).join(``);
+
+        return `
+          <article class="participant-admin-card">
+            <div class="participant-admin-header">
+              <div>
+                <h4 class="card-title">${escapeHtml(p.name)}</h4>
+                <span class="muted-note">Avanzamento: ${doneStages}/8 tappe · ${p.completedAll ? `Livello completato` : `In corso`}</span>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" data-participant-id="${escapeHtml(k)}" onclick="deleteParticipant(this.getAttribute('data-participant-id'))">
+                <i data-lucide="trash-2" aria-hidden="true"></i>
+                <span>${delLabel}</span>
+              </button>
+            </div>
+            ${qaHtml || `<p class="muted-note">Nessuna riflessione scritta finora da questo partecipante.</p>`}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    async function deleteParticipant(id) {
+      if (uiState.deleteArmedId !== id) {
+        uiState.deleteArmedId = id;
+        renderClinicianDashboard();
+        return;
+      }
+      uiState.deleteArmedId = null;
+      delete appState.participants[id];
+      if (appState.activeParticipantId === id) {
+        appState.activeParticipantId = null;
+      }
+      await persistState();
+      renderClinicianDashboard();
+    }
+
+    async function saveGasUrl() {
+      const input = document.getElementById(`gas-url-input`);
+      const status = document.getElementById(`gas-sync-status`);
+      if (!input) return;
+      appState.gasUrl = input.value.trim();
+      await persistState();
+      if (status) {
+        status.className = `feedback-box is-success`;
+        status.innerHTML = `<p class="feedback-text">URL Google Apps Script salvato.</p>`;
+        status.classList.remove(`hidden`);
+      }
+    }
+
+    async function syncAllResponsesToGas() {
+      const targetUrl = (appState.gasUrl || ``).trim();
+      const status = document.getElementById(`gas-sync-status`);
+      if (!targetUrl) {
+        if (status) {
+          status.className = `feedback-box is-error`;
+          status.innerHTML = `<p class="feedback-text">Configura e salva prima un URL valido di Google Apps Script.</p>`;
+          status.classList.remove(`hidden`);
+        }
+        return;
+      }
+
+      const keys = Object.keys(appState.participants || {});
+      let sentCount = 0;
+      for (let i = 0; i < keys.length; i += 1) {
+        const p = appState.participants[keys[i]];
+        if (!p.reflections) continue;
+        if (!p.syncStatus) p.syncStatus = {};
+        for (let j = 0; j < QUESTIONS.length; j += 1) {
+          const q = QUESTIONS[j];
+          const ans = (p.reflections[q.id] || ``).trim();
+          if (ans) {
+            const res = await sendToGoogleAppsScript(p.name, q.text, ans);
+            p.syncStatus[q.id] = res;
+            if (res === `sent`) sentCount += 1;
+          }
+        }
+      }
+
+      await persistState();
+      renderClinicianDashboard();
+
+      if (status) {
+        status.className = `feedback-box is-success`;
+        status.innerHTML = `<p class="feedback-text">Invio completato per ${sentCount} risposte (payload JSON inviato al Web App configurato).</p>`;
+        status.classList.remove(`hidden`);
+      }
+    }
+
+    async function updateClinicianPin() {
+      const input = document.getElementById(`new-pin-input`);
+      const status = document.getElementById(`pin-update-status`);
+      if (!input) return;
+      const val = input.value.trim();
+      if (val.length < 4) {
+        if (status) {
+          status.textContent = `Inserisci almeno 4 caratteri.`;
+          status.classList.remove(`hidden`);
+        }
+        return;
+      }
+      appState.clinicianPin = val;
+      input.value = ``;
+      await persistState();
+      if (status) {
+        status.textContent = `PIN aggiornato!`;
+        status.classList.remove(`hidden`);
+      }
+    }
+
+    /* ---------------- PURE-JS XLSX BUILDER (FOGLIO "Capitolo 2") ---------------- */
+
+    function xmlEscape(str) {
+      const cleaned = String(str || ``).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ``);
+      return cleaned
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&apos;`);
+    }
+
+    function colIndexToLetter(index) {
+      let n = index + 1;
+      let col = ``;
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        col = String.fromCharCode(65 + rem) + col;
+        n = Math.floor((n - 1) / 26);
+      }
+      return col;
+    }
+
+    function crc32Bytes(bytes) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i += 1) {
+        crc ^= bytes[i];
+        for (let b = 0; b < 8; b += 1) {
+          const mask = -(crc & 1);
+          crc = (crc >>> 1) ^ (0xEDB88320 & mask);
+        }
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipStore(files) {
+      const encoder = new TextEncoder();
+      const localChunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      for (let i = 0; i < files.length; i += 1) {
+        const nameBytes = encoder.encode(files[i].name);
+        const dataBytes = encoder.encode(files[i].content);
+        const crc = crc32Bytes(dataBytes);
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+        lv.setUint16(8, 0, true); // STORE (uncompressed)
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localChunks.push(localHeader);
+        localChunks.push(dataBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralChunks.push(centralHeader);
+        offset += localHeader.length + dataBytes.length;
+      }
+
+      let centralSize = 0;
+      centralChunks.forEach(function (c) { centralSize += c.length; });
+
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const totalLen = offset + centralSize + eocd.length;
+      const out = new Uint8Array(totalLen);
+      let pos = 0;
+      localChunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+      centralChunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+      out.set(eocd, pos);
+      return out;
+    }
+
+    function buildChapter2XlsxBytes() {
+      const keys = Object.keys(appState.participants || {});
+      const headers = [`Domanda / Riflessione (Capitolo 2)`].concat(keys.map(function (k) {
+        return appState.participants[k].name;
+      }));
+
+      const colsXml = headers.map(function (_, idx) {
+        const width = idx === 0 ? 52 : 34;
+        return `<col min="${idx + 1}" max="${idx + 1}" width="${width}" customWidth="1"/>`;
+      }).join(``);
+
+      // Header row (row 1)
+      let rowsXml = `<row r="1">` + headers.map(function (h, colIdx) {
+        const ref = colIndexToLetter(colIdx) + `1`;
+        return `<c r="${ref}" t="inlineStr" s="1"><is><t xml:space="preserve">${xmlEscape(h)}</t></is></c>`;
+      }).join(``) + `</row>`;
+
+      // Question rows (rows 2..N)
+      QUESTIONS.forEach(function (q, qIdx) {
+        const rowNum = qIdx + 2;
+        const cells = [`<c r="A${rowNum}" t="inlineStr" s="2"><is><t xml:space="preserve">${xmlEscape(q.text)}</t></is></c>`];
+        keys.forEach(function (k, pIdx) {
+          const p = appState.participants[k];
+          const val = (p.reflections && p.reflections[q.id]) ? p.reflections[q.id] : ``;
+          const ref = colIndexToLetter(pIdx + 1) + String(rowNum);
+          cells.push(`<c r="${ref}" t="inlineStr" s="0"><is><t xml:space="preserve">${xmlEscape(val)}</t></is></c>`);
+        });
+        rowsXml += `<row r="${rowNum}">${cells.join(``)}</row>`;
+      });
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="${xmlEscape(CHAPTER_NAME)}" sheetId="1" r:id="rId1"/>
+  </sheets>
+</workbook>`;
+
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF1F4D30"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="3">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFD8EFE0"/></patternFill></fill>
+  </fills>
+  <borders count="1">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+  </borders>
+  <cellStyleXfs count="1">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+  </cellStyleXfs>
+  <cellXfs count="3">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <cols>${colsXml}</cols>
+  <sheetData>${rowsXml}</sheetData>
+</worksheet>`;
+
+      return buildZipStore([
+        { name: `[Content_Types].xml`, content: contentTypesXml },
+        { name: `_rels/.rels`, content: rootRelsXml },
+        { name: `xl/workbook.xml`, content: workbookXml },
+        { name: `xl/_rels/workbook.xml.rels`, content: workbookRelsXml },
+        { name: `xl/styles.xml`, content: stylesXml },
+        { name: `xl/worksheets/sheet1.xml`, content: sheetXml }
+      ]);
+    }
+
+    function exportExcelXlsx() {
+      const status = document.getElementById(`export-status`);
+      try {
+        const bytes = buildChapter2XlsxBytes();
+        const blob = new Blob([bytes], {
+          type: `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `RO-DBT_Capitolo_2_Riflessioni.xlsx`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+
+        if (status) {
+          status.className = `feedback-box is-success`;
+          status.innerHTML = `<p class="feedback-text">File Excel (.xlsx) con foglio "Capitolo 2" generato e scaricato.</p>`;
+          status.classList.remove(`hidden`);
+        }
+      } catch (err) {
+        if (status) {
+          status.className = `feedback-box is-error`;
+          status.innerHTML = `<p class="feedback-text">Download diretto bloccato dal visualizzatore: prova "Esporta CSV (UTF-8)".</p>`;
+          status.classList.remove(`hidden`);
+        }
+      }
+    }
+
+    function csvCell(val) {
+      const s = String(val || ``).replace(/"/g, `""`);
+      return `"${s}"`;
+    }
+
+    function exportCsvFallback() {
+      const keys = Object.keys(appState.participants || {});
+      const headerRow = [csvCell(`Domanda / Riflessione (Capitolo 2)`)].concat(keys.map(function (k) {
+        return csvCell(appState.participants[k].name);
+      })).join(`,`);
+
+      const dataRows = QUESTIONS.map(function (q) {
+        const cells = [csvCell(q.text)].concat(keys.map(function (k) {
+          const p = appState.participants[k];
+          const val = (p.reflections && p.reflections[q.id]) ? p.reflections[q.id] : ``;
+          return csvCell(val);
+        }));
+        return cells.join(`,`);
+      });
+
+      const csvContent = `\uFEFF` + [headerRow].concat(dataRows).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `RO-DBT_Capitolo_2_Riflessioni.csv`
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `RO-DBT_Capitolo_2_Riflessioni.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      }
+
+      const status = document.getElementById(`export-status`);
+      if (status) {
+        status.className = `feedback-box is-success`;
+        status.innerHTML = `<p class="feedback-text">File CSV (UTF-8) generato con successo.</p>`;
+        status.classList.remove(`hidden`);
+      }
+    }
+
+    /* ---------------- INITIALIZATION ---------------- */
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (!appState.participants) appState.participants = {};
+            if (!appState.clinicianPin) appState.clinicianPin = `1234`;
+          }
+        } catch (err) {
+          // Keep default empty state
+        }
+      }
+
+      renderWelcomeView();
+      switchView(`welcome`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

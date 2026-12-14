@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>RO-DBT Livello 10 — Coinvolgimento Sociale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy :root tokens */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 2. Shared semantic, illustration & foundation tokens */
+      --positive: #2d6a4f;
+      --warning: #8f5822;
+      --focus: #366948;
+      --error-container: #f9e2e1;
+      --on-error-container: #7a1c1a;
+
+      /* Comic SVG palette harmonized with Canopy earth strata */
+      --comic-paper: #fcf9f3;
+      --comic-panel-bg: #f4eee4;
+      --comic-panel-alt: #eaf0eb;
+      --comic-panel-warm: #f7ead7;
+      --comic-ink: #2a302b;
+      --comic-muted: #5c635c;
+      --comic-skin-a: #f0ccb0;
+      --comic-skin-b: #d9a787;
+      --comic-hair-a: #3b2f2a;
+      --comic-hair-b: #6e472b;
+      --comic-cloth-green: #366948;
+      --comic-cloth-ochre: #b87333;
+      --comic-cloth-slate: #4b6b78;
+      --comic-cloth-clay: #a85438;
+      --comic-bubble: #ffffff;
+
+      /* Type scale (Focused Tool + mobile readability) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.15;
+    }
+    .display-title {
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .subhead-title {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .prose-measure {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Header & top actions */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .header-brand {
+      flex: 1 1 320px;
+    }
+    .header-subtitle {
+      margin-top: var(--space-xs);
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      font-size: var(--body-size);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons & links */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-ochre:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-danger {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Canopy Almanac Step Strip */
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .strip-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .player-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+      box-shadow: var(--shadow-soft);
+    }
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+    .season-cell:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h2,
+    .card.is-leaf-highlight h3 {
+      color: var(--on-primary-container);
+    }
+    .card.is-ochre-callout {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .card.is-ochre-callout h3 {
+      color: var(--on-tertiary-container);
+    }
+
+    /* Form Controls — always-visible labels above inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+    .field-label {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .input-control,
+    .textarea-control,
+    .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      transition: box-shadow var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .textarea-control {
+      min-height: 108px;
+      resize: vertical;
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .input-control:focus,
+    .textarea-control:focus,
+    .select-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-glow);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .input-row .field-group {
+      flex: 1 1 240px;
+    }
+
+    /* Screens visibility */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .screen.is-active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Player cards grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .player-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .player-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .player-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .tag.is-done {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Comic Stage Layout */
+    .stage-container {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .comic-frame {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .comic-svg-wrap {
+      width: 100%;
+      background-color: var(--comic-paper);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      overflow: hidden;
+    }
+    .comic-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .comic-caption {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0;
+      padding: var(--space-sm) var(--space-xs) 0;
+    }
+
+    /* Multiple choice cards */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .choice-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .choice-btn.is-tried-wrong {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .choice-btn.is-tried-wrong .choice-letter {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .choice-btn.is-chosen-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .choice-btn.is-chosen-correct .choice-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Psychoeducation Insight & Reflection panels */
+    .feedback-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel.is-visible {
+      display: flex;
+    }
+    .reflection-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .reflection-panel.is-visible {
+      display: flex;
+    }
+
+    /* Quick-check chips for reflection */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .chip-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .chip-btn.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Inline status banner */
+    .status-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+    .status-msg.is-visible {
+      display: block;
+    }
+    .status-msg.is-info {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-msg.is-warn {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .status-msg.is-error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* ROCKs ON cheat-sheet grid */
+    .rocks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .rocks-tile {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .rocks-letter {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Clinician Area & Matrix Table */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .kpi-caption {
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    .matrix-table th,
+    .matrix-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      min-width: 180px;
+    }
+    .matrix-table th:first-child,
+    .matrix-table td:first-child {
+      min-width: 240px;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .matrix-table thead th {
+      background-color: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+    }
+
+    .code-snippet {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--on-surface);
+    }
+
+    .stage-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+
+    .app-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    @container (max-width: 480px) {
+      .comic-frame {
+        padding: var(--space-sm);
+      }
+      .card, .reflection-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .header-actions {
+        width: 100%;
+      }
+      .header-actions .btn {
+        flex: 1 1 auto;
+      }
+      .season-strip {
+        padding: var(--space-sm);
+      }
+      .season-cell {
+        min-width: 34px;
+        min-height: 36px;
+      }
+      .btn {
+        width: 100%;
+      }
+      .stage-nav-row .btn,
+      .header-actions .btn,
+      .chip-btn {
+        width: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-brand">
+        <p class="kicker">Percorso RO-DBT · Disturbi Alimentari</p>
+        <h1 class="display-title">Livello 10: Coinvolgimento Sociale</h1>
+        <p class="header-subtitle">Esplora ghosting, menzogne protettive, comunicazione indiretta, richieste mascherate (Pushback e Don't Hurt Me) e la strategia Flexible Mind ROCKs ON.</p>
+      </div>
+      <nav class="header-actions" aria-label="Azioni principali">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-switch-player" onclick="openWelcomeScreen()">
+          Cambia giocatore
+        </button>
+        <button type="button" class="btn btn-ochre btn-sm" id="btn-open-clinician" onclick="openClinicianScreen()">
+          Area Clinico
+        </button>
+        <a href="index.html" class="btn btn-secondary btn-sm" id="btn-main-menu">
+          Menu principale
+        </a>
+      </nav>
+    </header>
+
+    <!-- ALMANAC STEP STRIP -->
+    <section class="season-strip" id="progress-strip" aria-label="Avanzamento tappe del Livello 10">
+      <div class="strip-meta">
+        <span class="mono-label">Percorso · 7 tappe</span>
+        <span class="player-badge" id="active-player-badge">Nessun giocatore attivo</span>
+      </div>
+      <div class="season-cells" id="stage-cells"></div>
+    </section>
+
+    <!-- SCREEN 1: WELCOME / MULTI-PLAYER SELECTOR -->
+    <main>
+      <section class="screen is-active" id="screen-welcome" aria-labelledby="welcome-heading">
+        <div class="card is-leaf-highlight">
+          <p class="kicker">Capitolo 10 · Connessione e Apertura</p>
+          <h2 class="section-title" id="welcome-heading">Costruire legami autentici senza maschere</h2>
+          <p class="prose-measure" style="margin-top: var(--space-sm); color: var(--on-primary-container);">
+            Quando l'ipercontrollo o l'ansia legata al cibo e al giudizio crescono, è naturale proteggersi sparendo, dicendo mezze verità o mandando richieste nascoste. In questo livello allenerai la sicurezza sociale attraverso 7 scene a fumetti e brevi riflessioni personali.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="subhead-title" style="margin-bottom: var(--space-sm);">Inserisci nome o codice partecipante</h3>
+          <p class="field-hint" style="margin-bottom: var(--space-md);">
+            Puoi usare questo dispositivo a turno con altri partecipanti: inserisci il tuo nome o codice personale per iniziare o riprendere dal punto in cui ti eri fermato.
+          </p>
+          <div class="input-row">
+            <div class="field-group">
+              <label class="field-label" for="player-name-input">Nome o Codice Partecipante</label>
+              <input type="text" id="player-name-input" class="input-control" maxlength="40" autocomplete="off" placeholder="Es. Sara_04 oppure P012">
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-start-player" onclick="startOrResumePlayer()">
+              Inizia o riprendi
+            </button>
+          </div>
+          <div class="status-msg is-warn" id="welcome-status" role="status" style="margin-top: var(--space-sm);"></div>
+        </div>
+
+        <div class="card" id="saved-players-container">
+          <h3 class="subhead-title" style="margin-bottom: var(--space-xs);">Partecipanti salvati su questo dispositivo</h3>
+          <p class="field-hint" style="margin-bottom: var(--space-md);" id="saved-players-hint">
+            Seleziona il tuo profilo per riprendere subito il percorso.
+          </p>
+          <div class="card-grid" id="saved-players-grid"></div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: STAGE VIEW (COMIC + 3 CHOICES + PSYCHOED + REFLECTION) -->
+      <section class="screen" id="screen-stage" aria-labelledby="stage-title">
+        <div class="stage-container">
+          <div class="comic-frame">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+              <div>
+                <p class="kicker" id="stage-kicker">Tappa 1 di 7</p>
+                <h2 class="section-title" id="stage-title">Titolo tappa</h2>
+              </div>
+              <span class="tag" id="stage-status-tag">In corso</span>
+            </div>
+
+            <div class="comic-svg-wrap" id="comic-svg-container"></div>
+            <p class="comic-caption" id="stage-scenario-text"></p>
+          </div>
+
+          <!-- Optional ROCKs ON reference card on stage 6 -->
+          <div class="card" id="rocks-on-guide" style="display: none;">
+            <p class="kicker">Mappa rapida · Strategia</p>
+            <h3 class="subhead-title" style="margin-bottom: var(--space-sm);">Flexible Mind ROCKs ON</h3>
+            <div class="rocks-grid">
+              <div class="rocks-tile"><span class="rocks-letter">R</span> — <strong>Riconosci</strong> la richiesta mascherata o l'impulso a chiuderti.</div>
+              <div class="rocks-tile"><span class="rocks-letter">O</span> — <strong>Open (Apriti)</strong> al punto di vista altrui attivando la sicurezza sociale.</div>
+              <div class="rocks-tile"><span class="rocks-letter">C</span> — <strong>Cerca</strong> un nucleo di verità con curiosità (Self-Enquiry).</div>
+              <div class="rocks-tile"><span class="rocks-letter">K</span> — <strong>Kindness (Gentilezza)</strong>: resta fedele ai tuoi valori e al legame.</div>
+              <div class="rocks-tile"><span class="rocks-letter">s</span> — <strong>Segnali aperti</strong>: rilassa volto, spalle e respiro prima di parlare.</div>
+              <div class="rocks-tile"><span class="rocks-letter">O</span> — <strong>Own (Riconosci la tua parte)</strong> ed esprimi bisogni senza accusare.</div>
+              <div class="rocks-tile"><span class="rocks-letter">N</span> — <strong>Negozia</strong> con flessibilità, accettando che l'esito non sia sotto controllo totale.</div>
+            </div>
+          </div>
+
+          <!-- 3 Multiple choices -->
+          <div id="choices-section">
+            <p class="field-label" style="margin-bottom: var(--space-sm);" id="choices-prompt">Come scegli di rispondere in questa situazione?</p>
+            <div class="choices-list" id="choices-list"></div>
+          </div>
+
+          <!-- Psychoeducational Insight for WRONG choices -->
+          <div class="feedback-panel card is-ochre-callout" id="wrong-insight-panel" role="region" aria-live="polite">
+            <div>
+              <p class="kicker" style="color: var(--on-tertiary-container);">Approfondimento psicoeducativo</p>
+              <h3 class="subhead-title" id="wrong-insight-title">Osserviamo cosa succede nel legame</h3>
+            </div>
+            <p id="wrong-insight-body" style="margin: 0;"></p>
+            <p id="wrong-insight-hint" style="margin: 0; font-weight: 700;"></p>
+            <div>
+              <button type="button" class="btn btn-primary" id="btn-retry-choice" onclick="retryStageChoice()">
+                Torna alla scelta iniziale
+              </button>
+            </div>
+          </div>
+
+          <!-- Correct choice reinforcement -->
+          <div class="feedback-panel card is-leaf-highlight" id="correct-insight-panel" role="region" aria-live="polite">
+            <div>
+              <p class="kicker" style="color: var(--on-primary-container);">Scelta efficace · Sicurezza sociale attivata</p>
+              <h3 class="subhead-title" id="correct-insight-title">Connessione aperta</h3>
+            </div>
+            <p id="correct-insight-body" style="margin: 0;"></p>
+          </div>
+
+          <!-- Personal reflection form -->
+          <div class="reflection-panel" id="reflection-panel">
+            <div>
+              <p class="kicker">Riflessione personale · Self-Enquiry</p>
+              <h3 class="subhead-title" id="reflection-heading">Porta la skill nella tua esperienza</h3>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="reflection-scale-label">Quanto ti rivedi in questa dinamica?</span>
+              <div class="chip-row" id="reflection-chips" role="group" aria-labelledby="reflection-scale-label"></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="reflection-textarea" id="reflection-question-label">Domanda di riflessione</label>
+              <textarea id="reflection-textarea" class="textarea-control" placeholder="Scrivi qui i tuoi pensieri in modo sincero e senza giudizio..."></textarea>
+            </div>
+
+            <div class="status-msg" id="stage-save-status" role="status"></div>
+
+            <div class="stage-nav-row">
+              <button type="button" class="btn btn-secondary" id="btn-prev-stage" onclick="goToPreviousStage()">
+                Tappa precedente
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-save-advance" onclick="saveReflectionAndAdvance()">
+                Salva riflessione e prosegui
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: COMPLETION SUMMARY -->
+      <section class="screen" id="screen-complete" aria-labelledby="complete-heading">
+        <div class="card is-leaf-highlight">
+          <p class="kicker" style="color: var(--on-primary-container);">Livello 10 completato</p>
+          <h2 class="section-title" id="complete-heading">Ottimo lavoro sul Coinvolgimento Sociale</h2>
+          <p class="prose-measure" style="margin-top: var(--space-sm); color: var(--on-primary-container);" id="complete-summary-text">
+            Hai attraversato tutte le 7 tappe del Capitolo 10, allenandoti a riconoscere silenzi protettivi, mezze verità, segnali indiretti e richieste mascherate con mente flessibile.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="subhead-title" style="margin-bottom: var(--space-sm);">Le tue riflessioni nel Capitolo 10</h3>
+          <div id="complete-reflections-list" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+        </div>
+
+        <div class="stage-nav-row">
+          <button type="button" class="btn btn-secondary" onclick="reviewFromStage(0)">
+            Rivedi le tappe
+          </button>
+          <button type="button" class="btn btn-primary" onclick="openWelcomeScreen()">
+            Passa a un altro giocatore
+          </button>
+          <a href="index.html" class="btn btn-secondary">
+            Torna al menu principale
+          </a>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: CLINICIAN AREA -->
+      <section class="screen" id="screen-clinician" aria-labelledby="clinician-heading">
+        <div class="card" id="clinician-pin-gate">
+          <p class="kicker">Accesso riservato</p>
+          <h2 class="section-title" id="clinician-heading">Area Clinico — Capitolo 10</h2>
+          <p class="field-hint" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">
+            Inserisci il PIN per visualizzare le risposte dei partecipanti, esportare il foglio Excel (.xlsx) e gestire l'invio automatico a Google Sheets (PIN predefinito: 1234).
+          </p>
+          <div class="input-row">
+            <div class="field-group">
+              <label class="field-label" for="clinician-pin-input">PIN Clinico</label>
+              <input type="password" id="clinician-pin-input" class="input-control" inputmode="numeric" maxlength="12" placeholder="Inserisci PIN">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="unlockClinicianArea()">
+              Sblocca Area Clinico
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="closeClinicianScreen()">
+              Torna al gioco
+            </button>
+          </div>
+          <div class="status-msg is-error" id="pin-error-msg" role="status" style="margin-top: var(--space-sm);"></div>
+        </div>
+
+        <div id="clinician-dashboard" style="display: none; flex-direction: column; gap: var(--space-lg);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <div>
+              <p class="kicker">Monitoraggio ed Esportazione</p>
+              <h2 class="section-title">Area Clinico — Capitolo 10</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeClinicianScreen()">
+              Chiudi Area Clinico
+            </button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="mono-label">Partecipanti registrati</span>
+              <div class="kpi-value" id="kpi-players">0</div>
+              <p class="kpi-caption">Colonne nel foglio Excel</p>
+            </div>
+            <div class="kpi-card">
+              <span class="mono-label">Percorsi completati</span>
+              <div class="kpi-value" id="kpi-completed">0</div>
+              <p class="kpi-caption">Tutte le 7 tappe concluse</p>
+            </div>
+            <div class="kpi-card">
+              <span class="mono-label">Riflessioni salvate</span>
+              <div class="kpi-value" id="kpi-reflections">0</div>
+              <p class="kpi-caption">Risposte personali raccolte</p>
+            </div>
+          </div>
+
+          <!-- Export Excel & CSV -->
+          <div class="card">
+            <p class="kicker">Esportazione locale</p>
+            <h3 class="subhead-title">Esporta foglio Excel (.xlsx) — Capitolo 10</h3>
+            <p class="field-hint" style="margin: var(--space-xs) 0 var(--space-md);">
+              Genera un file Excel con un unico foglio denominato <strong>Capitolo 10</strong>, con i <strong>nomi dei partecipanti sulle colonne (ascissa)</strong> e le <strong>domande sulle righe (ordinata)</strong>.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" id="btn-export-xlsx" onclick="exportExcelXlsx()">
+                Esporta Excel (.xlsx)
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-export-csv" onclick="exportCsvFallback()">
+                Esporta CSV (compatibile Excel)
+              </button>
+            </div>
+            <div class="status-msg" id="export-status-msg" role="status" style="margin-top: var(--space-sm);"></div>
+          </div>
+
+          <!-- Google Sheets Apps Script Config -->
+          <div class="card">
+            <p class="kicker">Sincronizzazione online</p>
+            <h3 class="subhead-title">Google Sheets tramite Google Apps Script</h3>
+            <p class="field-hint" style="margin: var(--space-xs) 0 var(--space-md);">
+              Configura l'endpoint Web App del tuo script Google Apps Script per inviare automaticamente la matrice del Capitolo 10 (partecipanti sulle colonne, domande sulle righe) ogni volta che un paziente salva una tappa.
+            </p>
+
+            <div class="field-group" style="margin-bottom: var(--space-md);">
+              <label class="field-label" for="gas-url-input">URL Web App Google Apps Script</label>
+              <input type="url" id="gas-url-input" class="input-control" placeholder="Incolla qui l'URL .../macros/s/.../exec">
+            </div>
+
+            <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+              <input type="checkbox" id="gas-auto-checkbox" style="width: 22px; height: 22px; accent-color: var(--primary);">
+              <label class="field-label" for="gas-auto-checkbox" style="cursor: pointer;">
+                Attiva invio automatico online al completamento di ogni tappa
+              </label>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" onclick="saveGasSettings()">
+                Salva configurazione
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-sync-sheets" onclick="syncAllToGoogleSheets()">
+                Invia tutti i dati ora a Google Sheets
+              </button>
+            </div>
+
+            <div class="status-msg" id="gas-status-msg" role="status" style="margin-top: var(--space-sm);"></div>
+
+            <details style="margin-top: var(--space-md);">
+              <summary class="field-label" style="cursor: pointer;">Mostra codice Google Apps Script (doPost) consigliato</summary>
+              <p class="field-hint" style="margin: var(--space-xs) 0 var(--space-sm);">
+                In Google Sheets: Estensioni → Apps Script → incolla questo codice e distribuisci come Web App (Accesso: Chiunque).
+              </p>
+              <pre class="code-snippet" id="apps-script-guide"></pre>
+            </details>
+          </div>
+
+          <!-- Live Matrix Preview -->
+          <div class="card">
+            <p class="kicker">Anteprima matrice</p>
+            <h3 class="subhead-title" style="margin-bottom: var(--space-xs);">Partecipanti sulle colonne · Domande sulle righe</h3>
+            <p class="field-hint" style="margin-bottom: var(--space-md);">
+              Questa è l'esatta struttura che viene esportata nel foglio Capitolo 10.
+            </p>
+            <div class="table-scroll">
+              <table class="matrix-table" id="clinician-matrix-table"></table>
+            </div>
+          </div>
+
+          <!-- Clinician PIN & Data Management -->
+          <div class="card">
+            <p class="kicker">Sicurezza e gestione archivio</p>
+            <h3 class="subhead-title" style="margin-bottom: var(--space-md);">Impostazioni PIN e reset archivio</h3>
+            <div class="input-row" style="margin-bottom: var(--space-md);">
+              <div class="field-group">
+                <label class="field-label" for="new-pin-input">Nuovo PIN Clinico (minimo 4 cifre)</label>
+                <input type="password" id="new-pin-input" class="input-control" inputmode="numeric" maxlength="12" placeholder="Es. 5678">
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="updateClinicianPin()">
+                Aggiorna PIN
+              </button>
+            </div>
+            <div class="status-msg" id="pin-update-status" role="status" style="margin-bottom: var(--space-md);"></div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+              <button type="button" class="btn btn-danger" id="btn-clear-all-data" data-armed="false" onclick="clearAllParticipantData(this)">
+                Cancella tutti i dati dei partecipanti
+              </button>
+              <span class="field-hint">Richiede doppia conferma sullo stesso pulsante.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Ispirato a The RO-DBT Workbook for Eating Disorders (K. D. Hall, E. Astrachan-Fletcher, M. Simic) — Capitolo 10: Social Connectedness.</span>
+      <span class="mono-label">Livello 10 · RO-DBT</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       DATA MODEL: 7 STAGES OF CHAPTER 10 (SOCIAL CONNECTEDNESS)
+       ========================================================================= */
+    const STAGES = [
+      {
+        id: 1,
+        shortLabel: `T1`,
+        theme: `Ghosting`,
+        title: `Il Silenzio Improvviso: Ghosting e Chiusura`,
+        scenario: `Venerdì pomeriggio arriva un messaggio nel gruppo: "Ehi! Domani facciamo una merenda tutti insieme, ci sei?". Sara sente salire l'ansia per il cibo e per il giudizio sul corpo. Per non doversi giustificare, decide di non aprire la chat e sparisce per tutto il weekend.`,
+        reflectionScaleLabel: `Quanto spesso ti capita di sparire o evitare risposte quando temi un momento sociale?`,
+        reflectionQuestion: `In quali situazioni o con quali persone senti di più l'impulso al "ghosting"? Cosa speri di proteggere quando sparisci?`,
+        reflectionPlaceholder: `Es. Quando si parla di uscire a mangiare... ho paura di non sapere cosa dire...`,
+        choices: [
+          {
+            letter: `A`,
+            text: `Meglio non rispondere affatto: se sparisco evito imbarazzi, domande sul cibo e spiegazioni scomode.`,
+            isCorrect: false,
+            insightTitle: `Perché il ghosting allontana invece di proteggere`,
+            insightBody: `In RO-DBT, sparire senza spiegazioni invia agli altri un segnale sociale freddo o di disinteresse, anche quando dentro di te c'è solo ansia o vergogna. L'altra persona non vede la tua paura: può pensare di aver sbagliato qualcosa o sentirsi rifiutata.`,
+            insightHint: `Suggerimento: prova una risposta breve, gentile e reale che protegga sia i tuoi limiti sia il legame.`
+          },
+          {
+            letter: `B`,
+            text: `Rispondo subito "Sì, ci sono sicuro!" per non deluderli, sapendo già che all'ultimo inventerò una scusa.`,
+            isCorrect: false,
+            insightTitle: `La trappola della falsa disponibilità`,
+            insightBody: `Dire "sì" automaticamente per compiacere o evitare tensione crea una pressione enorme che esplode all'ultimo minuto. Annullare bruscamente aumenta il senso di colpa e indebolisce la fiducia reciproca.`,
+            insightHint: `Suggerimento: puoi essere onesto fin da subito senza doverti esporre più di quanto riesci oggi.`
+          },
+          {
+            letter: `C`,
+            text: `Attivo la calma corporea e rispondo con sincerità gentile: "Grazie dell'invito! In questo periodo faccio un po' fatica con le uscite di gruppo, ma mi piacerebbe vederci per una passeggiata in settimana".`,
+            isCorrect: true,
+            insightTitle: `Sicurezza sociale e confine gentile`,
+            insightBody: `Bravissimo: hai evitato sia il ghosting sia la falsa promessa. Riconoscere un limite con tono caldo e proporre un'alternativa mantiene viva la connessione senza forzarti oltre le tue risorse.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortLabel: `T2`,
+        theme: `Menzogne`,
+        title: `Piccole Bugie, Grandi Distanze: Omissioni Protettive`,
+        scenario: `Dopo scuola, la migliore amica Giulia nota Matteo un po' spento e gli chiede con affetto: "Come va oggi? Sei riuscito a fare merenda?". Matteo ha saltato lo spuntino per paura di perdere il controllo, ma fa un sorriso automatico e risponde: "Sì certo, ho mangiato tantissimo, tutto perfetto!".`,
+        reflectionScaleLabel: `Quanto spesso ti capita di usare il sorriso automatico o dire "tutto bene" quando invece fai fatica?`,
+        reflectionQuestion: `Qual è una "piccola bugia" o omissione che usi più spesso per nascondere il disagio? Come ti fa sentire subito dopo nella relazione?`,
+        reflectionPlaceholder: `Es. Dico che ho già mangiato prima di uscire... poi però mi sento ancora più distante...`,
+        choices: [
+          {
+            letter: `A`,
+            text: `Continuo a sorridere e dire che è tutto perfetto: dire la verità rovinerebbe il momento e la farebbe preoccupare.`,
+            isCorrect: false,
+            insightTitle: `La maschera del "tutto perfetto"`,
+            insightBody: `Le menzogne protettive nascono dal desiderio di non pesare sugli altri o di evitare vergogna. Però, se mostri solo una facciata impeccabile, chi ti vuole bene non può conoscere il vero te e il disturbo alimentare resta protetto nel segreto.`,
+            insightHint: `Suggerimento: non serve raccontare ogni dettaglio intimo per essere sinceri. Esiste una verità dosata.`
+          },
+          {
+            letter: `B`,
+            text: `Cambio discorso bruscamente rispondendo: "Smettila di farmi il terzo grado sul cibo!".`,
+            isCorrect: false,
+            insightTitle: `Chiusura difensiva`,
+            insightBody: `Rispondere con durezza a una domanda premurosa blocca l'apertura e spinge l'amica a ritirarsi per paura di ferirti o sbagliare, lasciandoti ancora più isolato.`,
+            insightHint: `Suggerimento: prova a sostituire la bugia o l'attacco con una piccola verità sicura.`
+          },
+          {
+            letter: `C`,
+            text: `Evito di mentire usando una verità dosata: "Grazie che me lo chiedi. Oggi è stata una giornata un po' tosta con lo spuntino, però stare con te adesso mi aiuta".`,
+            isCorrect: true,
+            insightTitle: `Autenticità senza sovra-esposizione`,
+            insightBody: `Perfetto! Non hai dovuto spiegare tutto né recitare una parte. Condividere una fetta reale di ciò che provi apre la porta al supporto genuino e alleggerisce il peso del segreto.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortLabel: `T3`,
+        theme: `Comunicazione Indiretta`,
+        title: `Leggere nel Pensiero? Segnali Indiretti vs Chiarezza`,
+        scenario: `Luca ci è rimasto male perché la sua amica Elena esce sempre con il nuovo gruppo e non lo invita. Invece di dirle come si sente, pubblica una frase criptica nelle storie ("Certe persone ti cercano solo quando gli fa comodo") e in chat risponde solo "Ok." o "Fai tu.".`,
+        reflectionScaleLabel: `Quando sei ferito o desideri attenzione, quanto usi segnali indiretti (silenzi, frecciatine, risposte fredde)?`,
+        reflectionQuestion: `Descrivi un segnale indiretto che ti capita di mandare agli altri e prova a riscriverlo qui sotto come richiesta diretta e gentile.`,
+        reflectionPlaceholder: `Es. Invece di scrivere "Fai come vuoi" con tono freddo, potrei dire: "Mi piacerebbe..."`,
+        choices: [
+          {
+            letter: `A`,
+            text: `Se tiene davvero a me, dovrebbe capire da sola dai miei monosillabi e dalla storia che ci sono rimasto male.`,
+            isCorrect: false,
+            insightTitle: `L'illusione della lettura del pensiero`,
+            insightBody: `La comunicazione indiretta (frecciatine, sospiri, post criptici, risposte gelide) nasce dalla paura di sembrare vulnerabili nel chiedere vicinanza. Ma gli altri non possono leggere nella nostra testa: spesso colgono solo rabbia o freddezza e si allontanano di più.`,
+            insightHint: `Suggerimento: esprimere un desiderio di vicinanza in prima persona è un atto di coraggio, non di debolezza.`
+          },
+          {
+            letter: `B`,
+            text: `Cancello la storia, la silenzio e faccio finta che non me ne importi nulla così non sembro bisognoso.`,
+            isCorrect: false,
+            insightTitle: `Soppressione dei bisogni relazionali`,
+            insightBody: `Fingere indifferenza protegge momentaneamente l'orgoglio, ma lascia un bisogno autentico inascoltato e spegne il legame nel tempo.`,
+            insightHint: `Suggerimento: prova a trasformare la frecciatina in una proposta concreta e calda.`
+          },
+          {
+            letter: `C`,
+            text: `Lascio perdere i messaggi criptici e le scrivo direttamente: "Ultimamente mi è mancato passare tempo con te. Ti va se ci vediamo noi due questa settimana?"`,
+            isCorrect: true,
+            insightTitle: `Espressione diretta e vulnerabilità sana`,
+            insightBody: `Esatto! Chiedere apertamente ciò che desideri usando messaggi in prima persona ("mi è mancato...") elimina i fraintendimenti e permette all'altra persona di avvicinarsi senza sentirsi attaccata.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortLabel: `T4`,
+        theme: `Pushback`,
+        title: `Richieste Mascherate (1): Il Muro del "Pushback"`,
+        scenario: `Dopo cena un genitore dice con tono premuroso: "Ho notato che ultimamente ti chiudi subito in camera dopo i pasti, possiamo fare due chiacchiere?". Chiara incrocia le braccia, alza gli occhi al cielo e sbotta: "Ecco, ricominciate con le prediche! Tanto voi non capite niente, lasciatemi in pace!".`,
+        reflectionScaleLabel: `Quanto ti riconosci nella reazione di "Pushback" (irritazione o muro difensivo quando qualcuno tocca un tema delicato)?`,
+        reflectionQuestion: `Quando alzi il muro del Pushback, cosa stai cercando di proteggere o cosa vorresti chiedere davvero in quel momento?`,
+        reflectionPlaceholder: `Es. Quando rispondo male in realtà mi sento sotto esame e vorrei solo un po' di calma prima di parlare...`,
+        choices: [
+          {
+            letter: `A`,
+            text: `Tenere duro con il muro difensivo: se rispondo secco capiscono subito che devono smetterla di farmi domande.`,
+            isCorrect: false,
+            insightTitle: `Cos'è il Pushback (Richiesta Mascherata)`,
+            insightBody: `In RO-DBT, il Pushback è una "Disguised Demand": invece di chiedere apertamente spazio, rispetto o ascolto senza giudizio, si spinge via l'altro con sarcasmo, irritazione o chiusura rigida. Così l'altro si ferma, ma resta ferito o sulla difensiva e la solitudine cresce.`,
+            insightHint: `Suggerimento: riconosci il bisogno reale dietro l'irritazione e prova a negoziare tempi e modi.`
+          },
+          {
+            letter: `B`,
+            text: `Mi alzo e sbatto la porta senza dire una parola per fargli capire che ha esagerato.`,
+            isCorrect: false,
+            insightTitle: `Escalation di chiusura`,
+            insightBody: `Andarsene bruscamente amplifica il segnale di minaccia e trasforma una preoccupazione affettuosa in una battaglia di potere.`,
+            insightHint: `Suggerimento: puoi chiedere spazio senza sbattere la porta né attaccare.`
+          },
+          {
+            letter: `C`,
+            text: `Noto l'impulso a fare muro, sciolgo le spalle e traduco il mio bisogno: "Scusa, mi sono sentita subito sotto pressione. Adesso dopo mangiato sono troppo tesa per parlarne: ne parliamo tra mezz'ora con calma?"`,
+            isCorrect: true,
+            insightTitle: `Trasformare il Pushback in confine chiaro`,
+            insightBody: `Fantastico! Hai riconosciuto il Pushback sul nascere, hai attivato la sicurezza sociale e hai espresso il bisogno reale (tempo e calma) senza ferire né respingere l'altro.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortLabel: `T5`,
+        theme: `Don't Hurt Me`,
+        title: `Richieste Mascherate (2): Il Copione "Don't Hurt Me"`,
+        scenario: `Un'amica prova a darti un feedback sincero: "Quando disdici sempre all'ultimo minuto ci resto male, perché avevo organizzato la serata attorno a te". Alex abbassa subito le spalle, si incrina la voce e dice: "Scusa se sono un peso per tutti... allora sparirò così non ti rovino più i piani, tanto sbaglio sempre tutto".`,
+        reflectionScaleLabel: `Quanto ti capita di reagire sentendoti "schiacciato o un peso" per fermare una critica o un confronto?`,
+        reflectionQuestion: `In quali momenti senti attivarsi il copione "Don't Hurt Me"? Quale verità o conversazione difficile ti fa più paura affrontare?`,
+        reflectionPlaceholder: `Es. Quando qualcuno mi fa notare un errore ho paura che non mi voglia più bene e mi butto giù...`,
+        choices: [
+          {
+            letter: `A`,
+            text: `Mostrarmi così fragile e in colpa è utile: almeno l'altra persona si intenerisce, ritira la critica e smette di farmi sentire sbagliato.`,
+            isCorrect: false,
+            insightTitle: `La richiesta mascherata "Don't Hurt Me"`,
+            insightBody: `Il segnale "Don't Hurt Me" ("Non ferirmi!") comunica fragilità estrema o auto-colpevolizzazione per bloccare un feedback onesto e far sentire in colpa chi parla. Nel breve periodo ferma la critica, ma impedisce alle relazioni di essere paritarie e trasparenti.`,
+            insightHint: `Suggerimento: un feedback su un comportamento non significa che sei "sbagliato" come persona.`
+          },
+          {
+            letter: `B`,
+            text: `Cambio tono e ribatto che è lei a essere insensibile ed egoista a non capire i miei problemi.`,
+            isCorrect: false,
+            insightTitle: `Dal vittimismo al contrattacco`,
+            insightBody: `Passare dal "sono un peso" all'accusa diretta sposta l'attenzione dal problema reale e rende impossibile ascoltarsi a vicenda.`,
+            insightHint: `Suggerimento: prova a restare presente e riconoscere il dispiacere dell'amica senza sminuire te stesso.`
+          },
+          {
+            letter: `C`,
+            text: `Respiro, ricordo che una critica al mio comportamento non è un rifiuto di me e rispondo: "Capisco che ti sia dispiaciuto quando ho annullato tardi. Non volevo ferirti; la prossima volta cercherò di avvisarti prima se sono in difficoltà".`,
+            isCorrect: true,
+            insightTitle: `Accogliere il feedback con dignità e calore`,
+            insightBody: `Ottima scelta! Hai evitato sia la colpevolizzazione estrema sia l'attacco. Accogliere il punto di vista dell'altro restando saldo nel tuo valore rende il legame più forte e adulto.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortLabel: `T6`,
+        theme: `ROCKs ON`,
+        title: `La Strategia Flexible Mind ROCKs ON`,
+        scenario: `Un compagno di scuola ti lancia una frecciatina davanti ad altri: "Certo che con te non ci si può mai rilassare, controlli sempre tutto al millimetro!". Senti il battito accelerare e la voglia di difenderti o sparire. È il momento di usare Flexible Mind ROCKs ON!`,
+        reflectionScaleLabel: `Quanto ti senti pronto/a a usare i passi di ROCKs ON in un momento sociale teso?`,
+        reflectionQuestion: `Quale lettera di ROCKs ON (R, O, C, K, s, O, N) senti più difficile per te e quale frase concreta vorresti provare la prossima volta?`,
+        reflectionPlaceholder: `Es. La lettera C (cercare il nucleo di verità) è la più difficile; potrei dire: "Forse quando sono agitato sembro davvero teso..."`,
+        choices: [
+          {
+            letter: `A`,
+            text: `Gli dimostro subito con argomenti logici e dettagli precisi che si sbaglia di grosso e che è lui ad essere superficiale.`,
+            isCorrect: false,
+            insightTitle: `La trappola della Mente Rigida`,
+            insightBody: `Cercare di vincere una discussione sociale accumulando prove logiche aumenta la tensione e conferma la chiusura. ROCKs ON non serve a dimostrare chi ha ragione, ma a restare aperti e connessi anche sotto pressione.`,
+            insightHint: `Suggerimento: guarda la mappa ROCKs ON qui sopra — da dove parte la Mente Flessibile?`
+          },
+          {
+            letter: `B`,
+            text: `Annuisco in silenzio, mando giù la rabbia e poi decido di evitare quel gruppo per le prossime settimane.`,
+            isCorrect: false,
+            insightTitle: `Soppressione e ritiro successivo`,
+            insightBody: `Ingoiare il disagio per poi sparire lascia il conflitto sospeso e alimenta la solitudine. ROCKs ON ti invita a rispondere con chiarezza gentile nel momento presente.`,
+            insightHint: `Suggerimento: attiva il respiro lento (s), cerca un piccolo nucleo di verità (C) e rispondi in linea coi tuoi valori.`
+          },
+          {
+            letter: `C`,
+            text: `Uso ROCKs ON: Riconosco la frecciatina, attivo la calma (s), cerco con curiosità un nucleo di verità ("È vero che quando sono teso divento più rigido") e rispondo con gentilezza chiara: "Hai ragione che a volte sembro molto serio, sto imparando a prendermi meno sul serio!".`,
+            isCorrect: true,
+            insightTitle: `Flexible Mind ROCKs ON in azione!`,
+            insightBody: `Incredibile! Riconoscere con umiltà e leggerezza un piccolo "nocciolo di verità" disarma subito la tensione, attiva segnali corporei aperti e dimostra grande sicurezza interiore.`
+          }
+        ]
+      },
+      {
+        id: 7,
+        shortLabel: `T7`,
+        theme: `Vita Reale`,
+        title: `Sfida Finale: Portare l'Apertura nella Settimana`,
+        scenario: `Guardando il percorso fatto fin qui, ti accorgi che il coinvolgimento sociale non richiede di essere perfetti, ma di fare piccoli passi autentici ogni giorno: scegliere la verità gentile al posto del ghosting, della maschera o delle richieste nascoste.`,
+        reflectionScaleLabel: `Quanto ti senti fiducioso/a nel fare un piccolo passo sociale autentico questa settimana?`,
+        reflectionQuestion: `Qual è il tuo "micro-impegno sociale" concreto per questa settimana (con una persona reale)? Come ti senti al pensiero di provarci?`,
+        reflectionPlaceholder: `Es. Scrivere a Marco per proporgli un caffè senza trovare scuse, anche se sento un po' di agitazione...`,
+        choices: [
+          {
+            letter: `A`,
+            text: `Da domani devo essere aperto al 100% e non fare mai più né ghosting né errori comunicativi, altrimenti ho fallito.`,
+            isCorrect: false,
+            insightTitle: `Attenzione al perfezionismo nella guarigione`,
+            insightBody: `Trasformare l'apertura sociale in un'altra regola rigida da rispettare al 100% è ancora ipercontrollo! In RO-DBT gli inciampi capitano a tutti: la flessibilità sta nel notarli con gentilezza e riparare il legame.`,
+            insightHint: `Suggerimento: punta a piccoli passi reali e sostenibili, non alla perfezione.`
+          },
+          {
+            letter: `B`,
+            text: `Mi aprirò con gli altri solo quando avrò la certezza assoluta che reagiranno esattamente come desidero io.`,
+            isCorrect: false,
+            insightTitle: `Lasciar cadere il controllo sull'esito`,
+            insightBody: `La sicurezza sociale ci aiuta a esprimerci in linea con i nostri valori, ma non possiamo controllare le emozioni degli altri ("let the chips fall where they may"). L'autenticità vale anche quando la risposta altrui è imperfetta.`,
+            insightHint: `Suggerimento: scegli un piccolo gesto guidato dai tuoi valori, lasciando spazio all'imprevisto.`
+          },
+          {
+            letter: `C`,
+            text: `Accetto di essere umano: noterò con curiosità quando scattano silenzi o difese e userò ROCKs ON per fare almeno un piccolo passo sincero verso una persona a cui tengo.`,
+            isCorrect: true,
+            insightTitle: `Livello 10 padroneggiato con Mente Flessibile!`,
+            insightBody: `Complimenti! Hai colto il cuore del Capitolo 10: la connessione nasce da piccoli gesti umani, imperfetti e coraggiosi. Ora fissa il tuo micro-impegno personale qui sotto.`
+          }
+        ]
+      }
+    ];
+
+    const SCALE_OPTIONS = [`Mai / Quasi mai`, `A volte`, `Spesso`, `Molto spesso`];
+
+    /* =========================================================================
+       APPLICATION STATE (PERSISTED VIA window.notebookAppApi)
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      version: 1,
+      activePlayer: null,
+      clinicianPin: `1234`,
+      gasUrl: ``,
+      gasAutoSync: false,
+      lastGasSyncAt: ``,
+      players: {}
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let currentStageIdx = 0;
+    let clinicianUnlocked = false;
+
+    function createEmptyPlayerRecord(name) {
+      return {
+        name: name,
+        currentStageIdx: 0,
+        completedStages: [],
+        stageData: {},
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.warn(`Salvataggio stato non riuscito:`, err);
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), loaded);
+            if (!appState.players || typeof appState.players !== `object`) {
+              appState.players = {};
+            }
+          }
+        }
+      } catch (err) {
+        console.warn(`Lettura stato iniziale non riuscita:`, err);
+      }
+
+      const guideEl = document.getElementById(`apps-script-guide`);
+      if (guideEl) {
+        guideEl.textContent = getAppsScriptTemplate();
+      }
+
+      renderStepStrip();
+      renderSavedPlayers();
+
+      if (appState.activePlayer && appState.players[appState.activePlayer]) {
+        const player = appState.players[appState.activePlayer];
+        currentStageIdx = Math.min(Math.max(player.currentStageIdx || 0, 0), STAGES.length - 1);
+        if (player.completedStages && player.completedStages.length === STAGES.length) {
+          showCompletionScreen();
+        } else {
+          openStage(currentStageIdx);
+        }
+      } else {
+        showScreen(`screen-welcome`);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    /* =========================================================================
+       NAVIGATION & SCREENS
+       ========================================================================= */
+    function showScreen(screenId) {
+      const screens = document.querySelectorAll(`.screen`);
+      screens.forEach(function (el) {
+        el.classList.remove(`is-active`);
+      });
+      const target = document.getElementById(screenId);
+      if (target) {
+        target.classList.add(`is-active`);
+      }
+      renderStepStrip();
+    }
+
+    function openWelcomeScreen() {
+      clinicianUnlocked = false;
+      renderSavedPlayers();
+      showScreen(`screen-welcome`);
+    }
+
+    function openClinicianScreen() {
+      const gate = document.getElementById(`clinician-pin-gate`);
+      const dash = document.getElementById(`clinician-dashboard`);
+      const errEl = document.getElementById(`pin-error-msg`);
+      const pinInput = document.getElementById(`clinician-pin-input`);
+
+      if (errEl) {
+        errEl.classList.remove(`is-visible`);
+        errEl.textContent = ``;
+      }
+      if (pinInput) pinInput.value = ``;
+
+      if (clinicianUnlocked) {
+        if (gate) gate.style.display = `none`;
+        if (dash) dash.style.display = `flex`;
+        renderClinicianDashboard();
+      } else {
+        if (gate) gate.style.display = `block`;
+        if (dash) dash.style.display = `none`;
+      }
+      showScreen(`screen-clinician`);
+    }
+
+    function closeClinicianScreen() {
+      if (appState.activePlayer && appState.players[appState.activePlayer]) {
+        const player = appState.players[appState.activePlayer];
+        if (player.completedStages && player.completedStages.length === STAGES.length) {
+          showCompletionScreen();
+        } else {
+          openStage(currentStageIdx);
+        }
+      } else {
+        openWelcomeScreen();
+      }
+    }
+
+    /* =========================================================================
+       MULTI-PLAYER MANAGEMENT (NON-SIMULTANEOUS)
+       ========================================================================= */
+    async function startOrResumePlayer() {
+      const input = document.getElementById(`player-name-input`);
+      const statusEl = document.getElementById(`welcome-status`);
+      if (!input) return;
+
+      const rawName = input.value.trim();
+      if (rawName.length < 2) {
+        if (statusEl) {
+          statusEl.textContent = `Inserisci almeno 2 caratteri per il tuo nome o codice partecipante.`;
+          statusEl.classList.add(`is-visible`);
+        }
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.classList.remove(`is-visible`);
+        statusEl.textContent = ``;
+      }
+
+      if (!appState.players[rawName]) {
+        appState.players[rawName] = createEmptyPlayerRecord(rawName);
+      }
+      appState.activePlayer = rawName;
+      const player = appState.players[rawName];
+      currentStageIdx = Math.min(Math.max(player.currentStageIdx || 0, 0), STAGES.length - 1);
+
+      await persistState();
+      input.value = ``;
+
+      if (player.completedStages && player.completedStages.length === STAGES.length) {
+        showCompletionScreen();
+      } else {
+        openStage(currentStageIdx);
+      }
+    }
+
+    async function selectSavedPlayer(encodedName) {
+      const name = decodeURIComponent(encodedName);
+      if (!appState.players[name]) return;
+      appState.activePlayer = name;
+      const player = appState.players[name];
+      currentStageIdx = Math.min(Math.max(player.currentStageIdx || 0, 0), STAGES.length - 1);
+      await persistState();
+
+      if (player.completedStages && player.completedStages.length === STAGES.length) {
+        showCompletionScreen();
+      } else {
+        openStage(currentStageIdx);
+      }
+    }
+
+    function renderSavedPlayers() {
+      const grid = document.getElementById(`saved-players-grid`);
+      const container = document.getElementById(`saved-players-container`);
+      const hint = document.getElementById(`saved-players-hint`);
+      if (!grid || !container) return;
+
+      const names = Object.keys(appState.players);
+      if (names.length === 0) {
+        grid.innerHTML = ``;
+        if (hint) {
+          hint.textContent = `Nessun profilo ancora salvato: inserisci il primo nome o codice qui sopra per iniziare il Livello 10.`;
+        }
+        return;
+      }
+
+      if (hint) {
+        hint.textContent = `Seleziona un profilo per riprendere o rivedere le risposte salvate.`;
+      }
+
+      grid.innerHTML = names.map(function (name) {
+        const p = appState.players[name];
+        const doneCount = (p.completedStages || []).length;
+        const isDone = doneCount === STAGES.length;
+        const safeAttr = encodeURIComponent(name);
+        return `
+          <div class="player-card">
+            <div class="player-card-top">
+              <div>
+                <strong style="font-size: 1.05rem;">${escapeHtml(name)}</strong>
+                <div class="mono-label" style="margin-top: 2px;">Tappe completate: ${doneCount}/${STAGES.length}</div>
+              </div>
+              <span class="tag ${isDone ? `is-done` : ``}">${isDone ? `Completato` : `In corso`}</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectSavedPlayer('${safeAttr}')">
+              ${isDone ? `Rivedi percorso` : `Riprendi da Tappa ${Math.min((p.currentStageIdx || 0) + 1, STAGES.length)}`}
+            </button>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderStepStrip() {
+      const cellsEl = document.getElementById(`stage-cells`);
+      const badgeEl = document.getElementById(`active-player-badge`);
+      if (!cellsEl || !badgeEl) return;
+
+      const player = appState.activePlayer ? appState.players[appState.activePlayer] : null;
+      if (!player) {
+        badgeEl.textContent = `Nessun giocatore attivo`;
+      } else {
+        const doneCount = (player.completedStages || []).length;
+        badgeEl.textContent = `${player.name} · ${doneCount}/${STAGES.length}`;
+      }
+
+      cellsEl.innerHTML = STAGES.map(function (stage, idx) {
+        const completed = player && (player.completedStages || []).includes(stage.id);
+        const unlocked = player && (idx <= (player.currentStageIdx || 0) || completed);
+        const isCurrent = player && idx === currentStageIdx && document.getElementById(`screen-stage`)?.classList.contains(`is-active`);
+
+        let cls = `season-cell`;
+        if (completed && !isCurrent) cls += ` is-peak`;
+        if (isCurrent) cls += ` is-prep`;
+
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            ${unlocked ? `` : `disabled`}
+            title="Tappa ${stage.id}: ${escapeHtml(stage.theme)}"
+            onclick="jumpToStage(${idx})"
+          >${stage.shortLabel}</button>
+        `;
+      }).join(``);
+    }
+
+    /* =========================================================================
+       STAGE RENDERING & INTERACTION
+       ========================================================================= */
+    function jumpToStage(idx) {
+      if (!appState.activePlayer || !appState.players[appState.activePlayer]) return;
+      openStage(idx);
+    }
+
+    function reviewFromStage(idx) {
+      openStage(idx);
+    }
+
+    function openStage(idx) {
+      if (!appState.activePlayer || !appState.players[appState.activePlayer]) {
+        openWelcomeScreen();
+        return;
+      }
+
+      currentStageIdx = idx;
+      const player = appState.players[appState.activePlayer];
+      const stage = STAGES[idx];
+      if (!player.stageData) player.stageData = {};
+      if (!player.stageData[stage.id]) {
+        player.stageData[stage.id] = {
+          wrongTried: [],
+          solvedCorrect: false,
+          reflectionScale: ``,
+          reflectionText: ``
+        };
+      }
+      const sData = player.stageData[stage.id];
+
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const titleEl = document.getElementById(`stage-title`);
+      const statusTagEl = document.getElementById(`stage-status-tag`);
+      const scenarioEl = document.getElementById(`stage-scenario-text`);
+      const svgWrap = document.getElementById(`comic-svg-container`);
+      const rocksGuide = document.getElementById(`rocks-on-guide`);
+
+      if (kickerEl) kickerEl.textContent = `Tappa ${stage.id} di ${STAGES.length} · ${stage.theme}`;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (scenarioEl) scenarioEl.textContent = stage.scenario;
+      if (svgWrap) svgWrap.innerHTML = buildComicSvg(stage.id);
+      if (rocksGuide) rocksGuide.style.display = stage.id === 6 ? `block` : `none`;
+
+      const isCompleted = (player.completedStages || []).includes(stage.id);
+      if (statusTagEl) {
+        statusTagEl.textContent = isCompleted ? `Completata` : `In corso`;
+        statusTagEl.className = isCompleted ? `tag is-done` : `tag`;
+      }
+
+      renderStageChoices(stage, sData);
+      hideWrongInsight();
+
+      const correctPanel = document.getElementById(`correct-insight-panel`);
+      const reflPanel = document.getElementById(`reflection-panel`);
+      if (sData.solvedCorrect) {
+        showCorrectInsight(stage);
+        if (reflPanel) reflPanel.classList.add(`is-visible`);
+      } else {
+        if (correctPanel) correctPanel.classList.remove(`is-visible`);
+        if (reflPanel) reflPanel.classList.remove(`is-visible`);
+      }
+
+      setupReflectionFields(stage, sData);
+
+      const prevBtn = document.getElementById(`btn-prev-stage`);
+      const saveBtn = document.getElementById(`btn-save-advance`);
+      if (prevBtn) prevBtn.style.visibility = idx === 0 ? `hidden` : `visible`;
+      if (saveBtn) {
+        saveBtn.textContent = idx === STAGES.length - 1
+          ? `Salva riflessione e completa il Livello 10`
+          : `Salva riflessione e prosegui`;
+      }
+
+      const saveStatus = document.getElementById(`stage-save-status`);
+      if (saveStatus) {
+        saveStatus.classList.remove(`is-visible`);
+        saveStatus.textContent = ``;
+      }
+
+      showScreen(`screen-stage`);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function renderStageChoices(stage, sData) {
+      const listEl = document.getElementById(`choices-list`);
+      if (!listEl) return;
+
+      listEl.innerHTML = stage.choices.map(function (choice, cIdx) {
+        const triedWrong = (sData.wrongTried || []).includes(choice.letter);
+        const solvedRight = sData.solvedCorrect && choice.isCorrect;
+
+        let cls = `choice-btn`;
+        if (triedWrong) cls += ` is-tried-wrong`;
+        if (solvedRight) cls += ` is-chosen-correct`;
+
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            ${sData.solvedCorrect ? `disabled` : ``}
+            onclick="handleChoiceSelect(${cIdx})"
+          >
+            <span class="choice-letter">${choice.letter}</span>
+            <span>${escapeHtml(choice.text)}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    async function handleChoiceSelect(choiceIdx) {
+      const player = appState.players[appState.activePlayer];
+      const stage = STAGES[currentStageIdx];
+      if (!player || !stage) return;
+
+      const sData = player.stageData[stage.id];
+      const choice = stage.choices[choiceIdx];
+      if (!choice) return;
+
+      if (choice.isCorrect) {
+        sData.solvedCorrect = true;
+        player.updatedAt = new Date().toISOString();
+        await persistState();
+
+        renderStageChoices(stage, sData);
+        hideWrongInsight();
+        showCorrectInsight(stage);
+
+        const reflPanel = document.getElementById(`reflection-panel`);
+        if (reflPanel) {
+          reflPanel.classList.add(`is-visible`);
+          reflPanel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+        }
+      } else {
+        if (!sData.wrongTried) sData.wrongTried = [];
+        if (!sData.wrongTried.includes(choice.letter)) {
+          sData.wrongTried.push(choice.letter);
+        }
+        player.updatedAt = new Date().toISOString();
+        await persistState();
+
+        renderStageChoices(stage, sData);
+        showWrongInsight(choice);
+      }
+    }
+
+    function showWrongInsight(choice) {
+      const panel = document.getElementById(`wrong-insight-panel`);
+      const titleEl = document.getElementById(`wrong-insight-title`);
+      const bodyEl = document.getElementById(`wrong-insight-body`);
+      const hintEl = document.getElementById(`wrong-insight-hint`);
+      const choicesList = document.getElementById(`choices-list`);
+
+      if (titleEl) titleEl.textContent = choice.insightTitle;
+      if (bodyEl) bodyEl.textContent = choice.insightBody;
+      if (hintEl) hintEl.textContent = choice.insightHint;
+      if (choicesList) choicesList.style.display = `none`;
+      if (panel) {
+        panel.classList.add(`is-visible`);
+        panel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function hideWrongInsight() {
+      const panel = document.getElementById(`wrong-insight-panel`);
+      const choicesList = document.getElementById(`choices-list`);
+      if (panel) panel.classList.remove(`is-visible`);
+      if (choicesList) choicesList.style.display = `flex`;
+    }
+
+    function retryStageChoice() {
+      hideWrongInsight();
+      const promptEl = document.getElementById(`choices-prompt`);
+      if (promptEl) promptEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function showCorrectInsight(stage) {
+      const correctChoice = stage.choices.find(function (c) { return c.isCorrect; });
+      if (!correctChoice) return;
+      const panel = document.getElementById(`correct-insight-panel`);
+      const titleEl = document.getElementById(`correct-insight-title`);
+      const bodyEl = document.getElementById(`correct-insight-body`);
+      if (titleEl) titleEl.textContent = correctChoice.insightTitle;
+      if (bodyEl) bodyEl.textContent = correctChoice.insightBody;
+      if (panel) panel.classList.add(`is-visible`);
+    }
+
+    function setupReflectionFields(stage, sData) {
+      const scaleLabel = document.getElementById(`reflection-scale-label`);
+      const chipsWrap = document.getElementById(`reflection-chips`);
+      const qLabel = document.getElementById(`reflection-question-label`);
+      const textarea = document.getElementById(`reflection-textarea`);
+
+      if (scaleLabel) scaleLabel.textContent = stage.reflectionScaleLabel;
+      if (qLabel) qLabel.textContent = stage.reflectionQuestion;
+      if (textarea) {
+        textarea.placeholder = stage.reflectionPlaceholder;
+        textarea.value = sData.reflectionText || ``;
+      }
+
+      if (chipsWrap) {
+        chipsWrap.innerHTML = SCALE_OPTIONS.map(function (opt) {
+          const isSelected = sData.reflectionScale === opt;
+          return `
+            <button
+              type="button"
+              class="chip-btn ${isSelected ? `is-selected` : ``}"
+              onclick="selectReflectionScale('${encodeURIComponent(opt)}')"
+            >${escapeHtml(opt)}</button>
+          `;
+        }).join(``);
+      }
+    }
+
+    async function selectReflectionScale(encodedOpt) {
+      const opt = decodeURIComponent(encodedOpt);
+      const player = appState.players[appState.activePlayer];
+      const stage = STAGES[currentStageIdx];
+      if (!player || !stage) return;
+
+      player.stageData[stage.id].reflectionScale = opt;
+      player.updatedAt = new Date().toISOString();
+      await persistState();
+      setupReflectionFields(stage, player.stageData[stage.id]);
+    }
+
+    function goToPreviousStage() {
+      if (currentStageIdx > 0) {
+        openStage(currentStageIdx - 1);
+      }
+    }
+
+    async function saveReflectionAndAdvance() {
+      const player = appState.players[appState.activePlayer];
+      const stage = STAGES[currentStageIdx];
+      const textarea = document.getElementById(`reflection-textarea`);
+      const statusEl = document.getElementById(`stage-save-status`);
+      if (!player || !stage || !textarea) return;
+
+      const textVal = textarea.value.trim();
+      const sData = player.stageData[stage.id];
+
+      if (!sData.reflectionScale) {
+        if (statusEl) {
+          statusEl.textContent = `Seleziona prima una delle opzioni rapide ("Mai", "A volte", "Spesso", "Molto spesso").`;
+          statusEl.className = `status-msg is-warn is-visible`;
+        }
+        return;
+      }
+
+      if (textVal.length < 5) {
+        if (statusEl) {
+          statusEl.textContent = `Scrivi almeno una breve frase di riflessione personale (minimo 5 caratteri) prima di proseguire.`;
+          statusEl.className = `status-msg is-warn is-visible`;
+        }
+        return;
+      }
+
+      sData.reflectionText = textVal;
+      if (!player.completedStages) player.completedStages = [];
+      if (!player.completedStages.includes(stage.id)) {
+        player.completedStages.push(stage.id);
+      }
+
+      if (currentStageIdx + 1 < STAGES.length) {
+        player.currentStageIdx = Math.max(player.currentStageIdx || 0, currentStageIdx + 1);
+      } else {
+        player.currentStageIdx = STAGES.length - 1;
+      }
+      player.updatedAt = new Date().toISOString();
+
+      await persistState();
+
+      if (appState.gasAutoSync && appState.gasUrl) {
+        sendToGoogleSheetsQuietly({
+          participant: player.name,
+          stageId: stage.id,
+          stageTitle: stage.title
+        });
+      }
+
+      if (currentStageIdx + 1 < STAGES.length) {
+        openStage(currentStageIdx + 1);
+      } else {
+        showCompletionScreen();
+      }
+    }
+
+    function showCompletionScreen() {
+      const player = appState.activePlayer ? appState.players[appState.activePlayer] : null;
+      const listEl = document.getElementById(`complete-reflections-list`);
+      const summaryEl = document.getElementById(`complete-summary-text`);
+
+      if (summaryEl && player) {
+        summaryEl.textContent = `${player.name}, hai completato tutte le 7 tappe del Capitolo 10. Porti con te strumenti concreti per sostituire silenzi, menzogne e richieste mascherate con il Flexible Mind ROCKs ON.`;
+      }
+
+      if (listEl && player) {
+        listEl.innerHTML = STAGES.map(function (st) {
+          const d = (player.stageData && player.stageData[st.id]) || {};
+          return `
+            <div style="border-bottom: var(--border-soft); padding-bottom: var(--space-sm);">
+              <div class="mono-label">Tappa ${st.id} · ${escapeHtml(st.theme)} (${escapeHtml(d.reflectionScale || `-`)})</div>
+              <p style="margin: 4px 0 0; font-weight: 700;">${escapeHtml(st.reflectionQuestion)}</p>
+              <p style="margin: 4px 0 0; color: var(--on-surface-variant);">${escapeHtml(d.reflectionText || `Nessuna risposta`)}</p>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      showScreen(`screen-complete`);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    /* =========================================================================
+       CLINICIAN AREA (PIN, MATRIX, EXCEL .XLSX EXPORT, GOOGLE SHEETS)
+       ========================================================================= */
+    function unlockClinicianArea() {
+      const pinInput = document.getElementById(`clinician-pin-input`);
+      const errEl = document.getElementById(`pin-error-msg`);
+      const gate = document.getElementById(`clinician-pin-gate`);
+      const dash = document.getElementById(`clinician-dashboard`);
+      if (!pinInput) return;
+
+      const entered = pinInput.value.trim();
+      const expected = appState.clinicianPin || `1234`;
+      if (entered !== expected) {
+        if (errEl) {
+          errEl.textContent = `PIN errato. Riprova (PIN predefinito: 1234).`;
+          errEl.classList.add(`is-visible`);
+        }
+        return;
+      }
+
+      clinicianUnlocked = true;
+      if (errEl) errEl.classList.remove(`is-visible`);
+      if (gate) gate.style.display = `none`;
+      if (dash) dash.style.display = `flex`;
+      renderClinicianDashboard();
+    }
+
+    async function updateClinicianPin() {
+      const input = document.getElementById(`new-pin-input`);
+      const msg = document.getElementById(`pin-update-status`);
+      if (!input || !msg) return;
+
+      const newPin = input.value.trim();
+      if (newPin.length < 4) {
+        msg.textContent = `Il PIN deve contenere almeno 4 caratteri.`;
+        msg.className = `status-msg is-warn is-visible`;
+        return;
+      }
+
+      appState.clinicianPin = newPin;
+      await persistState();
+      input.value = ``;
+      msg.textContent = `PIN clinico aggiornato e salvato.`;
+      msg.className = `status-msg is-info is-visible`;
+    }
+
+    async function clearAllParticipantData(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clicca di nuovo per confermare la cancellazione`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Cancella tutti i dati dei partecipanti`;
+
+      appState.players = {};
+      appState.activePlayer = null;
+      await persistState();
+      renderClinicianDashboard();
+      renderStepStrip();
+      renderSavedPlayers();
+    }
+
+    function buildChapter10Matrix() {
+      const participantNames = Object.keys(appState.players);
+      const headerRow = [`Tappa / Domanda (Capitolo 10)`].concat(participantNames);
+      const matrixRows = [];
+
+      // Row 1: Progress summary
+      const progressRow = [`Stato percorso (Tappe completate)`];
+      participantNames.forEach(function (name) {
+        const p = appState.players[name];
+        const done = (p.completedStages || []).length;
+        progressRow.push(`${done}/${STAGES.length} completate`);
+      });
+      matrixRows.push(progressRow);
+
+      // For each stage: Choice attempt summary row + Personal reflection row
+      STAGES.forEach(function (stage) {
+        const choiceRow = [`Tappa ${stage.id} (${stage.theme}) — Scelta e tentativi`];
+        const scaleRow = [`Tappa ${stage.id} (${stage.theme}) — Frequenza: ${stage.reflectionScaleLabel}`];
+        const textRow = [`Tappa ${stage.id} (${stage.theme}) — Riflessione: ${stage.reflectionQuestion}`];
+
+        participantNames.forEach(function (name) {
+          const p = appState.players[name];
+          const sData = (p.stageData && p.stageData[stage.id]) || {};
+          const wrongList = sData.wrongTried || [];
+          let choiceSummary = `Non completata`;
+          if (sData.solvedCorrect) {
+            choiceSummary = wrongList.length === 0
+              ? `Corretta al 1° tentativo`
+              : `Corretta dopo errori (${wrongList.join(`, `)})`;
+          } else if (wrongList.length > 0) {
+            choiceSummary = `In corso (errori provati: ${wrongList.join(`, `)})`;
+          }
+          choiceRow.push(choiceSummary);
+          scaleRow.push(sData.reflectionScale || `-`);
+          textRow.push(sData.reflectionText || `-`);
+        });
+
+        matrixRows.push(choiceRow);
+        matrixRows.push(scaleRow);
+        matrixRows.push(textRow);
+      });
+
+      // Final timestamp row
+      const dateRow = [`Ultimo aggiornamento`];
+      participantNames.forEach(function (name) {
+        const p = appState.players[name];
+        if (p.updatedAt) {
+          const d = new Date(p.updatedAt);
+          dateRow.push(isNaN(d.getTime()) ? p.updatedAt : d.toLocaleString(`it-IT`));
+        } else {
+          dateRow.push(`-`);
+        }
+      });
+      matrixRows.push(dateRow);
+
+      return {
+        sheetName: `Capitolo 10`,
+        headers: headerRow,
+        rows: matrixRows,
+        participants: participantNames
+      };
+    }
+
+    function renderClinicianDashboard() {
+      const names = Object.keys(appState.players);
+      let completedCount = 0;
+      let totalReflections = 0;
+
+      names.forEach(function (name) {
+        const p = appState.players[name];
+        if ((p.completedStages || []).length === STAGES.length) completedCount++;
+        STAGES.forEach(function (st) {
+          const d = p.stageData && p.stageData[st.id];
+          if (d && d.reflectionText && d.reflectionText.trim().length > 0) {
+            totalReflections++;
+          }
+        });
+      });
+
+      const kpiP = document.getElementById(`kpi-players`);
+      const kpiC = document.getElementById(`kpi-completed`);
+      const kpiR = document.getElementById(`kpi-reflections`);
+      if (kpiP) kpiP.textContent = String(names.length);
+      if (kpiC) kpiC.textContent = String(completedCount);
+      if (kpiR) kpiR.textContent = String(totalReflections);
+
+      const gasInput = document.getElementById(`gas-url-input`);
+      const gasCheck = document.getElementById(`gas-auto-checkbox`);
+      if (gasInput) gasInput.value = appState.gasUrl || ``;
+      if (gasCheck) gasCheck.checked = Boolean(appState.gasAutoSync);
+
+      const tableEl = document.getElementById(`clinician-matrix-table`);
+      if (!tableEl) return;
+
+      const matrix = buildChapter10Matrix();
+      if (matrix.participants.length === 0) {
+        tableEl.innerHTML = `
+          <thead><tr><th>Tappa / Domanda (Capitolo 10)</th><th>Nessun partecipante ancora registrato</th></tr></thead>
+          <tbody><tr><td colspan="2">I dati appariranno qui automaticamente non appena almeno un partecipante inizia il percorso.</td></tr></tbody>
+        `;
+        return;
+      }
+
+      const theadHtml = `<thead><tr>${matrix.headers.map(function (h) {
+        return `<th>${escapeHtml(h)}</th>`;
+      }).join(``)}</tr></thead>`;
+
+      const tbodyHtml = `<tbody>${matrix.rows.map(function (row) {
+        return `<tr>${row.map(function (cell) {
+          return `<td>${escapeHtml(cell)}</td>`;
+        }).join(``)}</tr>`;
+      }).join(``)}</tbody>`;
+
+      tableEl.innerHTML = theadHtml + tbodyHtml;
+    }
+
+    /* =========================================================================
+       NATIVE PURE-JS .XLSX GENERATOR (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= */
+    function xmlEscape(str) {
+      return String(str)
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&apos;`);
+    }
+
+    function colIndexToLetter(colIdx) {
+      let temp = ``;
+      let n = colIdx + 1;
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        temp = String.fromCharCode(65 + rem) + temp;
+        n = Math.floor((n - 1) / 26);
+      }
+      return temp;
+    }
+
+    function buildSheetXml(headers, rows) {
+      const allRows = [headers].concat(rows);
+      const colCount = Math.max(headers.length, 2);
+
+      let colsXml = `<cols>`;
+      for (let c = 0; c < colCount; c++) {
+        const w = c === 0 ? 52 : 34;
+        colsXml += `<col min="${c + 1}" max="${c + 1}" width="${w}" customWidth="1"/>`;
+      }
+      colsXml += `</cols>`;
+
+      let rowsXml = ``;
+      allRows.forEach(function (rowArr, rIdx) {
+        const rowNum = rIdx + 1;
+        const styleId = rIdx === 0 ? `1` : `2`;
+        rowsXml += `<row r="${rowNum}">`;
+        rowArr.forEach(function (val, cIdx) {
+          const ref = colIndexToLetter(cIdx) + rowNum;
+          const safeText = xmlEscape(val == null ? `` : val);
+          rowsXml += `<c r="${ref}" t="inlineStr" s="${styleId}"><is><t xml:space="preserve">${safeText}</t></is></c>`;
+        });
+        rowsXml += `</row>`;
+      });
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+        + colsXml
+        + `<sheetData>${rowsXml}</sheetData>`
+        + `</worksheet>`;
+    }
+
+    function crc32Bytes(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= bytes[i];
+        for (let b = 0; b < 8; b++) {
+          crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+        }
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function createZipStoreBlob(files) {
+      const encoder = new TextEncoder();
+      const localChunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      files.forEach(function (f) {
+        const nameBytes = encoder.encode(f.name);
+        const dataBytes = encoder.encode(f.content);
+        const crc = crc32Bytes(dataBytes);
+
+        // Local file header (30 bytes + name)
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+        lv.setUint16(8, 0, true);      // STORE (no compression)
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        lh.set(nameBytes, 30);
+
+        localChunks.push(lh);
+        localChunks.push(dataBytes);
+
+        // Central directory header (46 bytes + name)
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+
+        centralChunks.push(ch);
+        offset += lh.length + dataBytes.length;
+      });
+
+      let centralSize = 0;
+      centralChunks.forEach(function (c) { centralSize += c.length; });
+
+      // End of central directory (22 bytes)
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob(localChunks.concat(centralChunks).concat([eocd]), {
+        type: `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+      });
+    }
+
+    function exportExcelXlsx() {
+      const msgEl = document.getElementById(`export-status-msg`);
+      const matrix = buildChapter10Matrix();
+
+      if (matrix.participants.length === 0) {
+        if (msgEl) {
+          msgEl.textContent = `Nessun partecipante registrato: inserisci almeno un partecipante prima di esportare.`;
+          msgEl.className = `status-msg is-warn is-visible`;
+        }
+        return;
+      }
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">`
+        + `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>`
+        + `<Default Extension="xml" ContentType="application/xml"/>`
+        + `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>`
+        + `<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
+        + `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>`
+        + `</Types>`;
+
+      const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`
+        + `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>`
+        + `</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
+        + `<sheets><sheet name="Capitolo 10" sheetId="1" r:id="rId1"/></sheets>`
+        + `</workbook>`;
+
+      const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`
+        + `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>`
+        + `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`
+        + `</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+        + `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+        + `<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>`
+        + `<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>`
+        + `<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>`
+        + `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>`
+        + `<cellXfs count="3">`
+        + `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>`
+        + `<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>`
+        + `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>`
+        + `</cellXfs>`
+        + `</styleSheet>`;
+
+      const sheet1Xml = buildSheetXml(matrix.headers, matrix.rows);
+
+      const blob = createZipStoreBlob([
+        { name: `[Content_Types].xml`, content: contentTypesXml },
+        { name: `_rels/.rels`, content: relsXml },
+        { name: `xl/workbook.xml`, content: workbookXml },
+        { name: `xl/_rels/workbook.xml.rels`, content: wbRelsXml },
+        { name: `xl/styles.xml`, content: stylesXml },
+        { name: `xl/worksheets/sheet1.xml`, content: sheet1Xml }
+      ]);
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `RO-DBT_Livello10_Capitolo10.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+
+      if (msgEl) {
+        msgEl.textContent = `File Excel (.xlsx) generato: foglio "Capitolo 10" con ${matrix.participants.length} partecipanti sulle colonne.`;
+        msgEl.className = `status-msg is-info is-visible`;
+      }
+    }
+
+    function exportCsvFallback() {
+      const msgEl = document.getElementById(`export-status-msg`);
+      const matrix = buildChapter10Matrix();
+      if (matrix.participants.length === 0) {
+        if (msgEl) {
+          msgEl.textContent = `Nessun partecipante registrato da esportare.`;
+          msgEl.className = `status-msg is-warn is-visible`;
+        }
+        return;
+      }
+
+      const csvEscape = function (v) {
+        const s = String(v == null ? `` : v).replace(/"/g, `""`);
+        return `"${s}"`;
+      };
+      const lines = [matrix.headers.map(csvEscape).join(`;`)];
+      matrix.rows.forEach(function (r) {
+        lines.push(r.map(csvEscape).join(`;`));
+      });
+      const csvString = `\uFEFF` + lines.join(`\r\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvString,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `RO-DBT_Livello10_Capitolo10.csv`
+        });
+      } else {
+        const blob = new Blob([csvString], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `RO-DBT_Livello10_Capitolo10.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      }
+
+      if (msgEl) {
+        msgEl.textContent = `Esportazione CSV completata per ${matrix.participants.length} partecipanti.`;
+        msgEl.className = `status-msg is-info is-visible`;
+      }
+    }
+
+    /* =========================================================================
+       GOOGLE SHEETS APPS SCRIPT SYNC
+       ========================================================================= */
+    async function saveGasSettings() {
+      const urlInput = document.getElementById(`gas-url-input`);
+      const autoCheck = document.getElementById(`gas-auto-checkbox`);
+      const msgEl = document.getElementById(`gas-status-msg`);
+      if (!urlInput || !autoCheck || !msgEl) return;
+
+      const rawUrl = urlInput.value.trim();
+      if (rawUrl && !/^https:\/\/.+/i.test(rawUrl)) {
+        msgEl.textContent = `L'URL dello script deve iniziare con https://.`;
+        msgEl.className = `status-msg is-warn is-visible`;
+        return;
+      }
+
+      appState.gasUrl = rawUrl;
+      appState.gasAutoSync = autoCheck.checked;
+      await persistState();
+
+      msgEl.textContent = appState.gasAutoSync
+        ? `Configurazione salvata: invio automatico attivo.`
+        : `Configurazione salvata.`;
+      msgEl.className = `status-msg is-info is-visible`;
+    }
+
+    function buildSheetsPayload(singleUpdateInfo) {
+      const matrix = buildChapter10Matrix();
+      return {
+        chapter: `Capitolo 10 - Coinvolgimento Sociale`,
+        sheetName: matrix.sheetName,
+        exportedAt: new Date().toISOString(),
+        headers: matrix.headers,
+        rows: matrix.rows,
+        participants: matrix.participants,
+        singleUpdate: singleUpdateInfo || null
+      };
+    }
+
+    async function sendToGoogleSheetsQuietly(singleUpdateInfo) {
+      if (!appState.gasUrl) return;
+      try {
+        const targetUrl = appState.gasUrl;
+        const payload = buildSheetsPayload(singleUpdateInfo);
+        await fetch(targetUrl, {
+          method: `POST`,
+          mode: `no-cors`,
+          headers: { 'Content-Type': `text/plain;charset=utf-8` },
+          body: JSON.stringify(payload)
+        });
+        appState.lastGasSyncAt = new Date().toISOString();
+        await persistState();
+      } catch (err) {
+        console.warn(`Sincronizzazione automatica Google Sheets non riuscita:`, err);
+      }
+    }
+
+    async function syncAllToGoogleSheets() {
+      const msgEl = document.getElementById(`gas-status-msg`);
+      const urlInput = document.getElementById(`gas-url-input`);
+      const btn = document.getElementById(`btn-sync-sheets`);
+      if (!msgEl || !urlInput) return;
+
+      const targetUrl = urlInput.value.trim();
+      if (!targetUrl || !/^https:\/\/.+/i.test(targetUrl)) {
+        msgEl.textContent = `Inserisci prima un URL Google Apps Script valido (che inizi con https://).`;
+        msgEl.className = `status-msg is-warn is-visible`;
+        return;
+      }
+
+      appState.gasUrl = targetUrl;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = `Invio in corso...`;
+      }
+      msgEl.textContent = `Invio dei dati in corso verso Google Sheets...`;
+      msgEl.className = `status-msg is-info is-visible`;
+
+      try {
+        const payload = buildSheetsPayload(null);
+        await fetch(targetUrl, {
+          method: `POST`,
+          mode: `no-cors`,
+          headers: { 'Content-Type': `text/plain;charset=utf-8` },
+          body: JSON.stringify(payload)
+        });
+        appState.lastGasSyncAt = new Date().toISOString();
+        await persistState();
+        msgEl.textContent = `Dati inviati a Google Sheets alle ${new Date().toLocaleTimeString(`it-IT`)}. Controlla il foglio "Capitolo 10".`;
+        msgEl.className = `status-msg is-info is-visible`;
+      } catch (err) {
+        msgEl.textContent = `Errore durante l'invio: verifica la connessione o l'URL della Web App.`;
+        msgEl.className = `status-msg is-error is-visible`;
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = `Invia tutti i dati ora a Google Sheets`;
+        }
+      }
+    }
+
+    function getAppsScriptTemplate() {
+      return `function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetName = data.sheetName || "Capitolo 10";
+  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+  sheet.clearContents();
+  var allRows = [data.headers].concat(data.rows);
+  if (allRows.length > 0 && allRows[0].length > 0) {
+    sheet.getRange(1, 1, allRows.length, allRows[0].length).setValues(allRows);
+    sheet.getRange(1, 1, 1, allRows[0].length).setFontWeight("bold");
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+    }
+
+    /* =========================================================================
+       CUSTOM COMIC SVG SCENES (STATIC COMIC STYLE, PURE CSS VARIABLES)
+       ========================================================================= */
+    function buildComicSvg(stageId) {
+      if (stageId === 1) {
+        return `
+          <svg viewBox="0 0 680 260" role="img" aria-label="Fumetto Tappa 1: Sara riceve un invito e si chiude silenziando il telefono">
+            <rect x="8" y="8" width="324" height="244" rx="12" fill="var(--comic-panel-bg)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <rect x="348" y="8" width="324" height="244" rx="12" fill="var(--comic-panel-warm)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+
+            <!-- Panel 1: Phone buzzes with invite -->
+            <rect x="64" y="54" width="110" height="170" rx="14" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <rect x="74" y="70" width="90" height="122" rx="6" fill="var(--comic-panel-alt)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+            <rect x="82" y="84" width="74" height="44" rx="8" fill="var(--primary-container)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+            <text x="90" y="102" font-size="10" font-weight="700" fill="var(--on-primary-container)">Merenda domani?</text>
+            <text x="90" y="117" font-size="9" fill="var(--on-primary-container)">Ci sei anche tu?</text>
+            <rect x="192" y="34" width="126" height="58" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="204" y="58" font-size="11" font-weight="700" fill="var(--comic-ink)">Oddio, cibo e gruppo...</text>
+            <text x="204" y="74" font-size="11" fill="var(--comic-muted)">Che ansia risponderle.</text>
+            <text x="22" y="30" font-size="11" font-weight="700" fill="var(--tertiary)">1. L'INVITO</text>
+
+            <!-- Panel 2: Ghosting / silent turn away -->
+            <text x="362" y="30" font-size="11" font-weight="700" fill="var(--tertiary)">2. IL SILENZIO (GHOSTING)</text>
+            <circle cx="496" cy="112" r="32" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M464 112 Q466 72 498 72 Q530 72 528 112 Q515 92 496 94 Q478 92 464 112Z" fill="var(--comic-hair-a)"/>
+            <path d="M482 114 Q487 118 492 114 M502 114 Q507 118 512 114" fill="none" stroke="var(--comic-ink)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M488 128 Q497 123 506 128" fill="none" stroke="var(--comic-ink)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M454 218 Q458 156 496 156 Q534 156 538 218 Z" fill="var(--comic-cloth-slate)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <rect x="556" y="138" width="66" height="44" rx="8" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="568" y="164" font-size="11" font-weight="700" fill="var(--comic-muted)">Chat silenziata</text>
+            <path d="M558 150 L544 158 L558 164 Z" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+          </svg>
+        `;
+      }
+      if (stageId === 2) {
+        return `
+          <svg viewBox="0 0 680 260" role="img" aria-label="Fumetto Tappa 2: Matteo nasconde la fatica dietro un sorriso automatico">
+            <rect x="8" y="8" width="324" height="244" rx="12" fill="var(--comic-panel-alt)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <rect x="348" y="8" width="324" height="244" rx="12" fill="var(--comic-panel-bg)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="22" y="30" font-size="11" font-weight="700" fill="var(--tertiary)">1. LA DOMANDA SINCERA</text>
+            <text x="362" y="30" font-size="11" font-weight="700" fill="var(--tertiary)">2. LA MASCHERA</text>
+
+            <!-- Giulia asking -->
+            <circle cx="110" cy="126" r="30" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M80 120 Q85 84 110 86 Q138 86 140 122 Z" fill="var(--comic-hair-b)"/>
+            <circle cx="101" cy="124" r="2.5" fill="var(--comic-ink)"/>
+            <circle cx="119" cy="124" r="2.5" fill="var(--comic-ink)"/>
+            <path d="M103 136 Q110 140 117 136" fill="none" stroke="var(--comic-ink)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M74 224 Q78 166 110 166 Q142 166 146 224 Z" fill="var(--comic-cloth-ochre)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+
+            <rect x="154" y="64" width="160" height="58" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="166" y="88" font-size="11" font-weight="700" fill="var(--comic-ink)">Come va oggi, Matteo?</text>
+            <text x="166" y="106" font-size="11" fill="var(--comic-muted)">Hai fatto merenda?</text>
+
+            <!-- Matteo with forced mask -->
+            <circle cx="520" cy="134" r="30" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M490 124 Q496 92 524 94 Q548 96 550 124 Z" fill="var(--comic-hair-a)"/>
+            <circle cx="511" cy="130" r="2.5" fill="var(--comic-ink)"/>
+            <circle cx="529" cy="130" r="2.5" fill="var(--comic-ink)"/>
+            <path d="M507 143 Q520 153 533 143" fill="none" stroke="var(--comic-ink)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M484 224 Q488 172 520 172 Q552 172 556 224 Z" fill="var(--comic-cloth-green)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+
+            <rect x="366" y="60" width="144" height="50" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="378" y="82" font-size="11" font-weight="700" fill="var(--comic-ink)">"Tutto benissimo!"</text>
+            <text x="378" y="98" font-size="10" fill="var(--comic-muted)">"Ho mangiato un sacco!"</text>
+
+            <ellipse cx="606" cy="84" rx="54" ry="28" fill="var(--tertiary-container)" stroke="var(--comic-ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="568" y="81" font-size="10" font-weight="700" fill="var(--on-tertiary-container)">In realtà</text>
+            <text x="568" y="95" font-size="10" fill="var(--on-tertiary-container)">l'ho saltata...</text>
+          </svg>
+        `;
+      }
+      if (stageId === 3) {
+        return `
+          <svg viewBox="0 0 680 260" role="img" aria-label="Fumetto Tappa 3: Luca manda frecciatine indirette invece di parlare apertamente">
+            <rect x="8" y="8" width="324" height="244" rx="12" fill="var(--comic-panel-warm)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <rect x="348" y="8" width="324" height="244" rx="12" fill="var(--comic-panel-bg)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="22" y="30" font-size="11" font-weight="700" fill="var(--tertiary)">1. LA STORIA CRIPTICA</text>
+            <text x="362" y="30" font-size="11" font-weight="700" fill="var(--tertiary)">2. CONFUSIONE IN CHAT</text>
+
+            <!-- Panel 1: Luca posting hint -->
+            <circle cx="102" cy="132" r="28" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M74 124 Q80 92 104 94 Q130 94 130 124 Z" fill="var(--comic-hair-b)"/>
+            <path d="M90 128 L98 130 M108 130 L116 128" stroke="var(--comic-ink)" stroke-width="2"/>
+            <path d="M94 144 Q102 140 110 144" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+            <path d="M68 224 Q72 168 102 168 Q132 168 136 224 Z" fill="var(--comic-cloth-clay)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+
+            <rect x="150" y="64" width="166" height="76" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="162" y="86" font-size="10" font-weight="700" fill="var(--tertiary)">STORIA SOCIAL:</text>
+            <text x="162" y="104" font-size="11" fill="var(--comic-ink)">"Certi amici ti cercano</text>
+            <text x="162" y="120" font-size="11" fill="var(--comic-ink)">solo quando conviene..."</text>
+
+            <!-- Panel 2: Friend confused by "Ok." -->
+            <circle cx="564" cy="132" r="28" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M534 126 Q540 90 566 90 Q594 92 594 128 Z" fill="var(--comic-hair-a)"/>
+            <circle cx="555" cy="128" r="2.5" fill="var(--comic-ink)"/>
+            <circle cx="573" cy="128" r="2.5" fill="var(--comic-ink)"/>
+            <path d="M558 144 L570 144" stroke="var(--comic-ink)" stroke-width="2"/>
+            <path d="M530 224 Q534 168 564 168 Q594 168 598 224 Z" fill="var(--comic-cloth-slate)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+
+            <rect x="372" y="62" width="140" height="44" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="384" y="84" font-size="11" font-weight="700" fill="var(--comic-ink)">Chat di Luca: "Ok."</text>
+            <text x="384" y="98" font-size="10" fill="var(--comic-muted)">"Fai pure come vuoi."</text>
+
+            <rect x="380" y="124" width="132" height="46" rx="10" fill="var(--primary-container)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+            <text x="392" y="146" font-size="11" font-weight="700" fill="var(--on-primary-container)">Ma che ho fatto?</text>
+            <text x="392" y="160" font-size="10" fill="var(--on-primary-container)">Non capisco...</text>
+          </svg>
+        `;
+      }
+      if (stageId === 4) {
+        return `
+          <svg viewBox="0 0 680 260" role="img" aria-label="Fumetto Tappa 4: Richiesta mascherata Pushback con braccia incrociate">
+            <rect x="8" y="8" width="324" height="244" rx="12" fill="var(--comic-panel-alt)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <rect x="348" y="8" width="324" height="244" rx="12" fill="var(--comic-panel-warm)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="22" y="30" font-size="11" font-weight="700" fill="var(--tertiary)">1. IL CONTATTO</text>
+            <text x="362" y="30" font-size="11" font-weight="700" fill="var(--tertiary)">2. IL MURO (PUSHBACK)</text>
+
+            <circle cx="98" cy="134" r="28" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M70 126 Q74 92 98 94 Q124 94 126 126 Z" fill="var(--comic-hair-b)"/>
+            <circle cx="90" cy="132" r="2.5" fill="var(--comic-ink)"/>
+            <circle cx="106" cy="132" r="2.5" fill="var(--comic-ink)"/>
+            <path d="M90 144 Q98 148 106 144" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+            <path d="M64 224 Q68 170 98 170 Q128 170 132 224 Z" fill="var(--comic-cloth-green)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+
+            <rect x="142" y="64" width="174" height="62" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="154" y="88" font-size="11" font-weight="700" fill="var(--comic-ink)">Ti chiudi subito dopo cena...</text>
+            <text x="154" y="106" font-size="11" fill="var(--comic-muted)">Possiamo parlarne un attimo?</text>
+
+            <!-- Chiara pushing back -->
+            <circle cx="540" cy="132" r="28" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M510 126 Q516 86 542 86 Q570 88 570 128 Z" fill="var(--comic-hair-a)"/>
+            <path d="M526 124 L536 129 M554 124 L544 129" stroke="var(--comic-ink)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M530 146 Q540 140 550 146" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+            <path d="M504 224 Q508 170 540 170 Q572 170 576 224 Z" fill="var(--comic-cloth-clay)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <!-- Brick wall symbol -->
+            <rect x="444" y="152" width="44" height="72" rx="4" fill="var(--tertiary-container)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <line x1="444" y1="176" x2="488" y2="176" stroke="var(--comic-ink)" stroke-width="1.5"/>
+            <line x1="444" y1="200" x2="488" y2="200" stroke="var(--comic-ink)" stroke-width="1.5"/>
+
+            <rect x="366" y="56" width="160" height="60" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="378" y="79" font-size="11" font-weight="700" fill="var(--error)">"Basta prediche!"</text>
+            <text x="378" y="97" font-size="10" fill="var(--comic-ink)">"Voi non capite niente!"</text>
+          </svg>
+        `;
+      }
+      if (stageId === 5) {
+        return `
+          <svg viewBox="0 0 680 260" role="img" aria-label="Fumetto Tappa 5: Richiesta mascherata Don't Hurt Me">
+            <rect x="8" y="8" width="324" height="244" rx="12" fill="var(--comic-panel-bg)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <rect x="348" y="8" width="324" height="244" rx="12" fill="var(--comic-panel-alt)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="22" y="30" font-size="11" font-weight="700" fill="var(--tertiary)">1. IL FEEDBACK SINCERO</text>
+            <text x="362" y="30" font-size="11" font-weight="700" fill="var(--tertiary)">2. "NON FERIRMI" (DON'T HURT ME)</text>
+
+            <circle cx="96" cy="134" r="28" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M68 124 Q74 90 98 90 Q124 92 124 126 Z" fill="var(--comic-hair-a)"/>
+            <circle cx="88" cy="132" r="2.5" fill="var(--comic-ink)"/>
+            <circle cx="104" cy="132" r="2.5" fill="var(--comic-ink)"/>
+            <path d="M88 144 Q96 141 104 144" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+            <path d="M62 224 Q66 170 96 170 Q126 170 130 224 Z" fill="var(--comic-cloth-ochre)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+
+            <rect x="138" y="58" width="178" height="66" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="150" y="82" font-size="11" font-weight="700" fill="var(--comic-ink)">Quando disdici tardi</text>
+            <text x="150" y="99" font-size="11" fill="var(--comic-muted)">ci resto male, avevo</text>
+            <text x="150" y="114" font-size="11" fill="var(--comic-muted)">organizzato per noi.</text>
+
+            <!-- Alex shrinking in guilt -->
+            <circle cx="566" cy="152" r="26" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M540 144 Q546 116 568 118 Q592 118 592 146 Z" fill="var(--comic-hair-b)"/>
+            <path d="M554 150 Q559 146 563 150 M571 150 Q576 146 580 150" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+            <path d="M558 164 Q566 159 574 164" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+            <path d="M532 224 Q538 182 566 182 Q594 182 600 224 Z" fill="var(--comic-cloth-slate)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+
+            <rect x="364" y="54" width="184" height="68" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="376" y="76" font-size="11" font-weight="700" fill="var(--comic-ink)">"Sono un peso per tutti..."</text>
+            <text x="376" y="94" font-size="10" fill="var(--comic-muted)">"Allora sparisco così non</text>
+            <text x="376" y="108" font-size="10" fill="var(--comic-muted)">ti rovino più niente!"</text>
+          </svg>
+        `;
+      }
+      if (stageId === 6) {
+        return `
+          <svg viewBox="0 0 680 260" role="img" aria-label="Fumetto Tappa 6: Applicare la strategia Flexible Mind ROCKs ON">
+            <rect x="8" y="8" width="324" height="244" rx="12" fill="var(--comic-panel-warm)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <rect x="348" y="8" width="324" height="244" rx="12" fill="var(--primary-container)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="22" y="30" font-size="11" font-weight="700" fill="var(--tertiary)">1. LA FRECCIATINA</text>
+            <text x="362" y="30" font-size="11" font-weight="700" fill="var(--on-primary-container)">2. FLEXIBLE MIND ROCKs ON</text>
+
+            <circle cx="96" cy="134" r="28" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M68 124 Q74 90 98 92 Q122 92 124 126 Z" fill="var(--comic-hair-a)"/>
+            <circle cx="88" cy="132" r="2.5" fill="var(--comic-ink)"/>
+            <circle cx="104" cy="132" r="2.5" fill="var(--comic-ink)"/>
+            <path d="M88 145 L104 142" stroke="var(--comic-ink)" stroke-width="2"/>
+            <path d="M62 224 Q66 170 96 170 Q126 170 130 224 Z" fill="var(--comic-cloth-clay)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+
+            <rect x="140" y="64" width="176" height="60" rx="10" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="152" y="87" font-size="11" font-weight="700" fill="var(--comic-ink)">"Controlli sempre tutto!"</text>
+            <text x="152" y="105" font-size="10" fill="var(--comic-muted)">"Non ti rilassi mai!"</text>
+
+            <!-- Compass / ROCKs ON visual -->
+            <circle cx="510" cy="144" r="68" fill="var(--comic-bubble)" stroke="var(--primary)" stroke-width="3"/>
+            <text x="466" y="128" font-size="15" font-weight="700" fill="var(--primary)">ROCKs ON</text>
+            <text x="458" y="148" font-size="10" fill="var(--on-surface-variant)">Respiro · Curiosità</text>
+            <text x="458" y="164" font-size="10" fill="var(--on-surface-variant)">Verità · Gentilezza</text>
+            <circle cx="420" cy="84" r="14" fill="var(--tertiary-container)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+            <text x="415" y="89" font-size="12" font-weight="700" fill="var(--on-tertiary-container)">R</text>
+            <circle cx="600" cy="84" r="14" fill="var(--tertiary-container)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+            <text x="595" y="89" font-size="12" font-weight="700" fill="var(--on-tertiary-container)">O</text>
+            <circle cx="420" cy="204" r="14" fill="var(--tertiary-container)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+            <text x="415" y="209" font-size="12" font-weight="700" fill="var(--on-tertiary-container)">C</text>
+            <circle cx="600" cy="204" r="14" fill="var(--tertiary-container)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+            <text x="595" y="209" font-size="12" font-weight="700" fill="var(--on-tertiary-container)">K</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 680 260" role="img" aria-label="Fumetto Tappa 7: Due amici connessi in modo autentico all'aperto">
+          <rect x="8" y="8" width="664" height="244" rx="12" fill="var(--primary-container)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+          <text x="24" y="32" font-size="11" font-weight="700" fill="var(--on-primary-container)">UN PASSO REALE DI CONNESSIONE SOCIALE</text>
+
+          <!-- Person 1 smiling calmly -->
+          <circle cx="240" cy="126" r="32" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+          <path d="M208 118 Q214 82 242 82 Q270 84 272 120 Z" fill="var(--comic-hair-a)"/>
+          <circle cx="230" cy="124" r="2.5" fill="var(--comic-ink)"/>
+          <circle cx="250" cy="124" r="2.5" fill="var(--comic-ink)"/>
+          <path d="M230 138 Q240 146 250 138" fill="none" stroke="var(--comic-ink)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M202 224 Q206 164 240 164 Q274 164 278 224 Z" fill="var(--comic-cloth-green)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+
+          <!-- Person 2 smiling calmly -->
+          <circle cx="440" cy="126" r="32" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+          <path d="M408 118 Q414 82 442 82 Q470 84 472 120 Z" fill="var(--comic-hair-b)"/>
+          <circle cx="430" cy="124" r="2.5" fill="var(--comic-ink)"/>
+          <circle cx="450" cy="124" r="2.5" fill="var(--comic-ink)"/>
+          <path d="M430 138 Q440 146 450 138" fill="none" stroke="var(--comic-ink)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M402 224 Q406 164 440 164 Q474 164 478 224 Z" fill="var(--comic-cloth-ochre)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+
+          <!-- Connection bridge -->
+          <path d="M294 114 Q340 86 386 114" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="6 4"/>
+          <rect x="284" y="54" width="112" height="34" rx="17" fill="var(--comic-bubble)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="302" y="75" font-size="11" font-weight="700" fill="var(--primary)">Autentici, non perfetti</text>
+        </svg>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? `` : str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

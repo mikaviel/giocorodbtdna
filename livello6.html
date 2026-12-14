@@ -1,0 +1,3063 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Livello 6: Segnalazione Sociale e Armatura — Percorso RO-DBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f9e3e2;
+      --on-error-container: #7c1f1e;
+
+      /* Shared semantic tokens */
+      --positive: #2d6a43;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Data & illustration tokens */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+      --illus-skin: #e9c9b1;
+      --illus-skin-shade: #d5ab8e;
+      --illus-hair-dark: #342f2c;
+      --illus-hair-warm: #75482e;
+      --illus-sky: #e7efe9;
+      --illus-armor: #8f9896;
+      --illus-armor-shade: #66706d;
+      --illus-bubble: #ffffff;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Narrative type scale */
+      --display-size: clamp(1.95rem, 1.3rem + 2.6vw, 3rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.9rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.75);
+      --focus-glow: 0 0 0 3px rgb(54 105 72 / 0.28);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top bar navigation */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .top-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-tertiary {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-danger {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.18;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    /* Player status pill */
+    .player-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Canopy Almanac Step Strip */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: var(--border-soft);
+    }
+    .season-strip-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .season-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .season-strip-current {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+    .season-cell.is-active {
+      outline: 2px solid var(--on-surface);
+      outline-offset: 2px;
+    }
+
+    /* Canopy Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      box-shadow: var(--shadow-soft);
+      animation: fadeUp var(--dur-long) var(--ease-out);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight .kicker {
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight .section-title {
+      color: var(--on-primary-container);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-textarea {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      line-height: 1.5;
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .field-textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+    .field-input:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-glow);
+    }
+
+    .inline-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .inline-form-row .field-group {
+      flex: 1 1 240px;
+      margin-bottom: 0;
+    }
+
+    /* Profile chips */
+    .profile-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .profile-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .profile-chip:hover {
+      background: var(--surface-container);
+      box-shadow: var(--shadow-soft);
+    }
+    .profile-chip-meta {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--primary);
+    }
+
+    /* Comic Panel Stage */
+    .stage-wrapper {
+      container-type: inline-size;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .comic-frame {
+      background: var(--background);
+      border: 2px solid var(--on-surface);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+    .comic-caption-bar {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .comic-svg-box {
+      width: 100%;
+      background: var(--illus-sky);
+      border-bottom: 2px solid var(--on-surface);
+    }
+    .comic-svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .comic-narrative {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .comic-narrative p {
+      margin: 0;
+    }
+    .comic-narrative p + p {
+      margin-top: var(--space-sm);
+    }
+
+    /* Acronym breakdown strip (PROVEs / VARIEs / DEEP) */
+    .acronym-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .acronym-tile {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .acronym-letter {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: var(--space-xs);
+    }
+    .acronym-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .acronym-desc {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Multiple Choice Options */
+    .choices-prompt {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .choices-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+    .choice-btn.is-tried-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .choice-btn.is-correct {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .choice-letter {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .choice-btn.is-correct .choice-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .choice-btn.is-tried-wrong .choice-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Psychoeducational Feedback Box */
+    .feedback-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 4px solid var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      animation: fadeUp var(--dur-short) var(--ease-out);
+    }
+    .feedback-box.is-correct {
+      border-left-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .feedback-body {
+      margin: 0;
+      max-width: 65ch;
+      line-height: 1.55;
+    }
+    .feedback-actions {
+      margin-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Reflection Box */
+    .reflection-card {
+      background: var(--background);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      animation: fadeUp var(--dur-short) var(--ease-out);
+    }
+    .reflection-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+      min-height: 1.2em;
+    }
+
+    /* Urge Surfing Interactive Widget */
+    .wave-widget {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--border-soft);
+    }
+    .wave-stage-display {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .wave-meter {
+      flex: 1 1 240px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .wave-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-short) linear;
+    }
+    .wave-cue {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Stage Footer Navigation */
+    .stage-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+
+    /* Inline status message */
+    .status-msg {
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+    }
+    .status-msg.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .status-msg.is-ok {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Clinician Area */
+    .clinician-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .metric-val {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+      margin-top: var(--space-xs);
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+    }
+    table.clinician-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.9rem;
+    }
+    .clinician-table th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    .clinician-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      color: var(--on-surface);
+      max-width: 300px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .clinician-table tr:last-child td { border-bottom: 0; }
+
+    .code-snippet {
+      background: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mobile optimization */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-md);
+      }
+      .card { padding: var(--space-md); }
+      .season-strip { padding: var(--space-sm) var(--space-md); }
+      .comic-narrative { padding: var(--space-md); }
+      .top-bar { gap: var(--space-xs); }
+      .btn { width: 100%; }
+      .top-bar .btn { width: auto; flex: 1 1 auto; }
+      .stage-nav .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-group">
+        <a href="index.html" class="btn btn-secondary btn-sm" id="btn-home-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+          <span>Menu Principale</span>
+        </a>
+        <span id="active-player-pill" class="player-badge hidden"></span>
+      </div>
+      <div class="top-bar-group">
+        <button type="button" id="btn-switch-player" class="btn btn-secondary btn-sm hidden" onclick="switchPlayerView()">
+          Cambia Giocatore
+        </button>
+        <button type="button" id="btn-toggle-clinician" class="btn btn-tertiary btn-sm" onclick="toggleClinicianView()">
+          Area Clinico
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section aria-labelledby="main-title">
+      <p class="kicker">Livello 6 · Percorso RO-DBT</p>
+      <h1 id="main-title" class="hero-title">Segnalazione Sociale e <em>Armatura</em></h1>
+      <p class="hero-lede">
+        Come riconosciamo gli scudi e le spade che usiamo per proteggerci e impariamo a comunicarci agli altri con sicurezza sociale, flessibilità e autenticità.
+      </p>
+    </section>
+
+    <!-- Almanac Step Strip -->
+    <nav id="step-strip" class="season-strip hidden" aria-label="Avanzamento tappe del Capitolo 6">
+      <div class="season-strip-meta">
+        <span class="season-strip-label">Mappa delle Tappe · Capitolo 6</span>
+        <span id="strip-current-label" class="season-strip-current">Tappa 1 di 9</span>
+      </div>
+      <div id="strip-cells" class="season-cells"></div>
+    </nav>
+
+    <!-- VIEW 1: Player Login / Multi-player Selector -->
+    <main id="view-player-select" class="card is-leaf-highlight">
+      <p class="kicker">Accesso Partecipante</p>
+      <h2 class="section-title">Chi inizia o riprende il Capitolo 6?</h2>
+      <p>
+        Inserisci il tuo nome o codice identificativo per salvare le tue scelte e le riflessioni personali in modo separato dagli altri partecipanti. Se hai già iniziato su questo dispositivo, seleziona il tuo profilo qui sotto.
+      </p>
+
+      <div class="inline-form-row" style="margin-top: var(--space-md);">
+        <div class="field-group">
+          <label for="input-player-id" class="field-label">Nome o Codice Partecipante</label>
+          <input type="text" id="input-player-id" class="field-input" maxlength="32" autocomplete="off" placeholder="Es. Giulia_04 oppure M.Rossi">
+        </div>
+        <button type="button" id="btn-start-player" class="btn btn-primary" onclick="startOrResumePlayer()">
+          Inizia / Riprendi Livello 6
+        </button>
+      </div>
+      <div id="player-login-msg" class="status-msg is-error hidden" role="alert"></div>
+
+      <div id="existing-players-box" class="hidden" style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--border-soft);">
+        <span class="field-label">Profili già salvati (tocca per riprendere)</span>
+        <div id="existing-players-list" class="profile-list"></div>
+      </div>
+    </main>
+
+    <!-- VIEW 2: Active Game Stage -->
+    <main id="view-stage" class="stage-wrapper hidden">
+      <article class="card">
+        <div class="stage-header">
+          <div>
+            <p id="stage-kicker" class="kicker">Tappa 1 di 9</p>
+            <h2 id="stage-title" class="section-title">Titolo Tappa</h2>
+          </div>
+          <span id="stage-badge" class="stage-pill">Concetto RO-DBT</span>
+        </div>
+
+        <!-- Comic Scene -->
+        <div class="comic-frame" style="margin-top: var(--space-md);">
+          <div id="comic-caption" class="comic-caption-bar">Scena Illustrata</div>
+          <div id="comic-svg-container" class="comic-svg-box"></div>
+          <div id="comic-narrative" class="comic-narrative"></div>
+        </div>
+
+        <!-- Optional Acronym Guide inside specific stages -->
+        <div id="stage-acronym-box" class="hidden"></div>
+
+        <!-- Optional Urge Surfing Interactive Widget in Stage 3 -->
+        <div id="urge-wave-box" class="wave-widget hidden" style="margin-top: var(--space-md);">
+          <p class="kicker">Laboratorio Rapido · Onda dell'Impulso</p>
+          <p style="margin: 0; font-size: 0.95rem;">
+            Prova a osservare un impulso salire e scendere in 24 secondi, senza combatterlo né eseguirlo.
+          </p>
+          <div class="wave-stage-display">
+            <button type="button" id="btn-urge-wave" class="btn btn-primary btn-sm" onclick="toggleUrgeWave()">
+              Avvia Onda (24s)
+            </button>
+            <div class="wave-meter" aria-hidden="true">
+              <div id="urge-wave-fill" class="wave-meter-fill"></div>
+            </div>
+            <span id="urge-wave-timer" class="field-label">0 / 24s</span>
+          </div>
+          <p id="urge-wave-cue" class="wave-cue">Pronto: premi Avvia per seguire il ritmo del respiro e dell'onda.</p>
+        </div>
+
+        <!-- Multiple Choice Question -->
+        <div style="margin-top: var(--space-lg);">
+          <p id="choices-prompt" class="choices-prompt">Cosa succede secondo la RO-DBT?</p>
+          <div id="choices-container" class="choices-grid"></div>
+        </div>
+
+        <!-- Feedback Area (Wrong psychoeducation OR Correct confirmation) -->
+        <div id="feedback-container" class="hidden" style="margin-top: var(--space-md);" aria-live="polite"></div>
+
+        <!-- Personal Reflection Area (unlocked when correct choice selected) -->
+        <div id="reflection-container" class="reflection-card hidden" style="margin-top: var(--space-lg);">
+          <p class="kicker">Riflessione Personale</p>
+          <div class="field-group" style="margin-bottom: var(--space-sm);">
+            <label for="reflection-textarea" id="reflection-prompt-label" class="field-label" style="text-transform: none; font-family: var(--font-body); font-size: 1rem; color: var(--on-surface); letter-spacing: 0;">
+              Domanda di riflessione
+            </label>
+            <textarea id="reflection-textarea" class="field-textarea" placeholder="Scrivi qui il tuo pensiero con sincerità e senza giudicarti..."></textarea>
+          </div>
+          <div class="inline-form-row" style="justify-content: space-between; align-items: center;">
+            <button type="button" id="btn-save-reflection" class="btn btn-primary btn-sm" onclick="saveCurrentReflection()">
+              Salva Riflessione
+            </button>
+            <span id="reflection-save-status" class="reflection-status"></span>
+          </div>
+        </div>
+
+        <!-- Stage Navigation Footer -->
+        <div class="stage-nav" style="margin-top: var(--space-lg);">
+          <button type="button" id="btn-prev-stage" class="btn btn-secondary" onclick="goToPrevStage()">
+            Tappa Precedente
+          </button>
+          <button type="button" id="btn-next-stage" class="btn btn-primary" onclick="goToNextStage()">
+            Prosegui alla Tappa Successiva
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <!-- VIEW 3: Completion Summary -->
+    <section id="view-complete" class="card is-leaf-highlight hidden">
+      <p class="kicker">Livello 6 Completato</p>
+      <h2 class="section-title">Hai completato la mappa del Capitolo 6</h2>
+      <p id="complete-summary-text">
+        Ottimo lavoro! Hai esplorato come funziona la segnalazione sociale, cosa significa abbassare l'armatura e quali strumenti pratici (Urge Surfing, PROVEs, VARIEs, DEEP e monitoraggio gentile) puoi usare ogni giorno.
+      </p>
+      <div id="complete-reflections-preview" style="margin-top: var(--space-md); display: grid; gap: var(--space-sm);"></div>
+      <div class="top-bar-group" style="margin-top: var(--space-lg);">
+        <button type="button" id="btn-review-stages" class="btn btn-secondary" onclick="reviewFromStart()">
+          Rivedi le Tappe
+        </button>
+        <a href="index.html" class="btn btn-primary">
+          Torna al Menu Principale
+        </a>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Clinician Area -->
+    <section id="view-clinician" class="card hidden" aria-labelledby="clinician-title">
+      <div class="stage-header">
+        <div>
+          <p class="kicker">Spazio Riservato · Supervisione</p>
+          <h2 id="clinician-title" class="section-title">Area Clinico — Capitolo 6</h2>
+        </div>
+        <button type="button" id="btn-close-clinician" class="btn btn-secondary btn-sm" onclick="toggleClinicianView()">
+          Torna al Gioco
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="clinician-pin-gate" style="margin-top: var(--space-md); max-width: 440px;">
+        <p style="margin-top: 0;">
+          Inserisci il PIN per consultare le riflessioni dei partecipanti, esportare il foglio Excel (.xlsx) e configurare la sincronizzazione online con Google Sheets.
+        </p>
+        <div class="inline-form-row">
+          <div class="field-group">
+            <label for="input-clinician-pin" class="field-label">PIN Clinico (predefinito: 1234)</label>
+            <input type="password" id="input-clinician-pin" class="field-input" inputmode="numeric" maxlength="12" placeholder="Inserisci PIN">
+          </div>
+          <button type="button" id="btn-unlock-clinician" class="btn btn-primary" onclick="unlockClinician()">
+            Accedi
+          </button>
+        </div>
+        <div id="clinician-pin-error" class="status-msg is-error hidden" role="alert"></div>
+      </div>
+
+      <!-- Clinician Dashboard -->
+      <div id="clinician-dashboard" class="hidden" style="margin-top: var(--space-lg); display: grid; gap: var(--space-lg);">
+        <!-- Metrics -->
+        <div class="clinician-grid">
+          <div class="metric-tile">
+            <span class="field-label">Partecipanti Registrati</span>
+            <div id="metric-participants" class="metric-val">0</div>
+          </div>
+          <div class="metric-tile">
+            <span class="field-label">Percorsi Completati</span>
+            <div id="metric-completed" class="metric-val">0</div>
+          </div>
+          <div class="metric-tile">
+            <span class="field-label">Riflessioni Raccolte</span>
+            <div id="metric-reflections" class="metric-val">0</div>
+          </div>
+        </div>
+
+        <!-- Export Controls -->
+        <div style="background: var(--background); padding: var(--space-md); border-radius: var(--rounded-lg); border: var(--border-soft);">
+          <p class="kicker">Esportazione Dati</p>
+          <h3 style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline);">File Excel — Foglio "Capitolo 6"</h3>
+          <p style="margin: 0 0 var(--space-md) 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+            Genera un file <strong>.xlsx</strong> con la scheda denominata <strong>Capitolo 6</strong>: nomi/codici dei partecipanti sulle colonne e domande di riflessione sulle righe.
+          </p>
+          <div class="top-bar-group">
+            <button type="button" id="btn-export-xlsx" class="btn btn-primary" onclick="exportCapitolo6Xlsx()">
+              Esporta Excel (.xlsx)
+            </button>
+            <button type="button" id="btn-export-csv" class="btn btn-secondary" onclick="exportCapitolo6Csv()">
+              Esporta CSV (Compatibile)
+            </button>
+          </div>
+          <div id="export-status-msg" class="status-msg is-ok hidden"></div>
+        </div>
+
+        <!-- Reflections Matrix Table -->
+        <div>
+          <p class="kicker">Matrice Risposte</p>
+          <h3 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline);">Riflessioni per Partecipante e Domanda</h3>
+          <div id="clinician-empty-state" class="status-msg is-ok hidden">
+            Nessun partecipante ha ancora salvato risposte in questa sessione. Avvia il percorso dalla schermata principale per visualizzare i dati qui.
+          </div>
+          <div id="clinician-table-wrap" class="table-scroll">
+            <table class="clinician-table" id="clinician-matrix-table">
+              <thead id="clinician-table-head"></thead>
+              <tbody id="clinician-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Google Apps Script Sync Config -->
+        <div style="background: var(--background); padding: var(--space-md); border-radius: var(--rounded-lg); border: var(--border-soft);">
+          <p class="kicker">Sincronizzazione Online</p>
+          <h3 style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline);">Google Apps Script → Scheda "Capitolo 6"</h3>
+          <p style="margin: 0 0 var(--space-md) 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+            Incolla l'URL della tua Web App Google Apps Script per inviare automaticamente ogni risposta salvata dai pazienti nella scheda <strong>Capitolo 6</strong> del tuo Google Sheet.
+          </p>
+
+          <div class="field-group">
+            <label for="input-apps-script-url" class="field-label">URL Web App Google Apps Script (es. script.google.com/macros/s/.../exec)</label>
+            <input type="url" id="input-apps-script-url" class="field-input" placeholder="Incolla l'URL completo della Web App /exec">
+          </div>
+
+          <div class="top-bar-group">
+            <button type="button" id="btn-save-script-url" class="btn btn-primary btn-sm" onclick="saveAppsScriptConfig()">
+              Salva URL e Attiva Invio Automatico
+            </button>
+            <button type="button" id="btn-sync-all-now" class="btn btn-secondary btn-sm" onclick="syncAllResponsesNow()">
+              Invia Tutte le Risposte Ora
+            </button>
+          </div>
+          <div id="sync-status-msg" class="status-msg is-ok hidden" style="margin-top: var(--space-sm);"></div>
+
+          <details style="margin-top: var(--space-md);">
+            <summary style="cursor: pointer; font-weight: 700; color: var(--primary);">
+              Mostra codice Google Apps Script pronto per la scheda "Capitolo 6"
+            </summary>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant); margin: var(--space-sm) 0 0 0;">
+              Nel tuo Google Sheet vai su Estensioni → Apps Script, incolla questo codice e pubblica come Web App (Accesso: Chiunque).
+            </p>
+            <div class="code-snippet" id="apps-script-code-box">function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetName = data.sheetName || "Capitolo 6";
+  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+
+  // Intestazione colonna A se foglio vuoto
+  if (sheet.getLastRow() === 0) {
+    sheet.getRange(1, 1).setValue("Domanda / Riflessione (Capitolo 6)");
+  }
+
+  // Trova o crea colonna del partecipante (ascissa)
+  var lastCol = Math.max(1, sheet.getLastColumn());
+  var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  var colIdx = headers.indexOf(data.participantId) + 1;
+  if (colIdx === 0) {
+    colIdx = lastCol + 1;
+    sheet.getRange(1, colIdx).setValue(data.participantId);
+  }
+
+  // Trova o crea riga della domanda (ordinata)
+  var lastRow = Math.max(1, sheet.getLastRow());
+  var rows = sheet.getRange(1, 1, lastRow, 1).getValues().map(function(r) { return r[0]; });
+  var rowLabel = data.questionId + " - " + data.questionLabel;
+  var rowIdx = rows.indexOf(rowLabel) + 1;
+  if (rowIdx === 0) {
+    rowIdx = lastRow + 1;
+    sheet.getRange(rowIdx, 1).setValue(rowLabel);
+  }
+
+  sheet.getRange(rowIdx, colIdx).setValue(data.answer);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</div>
+          </details>
+        </div>
+
+        <!-- Clinician Settings & Reset -->
+        <div style="background: var(--background); padding: var(--space-md); border-radius: var(--rounded-lg); border: var(--border-soft);">
+          <p class="kicker">Sicurezza & Manutenzione</p>
+          <div class="inline-form-row">
+            <div class="field-group">
+              <label for="input-new-pin" class="field-label">Cambia PIN Clinico</label>
+              <input type="password" id="input-new-pin" class="field-input" inputmode="numeric" maxlength="12" placeholder="Nuovo PIN (es. 4820)">
+            </div>
+            <button type="button" id="btn-change-pin" class="btn btn-secondary btn-sm" onclick="changeClinicianPin()">
+              Aggiorna PIN
+            </button>
+            <button type="button" id="btn-reset-all-data" class="btn btn-danger btn-sm" onclick="resetAllAppData(this)">
+              Cancella Tutti i Profili
+            </button>
+          </div>
+          <div id="clinician-settings-msg" class="status-msg is-ok hidden"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATI CLINICI E TAPPE DEL CAPITOLO 6 (RO-DBT PER DISTURBI ALIMENTARI)
+    // =========================================================================
+
+    const DEFAULT_PIN = `1234`;
+
+    const REFLECTION_QUESTIONS = [
+      {
+        id: `R1`,
+        stageTitle: `Tappa 1 · Cani da caccia, spade e scudi`,
+        label: `Qual è la tua "armatura" principale (spada o scudo) nelle situazioni sociali o legate al cibo, e come pensi che la percepiscano gli altri?`
+      },
+      {
+        id: `R2`,
+        stageTitle: `Tappa 2 · Il perfezionismo come armatura`,
+        label: `In quali momenti usi il perfezionismo per proteggerti dal giudizio o dalla vulnerabilità, e cosa ti fa perdere sul piano relazionale?`
+      },
+      {
+        id: `R3`,
+        stageTitle: `Tappa 3 · Urge Surfing (Navigare l'impulso)`,
+        label: `Quale impulso ti mette più spesso alla prova e quali sensazioni fisiche noti nel corpo quando sale come un'onda?`
+      },
+      {
+        id: `R4`,
+        stageTitle: `Tappa 5 · Abilità Flexible Mind PROVEs`,
+        label: `Pensa a una situazione recente in cui hai nascosto o mascherato ciò che provavi: come potresti comunicarlo con PROVEs (Contesto, Emozione senza colpa, Bisogni dell'altro, Valori)?`
+      },
+      {
+        id: `R5`,
+        stageTitle: `Tappa 7 · Abilità Moving Forward with VARIEs`,
+        label: `Quale piccola regola rigida o abitudine iper-cauta vorresti mettere alla prova questa settimana applicando VARIEs (lasciando andare la pianificazione compulsiva)?`
+      },
+      {
+        id: `R6`,
+        stageTitle: `Tappa 8 · Stile distante e Flexible Mind Is DEEP`,
+        label: `In quale relazione tendi a tenere le distanze e quale segnale non verbale (sguardo, postura, tono, parole) puoi rendere più aperto usando DEEP?`
+      },
+      {
+        id: `R7`,
+        stageTitle: `Tappa 9 · Monitoraggio della segnalazione sociale`,
+        label: `Quale segnale sociale concreto scegli di osservare nei prossimi giorni (es. "lasciar correre", condividere un dubbio, chiedere aiuto) con curiosità e senza giudicarti?`
+      }
+    ];
+
+    const STAGES = [
+      {
+        id: 1,
+        shortLabel: `1`,
+        title: `Cani da caccia, spade e scudi`,
+        badge: `Segnalazione Sociale`,
+        caption: `Scena 1 · Il segnale invisibile`,
+        narrative: `È ricreazione o pausa con gli amici. Giulia sente una forte tensione interna dopo un commento sull'aspetto fisico, ma indossa subito uno scudo silenzioso: schiena rigida, sorriso tirato e sguardo fisso sul telefono. I suoi amici però "fiutano" che qualcosa non torna e si allontanano incerti.`,
+        prompt: `Perché gli amici si sentono a disagio e prendono le distanze anche se Giulia non ha detto nulla di offensivo?`,
+        reflectionId: `R1`,
+        choices: [
+          {
+            id: `a`,
+            text: `Perché gli esseri umani sono come "cani da caccia" per i segnali sociali: percepiscono l'incongruenza e l'armatura (scudo), sentendosi respinti o tenuti fuori.`,
+            isCorrect: true,
+            feedbackTitle: `Esatto! La segnalazione sociale parla sempre`,
+            feedback: `In RO-DBT la segnalazione sociale include postura, tono, micro-espressioni e silenzi. La nostra armatura può essere uno "scudo" (nascondersi dietro un finto "va tutto bene", evitare lo sguardo) oppure una "spada" (risposte fredde, sarcasmo o perfezionismo difensivo). Anche quando pensiamo di non disturbare, gli altri fiutano l'armatura e la leggono come chiusura o rifiuto.`
+          },
+          {
+            id: `b`,
+            text: `Perché Giulia avrebbe dovuto evitare del tutto la pausa e restare da sola finché non si sentiva completamente calma.`,
+            isCorrect: false,
+            feedbackTitle: `Attenzione alla trappola dell'isolamento`,
+            feedback: `Evitare gli altri finché non siamo "perfettamente calmi" è un altro tipo di scudo protettivo. Così confermiamo al cervello che le relazioni sono pericolose e perdiamo occasioni preziose per ricevere supporto e sicurezza sociale.`
+          },
+          {
+            id: `c`,
+            text: `Perché gli altri riescono a leggere i pensieri precisi di Giulia sul cibo e la stanno giudicando severamente.`,
+            isCorrect: false,
+            feedbackTitle: `Non è lettura del pensiero`,
+            feedback: `Gli altri non conoscono i nostri pensieri privati, ma captano il segnale emotivo esterno (tensione, chiusura, sguardo evitante) come dei cani da caccia. Spesso interpretano quella chiusura come disinteresse o fastidio verso di loro, non come un giudizio su di noi.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortLabel: `2`,
+        title: `Il perfezionismo come armatura`,
+        badge: `Armatura Protettiva`,
+        caption: `Scena 2 · Tutto deve essere impeccabile`,
+        narrative: `Marco è stato invitato a una pizza improvvisata dopo scuola. Dentro di sé vorrebbe andarci, ma teme di non poter calcolare tutto o di fare una brutta figura. Così risponde freddo: "Ho ancora tre schede da perfezionare, non posso sprecare tempo."`,
+        prompt: `In che modo il perfezionismo sta agendo qui come un'armatura secondo la RO-DBT?`,
+        reflectionId: `R2`,
+        choices: [
+          {
+            id: `a`,
+            text: `Dimostra che Marco ha semplicemente valori scolastici più alti e maturi rispetto ai suoi coetanei.`,
+            isCorrect: false,
+            feedbackTitle: `Quando lo standard diventa uno scudo`,
+            feedback: `Tenere ai propri impegni è positivo, ma qui il perfezionismo serve a proteggersi dall'incertezza e dalla vulnerabilità sociale. Quando "dover essere impeccabili" ci impedisce di vivere legami e flessibilità, diventa una corazza che isola.`
+          },
+          {
+            id: `b`,
+            text: `Funge da scudo contro la paura di sbagliare o perdere il controllo, ma trasmette agli altri superiorità o freddezza e lo priva di connessione.`,
+            isCorrect: true,
+            feedbackTitle: `Centrato! Il costo nascosto del perfezionismo`,
+            feedback: `Il perfezionismo nasce spesso per evitare critiche, vergogna o ansia. Tuttavia, segnalare agli altri che "non sbagliamo mai" o che "abbiamo tutto sotto controllo" alza un muro: gli amici possono sentirsi giudicati o non necessari, riducendo l'intimità.`
+          },
+          {
+            id: `c`,
+            text: `È l'unico modo sano per proteggersi dall'ansia prima di uscire a cena con gli amici.`,
+            isCorrect: false,
+            feedbackTitle: `Protezione a breve termine, solitudine a lungo termine`,
+            feedback: `Rinunciare e rifugiarsi nelle regole abbassa l'ansia per dieci minuti, ma rafforza l'iper-controllo. Togliere un po' di armatura significa tollerare l'imperfezione per avvicinarsi a ciò che conta davvero: l'amicizia.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortLabel: `3`,
+        title: `Urge Surfing: navigare l'impulso`,
+        badge: `Urge Surfing`,
+        caption: `Scena 3 · L'onda che sale dopo un pasto o una critica`,
+        narrative: `Dopo pranzo in famiglia, arriva un commento inaspettato ("Oggi sembri un po' silenziosa"). Subito sale un'onda fortissima: cuore accelerato, nodo allo stomaco e l'impulso urgente di alzarsi di scatto, correre in camera e chiudere la porta a chiave o controllare il corpo.`,
+        prompt: `Come si applica l'abilità di Urge Surfing in questo momento?`,
+        reflectionId: `R3`,
+        hasUrgeWave: true,
+        choices: [
+          {
+            id: `a`,
+            text: `Bisogna combattere l'impulso con forza di volontà dicendosi "Non devo sentirlo, è sbagliato!" finché non sparisce.`,
+            isCorrect: false,
+            feedbackTitle: `Combattere l'onda spesso la ingigantisce`,
+            feedback: `In RO-DBT giudicare l'impulso come "sbagliato" o lottarci contro aumenta la tensione fisiologica. Gli impulsi sono onde biologiche temporanee: più cerchiamo di sopprimerli con rigidità, più diventano rumorosi.`
+          },
+          {
+            id: `b`,
+            text: `Conviene assecondare subito l'impulso una volta sola per far passare l'ansia più in fretta.`,
+            isCorrect: false,
+            feedbackTitle: `Assecondare l'impulso rinforza il circuito`,
+            feedback: `Quando agiamo l'impulso di fuga, restrizione o controllo, il cervello impara che l'unica via d'uscita è quella reazione automatica. L'onda si abbassa subito, ma tornerà più alta la volta successiva.`
+          },
+          {
+            id: `c`,
+            text: `Si osservano le sensazioni fisiche nel corpo come un'onda del mare: notare che sale, raggiunge un picco e poi scende naturalmente senza dover agire.`,
+            isCorrect: true,
+            feedbackTitle: `Ottimo! Stai surfando l'onda`,
+            feedback: `Urge Surfing significa stare in equilibrio sull'impulso con curiosità non giudicante: "Sento calore al viso e tensione alle mani". Ogni impulso, se non viene alimentato dall'azione, raggiunge un picco e poi decresce da solo.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortLabel: `4`,
+        title: `Espressione emotiva inibita o non genuina`,
+        badge: `Maschere Emotive`,
+        caption: `Scena 4 · Il sorriso che nasconde la tempesta`,
+        narrative: `Un'amica cancella all'ultimo minuto un appuntamento importante per Elena. Elena si sente ferita e delusa, ma al telefono usa una voce allegra e finta: "Tranquilla! Anzi, meglio così, avevo mille cose da fare!". Poi riattacca e si sente invisibile.`,
+        prompt: `Qual è il meccanismo chiave dietro questa espressione emotiva non genuina?`,
+        reflectionId: null,
+        choices: [
+          {
+            id: `a`,
+            text: `Nascondere o mascherare l'emozione protegge dal conflitto immediato, ma impedisce all'amica di capire il bisogno reale e genera solitudine.`,
+            isCorrect: true,
+            feedbackTitle: `Esatto! Il paradosso della maschera gentile`,
+            feedback: `L'espressione inibita (trattenere tutto) o non genuina (fingere allegria quando si è feriti) viene spesso usata per non "pesare" o non sembrare bisognosi. Ma così togliamo all'altro la possibilità di riparare e restiamo soli con la ferita.`
+          },
+          {
+            id: `b`,
+            text: `Elena ha reagito nel modo più maturo possibile perché mostrare delusione rovina sempre le amicizie.`,
+            isCorrect: false,
+            feedbackTitle: `La vulnerabilità sana costruisce vicinanza`,
+            feedback: `Esprimere delusione con rispetto non distrugge i legami autentici: li rende veri. Quando fingiamo che "vada sempre tutto bene", gli altri possono sentirsi distanti o smettere di accorgersi di ciò che conta per noi.`
+          },
+          {
+            id: `c`,
+            text: `L'alternativa sarebbe stata esplodere con rabbia accusando l'amica di essere egoista.`,
+            isCorrect: false,
+            feedbackTitle: `Tra il silenzio finto e l'attacco c'è una terza via`,
+            feedback: `La mente iper-controllata spesso oscilla tra "ingoiare tutto col sorriso" o temere di esplodere. Nel prossimo passaggio vedremo l'abilità PROVEs: un modo calmo, chiaro e rispettoso per dire la verità senza accusare.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortLabel: `5`,
+        title: `Abilità Flexible Mind PROVEs`,
+        badge: `Flexible Mind PROVEs`,
+        caption: `Scena 5 · Esprimersi con chiarezza e rispetto`,
+        narrative: `Elena decide di togliere la maschera senza aggredire l'amica. Vuole usare l'abilità PROVEs del Capitolo 6 per esprimere ciò che prova restando fedele ai suoi valori di amicizia e sincerità.`,
+        prompt: `Quale risposta applica davvero i passi di Flexible Mind PROVEs (Contesto, Emozione senza colpa, Bisogni dell'altro, Valori, Self-Enquiry)?`,
+        reflectionId: `R4`,
+        acronymType: `PROVES`,
+        choices: [
+          {
+            id: `a`,
+            text: `"Mi dai sempre buca all'ultimo momento e non ti importa mai di come mi sento!"`,
+            isCorrect: false,
+            feedbackTitle: `Qui manca la parte "senza incolpare" (Reveal without blaming)`,
+            feedback: `Usare parole assolute ("sempre", "mai") e attribuire intenzioni all'altro attiva la difesa dell'interlocutore. PROVEs ci invita a parlare della nostra emozione e del fatto concreto, riconoscendo anche la prospettiva dell'altro.`
+          },
+          {
+            id: `b`,
+            text: `"Quando oggi hai spostato il nostro incontro (P), ci sono rimasta male perché ci tenevo molto (R). Capisco che hai avuto un imprevisto urgente (O); per me la nostra amicizia è importante, ti va di fissare un altro giorno? (V)"`,
+            isCorrect: true,
+            feedbackTitle: `Perfetto! Questo è PROVEs in azione`,
+            feedback: `Elena descrive il fatto in breve (Provide), rivela la propria emozione senza accusare (Reveal), riconosce i bisogni dell'altra persona (Other), si guida con i propri valori (Valued goals) e poi può valutare con Self-Enquiry se serve aggiungere altro (Enquiry).`
+          },
+          {
+            id: `c`,
+            text: `"Scusami se ti scrivo, so che sono esagerata e pesante, ma forse oggi non dovevamo vederci comunque."`,
+            isCorrect: false,
+            feedbackTitle: `Svalutare i propri bisogni rimette l'armatura`,
+            feedback: `Chiedere scusa per il fatto stesso di avere un'emozione significa nascondere di nuovo il proprio segnale sociale. PROVEs ti aiuta a dare dignità sia ai tuoi sentimenti sia a quelli dell'altra persona.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortLabel: `6`,
+        title: `Comportamento iper-cauto, rigido e guidato da regole`,
+        badge: `Rigidità & Regole`,
+        caption: `Scena 6 · La prigione del "devo seguire il piano"`,
+        narrative: `Sabato pomeriggio gli amici decidono all'improvviso di cambiare programma e fermarsi in una pasticceria che non era prevista. Luca si blocca: ha bisogno di sapere prima ingredienti, orari e ogni dettaglio. Sente l'impulso di inventare una scusa e tornare a casa.`,
+        prompt: `Cosa sta succedendo al comportamento di Luca in questo momento?`,
+        reflectionId: null,
+        choices: [
+          {
+            id: `a`,
+            text: `Sta seguendo la modalità iper-cauta e guidata da regole: la pianificazione compulsiva serve a evitare l'incertezza, ma gli impedisce di partecipare alla vita reale.`,
+            isCorrect: true,
+            feedbackTitle: `Esatto! Le regole rigide restringono il mondo`,
+            feedback: `Nell'iper-controllo le regole ("posso fare solo ciò che ho pianificato e verificato prima") danno un'illusione di sicurezza, ma trasformano gli imprevisti sociali in minacce e bloccano la spontaneità e il gioco.`
+          },
+          {
+            id: `b`,
+            text: `È giusto rifiutare perché nella vita bisogna pianificare ogni dettaglio alimentare ed emotivo con almeno 24 ore di anticipo.`,
+            isCorrect: false,
+            feedbackTitle: `La vita reale è fatta anche di imprevisti`,
+            feedback: `Pianificare troppo riduce l'ansia momentanea, ma alimenta la paura del nuovo. Recuperare flessibilità significa allenarsi a tollerare piccoli cambi di programma insieme agli altri.`
+          },
+          {
+            id: `c`,
+            text: `Significa che Luca non vuole davvero bene ai suoi amici e preferisce stare a casa.`,
+            isCorrect: false,
+            feedbackTitle: `Non è mancanza di affetto, è iper-controllo`,
+            feedback: `Spesso chi appare rigido o "freddo" desidera molto partecipare, ma è frenato dall'allarme interno davanti all'imprevisto. Riconoscere questo meccanismo senza giudicarsi è il primo passo per cambiare.`
+          }
+        ]
+      },
+      {
+        id: 7,
+        shortLabel: `7`,
+        title: `Muoversi avanti con VARIEs`,
+        badge: `Handout VARIEs`,
+        caption: `Scena 7 · Pronti a rompere qualche regola rigida?`,
+        narrative: `Luca decide di provare l'abilità VARIEs per non fuggire davanti al cambio di programma. Prima attiva il proprio sistema di sicurezza sociale (respiro lento, spalle morbide, piccolo sorriso) e si prepara a compiere un piccolo passo nuovo.`,
+        prompt: `Quale passaggio è fondamentale nella lettera "R" (Relinquish) e "I" (Initiate) di VARIEs?`,
+        reflectionId: `R5`,
+        acronymType: `VARIES`,
+        choices: [
+          {
+            id: `a`,
+            text: `Preparare mentalmente ogni singola frase da dire al cameriere per 20 minuti prima di entrare nel locale.`,
+            isCorrect: false,
+            feedbackTitle: `Questa è preparazione compulsiva!`,
+            feedback: `Ripassare tutto nella testa mantiene attivo il sistema di minaccia e la rigidità. La "R" di VARIEs chiede proprio il contrario: rinunciare (Relinquish) alle prove mentali e alla pianificazione ossessiva.`
+          },
+          {
+            id: `b`,
+            text: `Aspettare che tutta la paura sia scomparsa a zero prima di entrare con gli amici.`,
+            isCorrect: false,
+            feedbackTitle: `La sicurezza cresce agendo, non aspettando`,
+            feedback: `Se aspettiamo zero ansia, non iniziamo mai il nuovo comportamento. Con VARIEs attiviamo prima i segnali fisici di calma e poi agiamo anche con un po' di farfalle nello stomaco.`
+          },
+          {
+            id: `c`,
+            text: `Rinunciare alla pianificazione compulsiva (R), attivare il sistema di sicurezza sociale e iniziare il nuovo comportamento (I), valutando poi senza giudizio (E).`,
+            isCorrect: true,
+            feedbackTitle: `Bravissimo! Così si spezza la rigidità`,
+            feedback: `VARIEs ci guida passo dopo passo: Visualizzare il passo, verificare l'Accuratezza dell'esitazione, Rinunciare alle prove mentali compulsive, attivare la sicurezza sociale e Iniziare, e infine Valutare con gentilezza cosa è accaduto davvero.`
+          }
+        ]
+      },
+      {
+        id: 8,
+        shortLabel: `8`,
+        title: `Stile distante e Flexible Mind Is DEEP`,
+        badge: `Flexible Mind Is DEEP`,
+        caption: `Scena 8 · Abbassare il ponte levatoio`,
+        narrative: `Un compagno di squadra nota che Sofia è giù di morale e le chiede con sincerità: "Ehi, come stai oggi? Ti vedo pensierosa." L'abitudine automatica di Sofia è rispondere "Tutto ok" con tono neutro e allontanarsi per non sembrare fragile.`,
+        prompt: `Come aiuta l'abilità "Flexible Mind Is DEEP" a trasformare uno stile distante in vicinanza autentica?`,
+        reflectionId: `R6`,
+        acronymType: `DEEP`,
+        choices: [
+          {
+            id: `a`,
+            text: `Determinando il proprio obiettivo di valore (D), allineando segnali non verbali aperti alle parole (E), esaminando l'esito con Self-Enquiry (E) e praticando spesso (P).`,
+            isCorrect: true,
+            feedbackTitle: `Esatto! Parole e corpo segnalano apertura insieme`,
+            feedback: `Quando il nostro stile è distante, diciamo "mi va bene" ma con braccia conserte e sguardo basso. DEEP ci insegna a scegliere un valore (es. vicinanza), esprimere con corpo e voce coerenti ("A dire il vero sono un po' stanca, grazie che me lo chiedi"), osservare cosa succede e allenarci spesso.`
+          },
+          {
+            id: `b`,
+            text: `Raccontando ogni dettaglio doloroso della propria storia clinica al primo conoscente che passa.`,
+            isCorrect: false,
+            feedbackTitle: `Apertura non significa perdere i confini`,
+            feedback: `DEEP non chiede di svelare tutto a chiunque: la "D" (Determine) parte proprio dai tuoi obiettivi di valore e dal contesto, scegliendo cosa è appropriato e autentico condividere in quella relazione.`
+          },
+          {
+            id: `c`,
+            text: `Mantenendo un volto completamente impassibile così da apparire sempre forti e indipendenti.`,
+            isCorrect: false,
+            feedbackTitle: `L'impassibilità tiene gli altri lontani`,
+            feedback: `Mostrarsi sempre "invulnerabili" comunica "non ho bisogno di nessuno". Piccoli segnali di apertura — un contatto visivo caldo, un accenno di verità — invitano gli altri dentro il nostro mondo.`
+          }
+        ]
+      },
+      {
+        id: 9,
+        shortLabel: `9`,
+        title: `Monitoraggio della segnalazione sociale`,
+        badge: `Worksheet 6.8 · Pratica`,
+        caption: `Scena 9 · "Lasciar correre" giorno per giorno`,
+        narrative: `Alla fine della settimana, guardi il tuo diario della segnalazione sociale (come quello di Stephanie nel workbook: "Let the chips fall where they may" — lasciare che le cose vadano come devono andare). Ci sono giorni "Sì" e giorni "No".`,
+        prompt: `Qual è lo spirito corretto con cui compilare il monitoraggio settimanale della segnalazione sociale?`,
+        reflectionId: `R7`,
+        choices: [
+          {
+            id: `a`,
+            text: `Ottenere "Sì" tutti i giorni della settimana, altrimenti significa che si è fallito il capitolo.`,
+            isCorrect: false,
+            feedbackTitle: `Attenzione: il perfezionismo sta rientrando dalla finestra!`,
+            feedback: `Trasformare il monitoraggio in un voto scolastico perfetto è il contrario della Mente Flessibile. I giorni "No" non sono fallimenti, ma dati utili per capire quando l'armatura si attiva ancora.`
+          },
+          {
+            id: `b`,
+            text: `Osservare con curiosità scientifica e senza giudizio quando abbiamo lasciato andare l'armatura e quando no, imparando dai tentativi.`,
+            isCorrect: true,
+            feedbackTitle: `Meraviglioso! Curiosità invece di autocritica`,
+            feedback: `Il monitoraggio serve a notare i nostri segnali reali nella vita quotidiana. Anche un piccolo "Sì" — rilassare le spalle, lasciare che una situazione vada come va, condividere un pensiero — è un grande passo di flessibilità.`
+          },
+          {
+            id: `c`,
+            text: `Compilare la tabella solo a fine mese cercando di ricordare tutto a memoria per non sbagliare.`,
+            isCorrect: false,
+            feedbackTitle: `Piccoli passi quotidiani`,
+            feedback: `Osservare giorno per giorno, in modo leggero e breve, allena la consapevolezza in tempo reale molto più di un bilancio rigido fatto a posteriori.`
+          }
+        ]
+      }
+    ];
+
+    const ACRONYM_DATA = {
+      PROVES: [
+        { letter: `P`, title: `Provide`, desc: `Descrivi brevemente la circostanza di base in modo oggettivo.` },
+        { letter: `R`, title: `Reveal`, desc: `Rivela le tue emozioni riguardo alla situazione, senza incolpare l'altro.` },
+        { letter: `O`, title: `Other`, desc: `Riconosci i bisogni, i limiti e i desideri dell'altra persona.` },
+        { letter: `V`, title: `Valued goals`, desc: `Usa i tuoi obiettivi di valore per guidare come comunichi i tuoi bisogni.` },
+        { letter: `E`, title: `Enquiry`, desc: `Pratica il Self-Enquiry per capire se ripetere o meno la tua richiesta.` }
+      ],
+      VARIES: [
+        { letter: `V`, title: `Visualize`, desc: `Visualizza il nuovo comportamento descrivendo emozioni, pensieri e sensazioni.` },
+        { letter: `A`, title: `Accuracy`, desc: `Verifica l'accuratezza della tua esitazione, avversione o evitamento.` },
+        { letter: `R`, title: `Relinquish`, desc: `Rinuncia alla pianificazione compulsiva, alle prove mentali o alla preparazione eccessiva.` },
+        { letter: `I`, title: `Initiate`, desc: `Attiva il sistema di sicurezza sociale (calma corporea) e inizia il nuovo comportamento.` },
+        { letter: `E`, title: `Evaluate`, desc: `Valuta l'esito reale in modo non giudicante, con curiosità.` }
+      ],
+      DEEP: [
+        { letter: `D`, title: `Determine`, desc: `Determina il tuo obiettivo di valore e l'emozione che vuoi esprimere.` },
+        { letter: `E`, title: `Express`, desc: `Esprimi in modo efficace allineando i segnali non verbali ai tuoi valori.` },
+        { letter: `E`, title: `Examine`, desc: `Usa il Self-Enquiry per esaminare l'esito della comunicazione e imparare.` },
+        { letter: `P`, title: `Practice`, desc: `Pratica frequentemente l'espressione aperta in piccoli gesti quotidiani.` }
+      ]
+    };
+
+    // =========================================================================
+    // ILLUSTRAZIONI A FUMETTO SVG STATICHE PER OGNI TAPPA
+    // =========================================================================
+
+    function buildComicSvg(stageId) {
+      if (stageId === 1) {
+        return `<svg viewBox="0 0 640 270" role="img" aria-label="Fumetto: ragazza con uno scudo protettivo mentre due amici percepiscono la chiusura">
+          <rect width="640" height="270" fill="var(--illus-sky)"/>
+          <rect y="205" width="640" height="65" fill="var(--surface-container-high)"/>
+          <!-- Protagonista con scudo -->
+          <circle cx="195" cy="96" r="28" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M167 92 Q180 62 222 86 Q226 116 218 124 Q195 104 167 92Z" fill="var(--illus-hair-dark)"/>
+          <line x1="184" y1="93" x2="193" y2="93" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="201" y1="93" x2="210" y2="93" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="188" y1="108" x2="206" y2="108" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M164 132 L226 132 L232 212 L158 212 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Scudo davanti al petto -->
+          <path d="M150 138 L240 138 L234 196 L195 224 L156 196 Z" fill="var(--illus-armor)" stroke="var(--on-surface)" stroke-width="3"/>
+          <path d="M195 144 L232 144 L227 192 L195 215 Z" fill="var(--illus-armor-shade)" opacity="0.5"/>
+          <text x="195" y="182" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--background)">SCUDO</text>
+          <!-- Nuvola protagonista -->
+          <rect x="44" y="20" width="218" height="44" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="153" y="47" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">"Va tutto bene, non serve niente."</text>
+          <!-- Amici "cani da caccia" che percepiscono il segnale -->
+          <circle cx="430" cy="102" r="24" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M406 96 Q430 68 454 96" fill="var(--illus-hair-warm)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="422" cy="101" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="438" cy="101" r="2.2" fill="var(--on-surface)"/>
+          <path d="M423 114 Q430 110 437 114" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M404 134 L456 134 L462 212 L398 212 Z" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="516" cy="106" r="24" fill="var(--illus-skin-shade)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M492 100 Q516 74 540 100" fill="var(--illus-hair-dark)"/>
+          <circle cx="508" cy="105" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="524" cy="105" r="2.2" fill="var(--on-surface)"/>
+          <path d="M492 138 L540 138 L546 212 L486 212 Z" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Onde di percezione -->
+          <path d="M275 130 Q295 118 315 130" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <path d="M285 150 Q315 136 345 150" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <rect x="358" y="24" width="246" height="44" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="481" y="51" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">"Sembra chiusa... meglio lasciarla stare."</text>
+        </svg>`;
+      }
+      if (stageId === 2) {
+        return `<svg viewBox="0 0 640 270" role="img" aria-label="Fumetto: ragazzo dietro una pila di schede perfette che declina un invito">
+          <rect width="640" height="270" fill="var(--illus-sky)"/>
+          <rect y="195" width="640" height="75" fill="var(--surface-container-high)"/>
+          <!-- Scrivania e pila di regole -->
+          <rect x="115" y="170" width="215" height="26" rx="4" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <rect x="260" y="122" width="54" height="48" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="270" y1="134" x2="304" y2="134" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="270" y1="146" x2="304" y2="146" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="270" y1="158" x2="296" y2="158" stroke="var(--primary)" stroke-width="2.5"/>
+          <!-- Protagonista con aura di corazza geometrica -->
+          <polygon points="195,58 248,96 248,170 142,170 142,96" fill="none" stroke="var(--illus-armor-shade)" stroke-width="3" stroke-dasharray="6 4"/>
+          <circle cx="195" cy="98" r="26" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M169 92 Q195 66 221 92" fill="var(--illus-hair-dark)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <line x1="183" y1="95" x2="192" y2="97" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <line x1="198" y1="97" x2="207" y2="95" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M167 128 L223 128 L227 170 L163 170 Z" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <rect x="34" y="18" width="276" height="44" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="172" y="45" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">"Devo rifare tutto perfetto, non posso uscire."</text>
+          <!-- Amico alla porta -->
+          <circle cx="495" cy="104" r="25" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M470 98 Q495 70 520 98" fill="var(--illus-hair-warm)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="487" cy="104" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="503" cy="104" r="2.2" fill="var(--on-surface)"/>
+          <path d="M487 116 Q495 121 503 116" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M466 135 L524 135 L530 212 L460 212 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <rect x="372" y="22" width="236" height="44" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="490" y="49" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">"Vieni a prendere una pizza con noi?"</text>
+        </svg>`;
+      }
+      if (stageId === 3) {
+        return `<svg viewBox="0 0 640 270" role="img" aria-label="Fumetto: ragazza in equilibrio su una tavola da surf sopra un'onda dell'impulso">
+          <rect width="640" height="270" fill="var(--illus-sky)"/>
+          <!-- Onda grande -->
+          <path d="M0 190 Q140 95 270 140 Q370 175 450 120 Q535 65 640 155 L640 270 L0 270 Z" fill="var(--data-4)" opacity="0.28"/>
+          <path d="M0 210 Q150 115 295 162 Q405 198 495 148 Q565 112 640 185 L640 270 L0 270 Z" fill="var(--primary)" opacity="0.85"/>
+          <!-- Tavola da surf -->
+          <ellipse cx="320" cy="158" rx="64" ry="11" transform="rotate(-10 320 158)" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Surfista calma -->
+          <circle cx="318" cy="78" r="22" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M296 74 Q318 48 340 74" fill="var(--illus-hair-dark)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="311" cy="78" r="2" fill="var(--on-surface)"/>
+          <circle cx="325" cy="78" r="2" fill="var(--on-surface)"/>
+          <path d="M312 87 Q318 91 324 87" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M298 103 L338 103 L334 148 L302 148 Z" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <line x1="298" y1="112" x2="264" y2="122" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="338" y1="112" x2="372" y2="104" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+          <!-- Etichette osservative -->
+          <rect x="40" y="34" width="196" height="40" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="138" y="59" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">"Sento l'onda che sale..."</text>
+          <rect x="394" y="34" width="212" height="40" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="500" y="59" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">"...la osservo senza scappare."</text>
+        </svg>`;
+      }
+      if (stageId === 4) {
+        return `<svg viewBox="0 0 640 270" role="img" aria-label="Fumetto: ragazza sorride forzatamente al telefono mentre dentro si sente triste e ferita">
+          <rect width="640" height="270" fill="var(--illus-sky)"/>
+          <rect y="205" width="640" height="65" fill="var(--surface-container-high)"/>
+          <!-- Protagonista con sorriso forzato -->
+          <circle cx="215" cy="108" r="28" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M187 102 Q215 70 243 102" fill="var(--illus-hair-warm)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="205" cy="105" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="225" cy="105" r="2.2" fill="var(--on-surface)"/>
+          <path d="M203 118 Q215 126 227 118" fill="none" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M185 142 L245 142 L251 215 L179 215 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <rect x="244" y="114" width="14" height="26" rx="3" fill="var(--on-surface)"/>
+          <!-- Nuvola esterna allegra -->
+          <rect x="36" y="28" width="242" height="44" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="157" y="55" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">"Tranquilla, va benissimo così!"</text>
+          <!-- Nuvola di pensiero interna -->
+          <ellipse cx="465" cy="96" rx="135" ry="52" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2.2" stroke-dasharray="6 4"/>
+          <circle cx="315" cy="112" r="8" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="288" cy="114" r="5" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="465" y="90" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--error)">Cosa provo davvero dentro:</text>
+          <text x="465" y="112" text-anchor="middle" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">"Mi sento delusa e messa da parte..."</text>
+        </svg>`;
+      }
+      if (stageId === 5) {
+        return `<svg viewBox="0 0 640 270" role="img" aria-label="Fumetto: dialogo aperto e rispettoso tra due amiche applicando PROVEs">
+          <rect width="640" height="270" fill="var(--illus-sky)"/>
+          <rect y="205" width="640" height="65" fill="var(--surface-container-high)"/>
+          <!-- Ragazza 1 (Elena) -->
+          <circle cx="170" cy="108" r="26" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M144 102 Q170 72 196 102" fill="var(--illus-hair-warm)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="162" cy="107" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="178" cy="107" r="2.2" fill="var(--on-surface)"/>
+          <path d="M164 119 Q170 123 176 119" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M142 138 L198 138 L204 212 L136 212 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Ragazza 2 (Amica che ascolta) -->
+          <circle cx="470" cy="108" r="26" fill="var(--illus-skin-shade)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M444 102 Q470 72 496 102" fill="var(--illus-hair-dark)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="462" cy="107" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="478" cy="107" r="2.2" fill="var(--on-surface)"/>
+          <path d="M463 119 Q470 124 477 119" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M442 138 L498 138 L504 212 L436 212 Z" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Badge P R O V E al centro -->
+          <g transform="translate(230, 134)">
+            <rect width="32" height="28" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="16" y="19" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-primary-container)">P</text>
+            <rect x="38" width="32" height="28" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="54" y="19" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-primary-container)">R</text>
+            <rect x="76" width="32" height="28" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="92" y="19" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-primary-container)">O</text>
+            <rect x="114" width="32" height="28" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="130" y="19" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-primary-container)">V</text>
+            <rect x="152" width="32" height="28" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="168" y="19" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-primary-container)">E</text>
+          </g>
+          <rect x="64" y="22" width="512" height="44" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="320" y="49" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">"Ci sono rimasta male, ma capisco il tuo imprevisto. Organizziamo un altro giorno?"</text>
+        </svg>`;
+      }
+      if (stageId === 6) {
+        return `<svg viewBox="0 0 640 270" role="img" aria-label="Fumetto: ragazzo bloccato con un regolamento rigido mentre gli amici propongono una pausa spontanea">
+          <rect width="640" height="270" fill="var(--illus-sky)"/>
+          <rect y="205" width="640" height="65" fill="var(--surface-container-high)"/>
+          <!-- Luca fermo con blocco regole -->
+          <circle cx="170" cy="105" r="26" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M144 98 Q170 70 196 98" fill="var(--illus-hair-dark)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="162" cy="105" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="178" cy="105" r="2.2" fill="var(--on-surface)"/>
+          <line x1="163" y1="118" x2="177" y2="118" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <path d="M144 136 L196 136 L200 212 L140 212 Z" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Foglio regole -->
+          <rect x="192" y="138" width="56" height="62" rx="4" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="220" y="160" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--error)">PIANO</text>
+          <line x1="202" y1="170" x2="238" y2="170" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="202" y1="182" x2="238" y2="182" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="42" y="20" width="248" height="44" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="166" y="47" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">"Non posso cambiare piano all'improvviso!"</text>
+          <!-- Amici avanti -->
+          <circle cx="450" cy="108" r="24" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M426 102 Q450 74 474 102" fill="var(--illus-hair-warm)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M426 136 L474 136 L480 212 L420 212 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="526" cy="110" r="24" fill="var(--illus-skin-shade)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M502 104 Q526 76 550 104" fill="var(--illus-hair-dark)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M502 138 L550 138 L556 212 L496 212 Z" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <rect x="372" y="24" width="234" height="44" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="489" y="51" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">"Dai Luca, scegliamo sul momento!"</text>
+        </svg>`;
+      }
+      if (stageId === 7) {
+        return `<svg viewBox="0 0 640 270" role="img" aria-label="Fumetto: ragazzo lascia andare la lista rigida, respira con calma e cammina verso gli amici con VARIEs">
+          <rect width="640" height="270" fill="var(--illus-sky)"/>
+          <rect y="205" width="640" height="65" fill="var(--surface-container-high)"/>
+          <!-- Foglio di piano rigido lasciato cadere -->
+          <rect x="86" y="172" width="46" height="32" rx="4" transform="rotate(-18 109 188)" fill="var(--illus-bubble)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- Protagonista in movimento sereno -->
+          <circle cx="245" cy="104" r="26" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M219 98 Q245 70 271 98" fill="var(--illus-hair-dark)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="237" cy="104" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="253" cy="104" r="2.2" fill="var(--on-surface)"/>
+          <path d="M238 116 Q245 122 252 116" fill="none" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <path d="M219 134 L271 134 L277 212 L213 212 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Badge V A R I E -->
+          <g transform="translate(340, 118)">
+            <rect width="38" height="32" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="19" y="21" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-tertiary-container)">V</text>
+            <rect x="46" width="38" height="32" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="65" y="21" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-tertiary-container)">A</text>
+            <rect x="92" width="38" height="32" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="111" y="21" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-primary-container)">R</text>
+            <rect x="138" width="38" height="32" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="157" y="21" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-primary-container)">I</text>
+            <rect x="184" width="38" height="32" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="203" y="21" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-primary-container)">E</text>
+          </g>
+          <rect x="108" y="22" width="424" height="44" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="320" y="49" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">"Lascio il copione perfetto, respiro calmo e vado con loro."</text>
+        </svg>`;
+      }
+      if (stageId === 8) {
+        return `<svg viewBox="0 0 640 270" role="img" aria-label="Fumetto: confronto tra stile distante e apertura con Flexible Mind Is DEEP">
+          <rect width="640" height="270" fill="var(--illus-sky)"/>
+          <rect y="205" width="640" height="65" fill="var(--surface-container-high)"/>
+          <!-- Linea divisoria -->
+          <line x1="320" y1="20" x2="320" y2="250" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4"/>
+          <!-- Lato sinistro: distante -->
+          <circle cx="155" cy="114" r="24" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M131 108 Q155 82 179 108" fill="var(--illus-hair-dark)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M131 142 L179 142 L183 212 L127 212 Z" fill="var(--illus-armor)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <line x1="133" y1="168" x2="177" y2="168" stroke="var(--on-surface)" stroke-width="3"/>
+          <rect x="40" y="24" width="230" height="42" rx="14" fill="var(--illus-bubble)" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <text x="155" y="50" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface-variant)">"Tutto ok." (Braccia conserte)</text>
+          <!-- Lato destro: aperto DEEP -->
+          <circle cx="485" cy="114" r="24" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M461 108 Q485 82 509 108" fill="var(--illus-hair-dark)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <circle cx="477" cy="113" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="493" cy="113" r="2.2" fill="var(--on-surface)"/>
+          <path d="M478 124 Q485 130 492 124" fill="none" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <path d="M461 142 L509 142 L513 212 L457 212 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <rect x="355" y="24" width="256" height="42" rx="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.2"/>
+          <text x="483" y="50" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-primary-container)">"Oggi sono tesa, ma mi fa piacere vederti."</text>
+        </svg>`;
+      }
+      // Stage 9
+      return `<svg viewBox="0 0 640 270" role="img" aria-label="Fumetto: diario settimanale di monitoraggio sociale compilato con curiosità gentile">
+        <rect width="640" height="270" fill="var(--illus-sky)"/>
+        <rect y="198" width="640" height="72" fill="var(--surface-container-high)"/>
+        <!-- Diario settimanale illustrato -->
+        <rect x="195" y="68" width="335" height="145" rx="12" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2.5"/>
+        <text x="218" y="96" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--tertiary)">MONITORAGGIO SETTIMANALE · "LASCIAR CORRERE"</text>
+        <!-- Celle giorni -->
+        <g transform="translate(218, 114)">
+          <rect width="38" height="48" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="19" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary-container)">LUN</text>
+          <text x="19" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--primary)">SÌ</text>
+          <rect x="44" width="38" height="48" rx="6" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.8"/>
+          <text x="63" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-tertiary-container)">MAR</text>
+          <text x="63" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-tertiary-container)">NO</text>
+          <rect x="88" width="38" height="48" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="107" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary-container)">MER</text>
+          <text x="107" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--primary)">SÌ</text>
+          <rect x="132" width="38" height="48" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="151" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary-container)">GIO</text>
+          <text x="151" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--primary)">SÌ</text>
+          <rect x="176" width="38" height="48" rx="6" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.8"/>
+          <text x="195" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-tertiary-container)">VEN</text>
+          <text x="195" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-tertiary-container)">NO</text>
+          <rect x="220" width="38" height="48" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="239" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary-container)">SAB</text>
+          <text x="239" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--primary)">SÌ</text>
+        </g>
+        <text x="218" y="192" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Ogni giorno è osservazione gentile, non un esame.</text>
+        <!-- Personaggio a sinistra -->
+        <circle cx="115" cy="112" r="25" fill="var(--illus-skin)" stroke="var(--on-surface)" stroke-width="2.5"/>
+        <path d="M90 106 Q115 78 140 106" fill="var(--illus-hair-warm)" stroke="var(--on-surface)" stroke-width="2.5"/>
+        <circle cx="107" cy="112" r="2.2" fill="var(--on-surface)"/>
+        <circle cx="123" cy="112" r="2.2" fill="var(--on-surface)"/>
+        <path d="M108 123 Q115 128 122 123" fill="none" stroke="var(--on-surface)" stroke-width="2.2"/>
+        <path d="M90 142 L140 142 L145 212 L85 212 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // STATO APPLICATIVO E PERSISTENZA (notebookAppApi)
+    // =========================================================================
+
+    let appState = {
+      activeParticipant: null,
+      participants: {},
+      clinicianConfig: {
+        pin: DEFAULT_PIN,
+        appsScriptUrl: ``
+      }
+    };
+
+    let clinicianUnlocked = false;
+    let clinicianViewOpen = false;
+    let wrongFeedbackChoiceId = null;
+    let urgeWaveTimerId = null;
+    let urgeWaveSeconds = 0;
+
+    async function loadPersistentState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeParticipant: saved.activeParticipant || null,
+              participants: saved.participants && typeof saved.participants === `object` ? saved.participants : {},
+              clinicianConfig: {
+                pin: (saved.clinicianConfig && saved.clinicianConfig.pin) ? String(saved.clinicianConfig.pin) : DEFAULT_PIN,
+                appsScriptUrl: (saved.clinicianConfig && saved.clinicianConfig.appsScriptUrl) ? String(saved.clinicianConfig.appsScriptUrl) : ``
+              }
+            };
+          }
+        } catch (err) {
+          // Fallback silenzioso in memoria se getAppState fallisce
+        }
+      }
+    }
+
+    async function savePersistentState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Gestione silenziosa
+        }
+      }
+    }
+
+    function getActiveProfile() {
+      if (!appState.activeParticipant) return null;
+      return appState.participants[appState.activeParticipant] || null;
+    }
+
+    // =========================================================================
+    // RENDER PRINCIPALE E NAVIGAZIONE VISTE
+    // =========================================================================
+
+    function renderAll() {
+      const playerSelectEl = document.getElementById(`view-player-select`);
+      const stageViewEl = document.getElementById(`view-stage`);
+      const completeViewEl = document.getElementById(`view-complete`);
+      const clinicianViewEl = document.getElementById(`view-clinician`);
+      const stepStripEl = document.getElementById(`step-strip`);
+      const activePillEl = document.getElementById(`active-player-pill`);
+      const switchBtnEl = document.getElementById(`btn-switch-player`);
+
+      if (!playerSelectEl || !stageViewEl || !completeViewEl || !clinicianViewEl) return;
+
+      const profile = getActiveProfile();
+
+      if (activePillEl && switchBtnEl) {
+        if (profile && appState.activeParticipant) {
+          activePillEl.textContent = `Giocatore: ${appState.activeParticipant}`;
+          activePillEl.classList.remove(`hidden`);
+          switchBtnEl.classList.remove(`hidden`);
+        } else {
+          activePillEl.classList.add(`hidden`);
+          switchBtnEl.classList.add(`hidden`);
+        }
+      }
+
+      if (clinicianViewOpen) {
+        playerSelectEl.classList.add(`hidden`);
+        stageViewEl.classList.add(`hidden`);
+        completeViewEl.classList.add(`hidden`);
+        if (stepStripEl) stepStripEl.classList.add(`hidden`);
+        clinicianViewEl.classList.remove(`hidden`);
+        renderClinicianArea();
+        return;
+      }
+
+      clinicianViewEl.classList.add(`hidden`);
+
+      if (!profile) {
+        playerSelectEl.classList.remove(`hidden`);
+        stageViewEl.classList.add(`hidden`);
+        completeViewEl.classList.add(`hidden`);
+        if (stepStripEl) stepStripEl.classList.add(`hidden`);
+        renderExistingPlayersList();
+        return;
+      }
+
+      playerSelectEl.classList.add(`hidden`);
+      if (stepStripEl) stepStripEl.classList.remove(`hidden`);
+      renderStepStrip(profile);
+
+      if (profile.viewMode === `complete`) {
+        stageViewEl.classList.add(`hidden`);
+        completeViewEl.classList.remove(`hidden`);
+        renderCompletionSummary(profile);
+      } else {
+        completeViewEl.classList.add(`hidden`);
+        stageViewEl.classList.remove(`hidden`);
+        renderStage(profile);
+      }
+    }
+
+    function renderExistingPlayersList() {
+      const box = document.getElementById(`existing-players-box`);
+      const list = document.getElementById(`existing-players-list`);
+      if (!box || !list) return;
+
+      const keys = Object.keys(appState.participants);
+      if (keys.length === 0) {
+        box.classList.add(`hidden`);
+        list.innerHTML = ``;
+        return;
+      }
+
+      box.classList.remove(`hidden`);
+      list.innerHTML = ``;
+      keys.forEach(function (name) {
+        const p = appState.participants[name];
+        const doneCount = Array.isArray(p.completedStages) ? p.completedStages.length : 0;
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `profile-chip`;
+        btn.textContent = `${name} `;
+        const meta = document.createElement(`span`);
+        meta.className = `profile-chip-meta`;
+        meta.textContent = `${doneCount}/${STAGES.length} tappe`;
+        btn.appendChild(meta);
+        btn.addEventListener(`click`, function () {
+          selectExistingPlayer(name);
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function renderStepStrip(profile) {
+      const labelEl = document.getElementById(`strip-current-label`);
+      const cellsEl = document.getElementById(`strip-cells`);
+      if (!labelEl || !cellsEl) return;
+
+      const idx = Math.min(Math.max(profile.currentStageIndex || 0, 0), STAGES.length - 1);
+      labelEl.textContent = profile.viewMode === `complete`
+        ? `Completato · ${STAGES.length}/${STAGES.length} tappe`
+        : `Tappa ${idx + 1} di ${STAGES.length} · ${STAGES[idx].title}`;
+
+      cellsEl.innerHTML = ``;
+      STAGES.forEach(function (stage, sIndex) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `season-cell`;
+        btn.textContent = stage.shortLabel;
+        btn.title = `Tappa ${stage.id}: ${stage.title}`;
+
+        const isCompleted = Array.isArray(profile.completedStages) && profile.completedStages.includes(stage.id);
+        const isUnlocked = sIndex <= (profile.maxUnlockedIndex || 0);
+
+        if (isCompleted) {
+          btn.classList.add(`is-peak`);
+        } else if (isUnlocked) {
+          btn.classList.add(`is-prep`);
+        }
+        if (profile.viewMode !== `complete` && sIndex === idx) {
+          btn.classList.add(`is-active`);
+        }
+
+        btn.disabled = !isUnlocked;
+        btn.addEventListener(`click`, function () {
+          jumpToStage(sIndex);
+        });
+        cellsEl.appendChild(btn);
+      });
+    }
+
+    function renderStage(profile) {
+      const idx = Math.min(Math.max(profile.currentStageIndex || 0, 0), STAGES.length - 1);
+      const stage = STAGES[idx];
+
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const titleEl = document.getElementById(`stage-title`);
+      const badgeEl = document.getElementById(`stage-badge`);
+      const captionEl = document.getElementById(`comic-caption`);
+      const svgBoxEl = document.getElementById(`comic-svg-container`);
+      const narrativeEl = document.getElementById(`comic-narrative`);
+      const acronymBoxEl = document.getElementById(`stage-acronym-box`);
+      const urgeWaveBoxEl = document.getElementById(`urge-wave-box`);
+      const promptEl = document.getElementById(`choices-prompt`);
+      const choicesEl = document.getElementById(`choices-container`);
+      const feedbackEl = document.getElementById(`feedback-container`);
+      const reflectionEl = document.getElementById(`reflection-container`);
+      const reflectionLabelEl = document.getElementById(`reflection-prompt-label`);
+      const reflectionInputEl = document.getElementById(`reflection-textarea`);
+      const reflectionStatusEl = document.getElementById(`reflection-save-status`);
+      const prevBtn = document.getElementById(`btn-prev-stage`);
+      const nextBtn = document.getElementById(`btn-next-stage`);
+
+      if (!kickerEl || !titleEl || !choicesEl || !feedbackEl || !reflectionEl) return;
+
+      kickerEl.textContent = `Tappa ${stage.id} di ${STAGES.length}`;
+      titleEl.textContent = stage.title;
+      if (badgeEl) badgeEl.textContent = stage.badge;
+      if (captionEl) captionEl.textContent = stage.caption;
+      if (svgBoxEl) svgBoxEl.innerHTML = buildComicSvg(stage.id);
+      if (narrativeEl) {
+        narrativeEl.innerHTML = ``;
+        const p = document.createElement(`p`);
+        p.textContent = stage.narrative;
+        narrativeEl.appendChild(p);
+      }
+
+      // Acronym guide (PROVEs / VARIEs / DEEP)
+      if (acronymBoxEl) {
+        if (stage.acronymType && ACRONYM_DATA[stage.acronymType]) {
+          acronymBoxEl.classList.remove(`hidden`);
+          acronymBoxEl.innerHTML = ``;
+          const grid = document.createElement(`div`);
+          grid.className = `acronym-grid`;
+          ACRONYM_DATA[stage.acronymType].forEach(function (item) {
+            const tile = document.createElement(`div`);
+            tile.className = `acronym-tile`;
+            const head = document.createElement(`div`);
+            const ltr = document.createElement(`span`);
+            ltr.className = `acronym-letter`;
+            ltr.textContent = item.letter;
+            const ttl = document.createElement(`span`);
+            ttl.className = `acronym-title`;
+            ttl.textContent = item.title;
+            head.appendChild(ltr);
+            head.appendChild(ttl);
+            const desc = document.createElement(`p`);
+            desc.className = `acronym-desc`;
+            desc.textContent = item.desc;
+            tile.appendChild(head);
+            tile.appendChild(desc);
+            grid.appendChild(tile);
+          });
+          acronymBoxEl.appendChild(grid);
+        } else {
+          acronymBoxEl.classList.add(`hidden`);
+          acronymBoxEl.innerHTML = ``;
+        }
+      }
+
+      // Urge Surfing mini-widget
+      if (urgeWaveBoxEl) {
+        if (stage.hasUrgeWave) {
+          urgeWaveBoxEl.classList.remove(`hidden`);
+        } else {
+          urgeWaveBoxEl.classList.add(`hidden`);
+          stopUrgeWave();
+        }
+      }
+
+      if (promptEl) promptEl.textContent = stage.prompt;
+
+      const stageSolved = Array.isArray(profile.completedStages) && profile.completedStages.includes(stage.id);
+      const triedWrongIds = (profile.wrongChoicesByStage && profile.wrongChoicesByStage[stage.id]) || [];
+
+      choicesEl.innerHTML = ``;
+      const letters = [`A`, `B`, `C`];
+      stage.choices.forEach(function (ch, cIdx) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `choice-btn`;
+
+        const isTriedWrong = triedWrongIds.includes(ch.id);
+        if (stageSolved && ch.isCorrect) {
+          btn.classList.add(`is-correct`);
+        } else if (isTriedWrong) {
+          btn.classList.add(`is-tried-wrong`);
+        }
+
+        const badge = document.createElement(`span`);
+        badge.className = `choice-letter`;
+        badge.textContent = letters[cIdx];
+
+        const txt = document.createElement(`span`);
+        txt.textContent = ch.text;
+
+        btn.appendChild(badge);
+        btn.appendChild(txt);
+
+        btn.addEventListener(`click`, function () {
+          handleChoiceSelect(stage, ch);
+        });
+        choicesEl.appendChild(btn);
+      });
+
+      // Feedback rendering
+      if (stageSolved && !wrongFeedbackChoiceId) {
+        const correctChoice = stage.choices.find(function (c) { return c.isCorrect; });
+        feedbackEl.className = `feedback-box is-correct`;
+        feedbackEl.classList.remove(`hidden`);
+        feedbackEl.innerHTML = ``;
+        const ft = document.createElement(`h3`);
+        ft.className = `feedback-title`;
+        ft.textContent = correctChoice ? correctChoice.feedbackTitle : `Ottima scelta!`;
+        const fb = document.createElement(`p`);
+        fb.className = `feedback-body`;
+        fb.textContent = correctChoice ? correctChoice.feedback : ``;
+        feedbackEl.appendChild(ft);
+        feedbackEl.appendChild(fb);
+      } else if (wrongFeedbackChoiceId) {
+        const wrongChoice = stage.choices.find(function (c) { return c.id === wrongFeedbackChoiceId; });
+        if (wrongChoice) {
+          feedbackEl.className = `feedback-box`;
+          feedbackEl.classList.remove(`hidden`);
+          feedbackEl.innerHTML = ``;
+          const ft = document.createElement(`h3`);
+          ft.className = `feedback-title`;
+          ft.textContent = wrongChoice.feedbackTitle;
+          const fb = document.createElement(`p`);
+          fb.className = `feedback-body`;
+          fb.textContent = wrongChoice.feedback;
+          const acts = document.createElement(`div`);
+          acts.className = `feedback-actions`;
+          const retryBtn = document.createElement(`button`);
+          retryBtn.type = `button`;
+          retryBtn.className = `btn btn-secondary btn-sm`;
+          retryBtn.textContent = `Riprova questa scena`;
+          retryBtn.addEventListener(`click`, function () {
+            wrongFeedbackChoiceId = null;
+            renderStage(getActiveProfile());
+          });
+          acts.appendChild(retryBtn);
+          feedbackEl.appendChild(ft);
+          feedbackEl.appendChild(fb);
+          feedbackEl.appendChild(acts);
+        }
+      } else {
+        feedbackEl.classList.add(`hidden`);
+        feedbackEl.innerHTML = ``;
+      }
+
+      // Reflection rendering
+      if (stageSolved && stage.reflectionId) {
+        const rq = REFLECTION_QUESTIONS.find(function (q) { return q.id === stage.reflectionId; });
+        if (rq && reflectionLabelEl && reflectionInputEl && reflectionStatusEl) {
+          reflectionEl.classList.remove(`hidden`);
+          reflectionLabelEl.textContent = rq.label;
+          const existingAns = (profile.reflections && profile.reflections[rq.id]) ? profile.reflections[rq.id] : ``;
+          reflectionInputEl.value = existingAns;
+          reflectionStatusEl.textContent = existingAns ? `Riflessione salvata.` : ``;
+        }
+      } else {
+        reflectionEl.classList.add(`hidden`);
+      }
+
+      // Navigation buttons
+      if (prevBtn) {
+        prevBtn.disabled = idx === 0;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = !stageSolved;
+        nextBtn.textContent = idx === STAGES.length - 1
+          ? `Concludi Capitolo 6`
+          : `Prosegui alla Tappa Successiva`;
+      }
+    }
+
+    function renderCompletionSummary(profile) {
+      const container = document.getElementById(`complete-reflections-preview`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      REFLECTION_QUESTIONS.forEach(function (rq) {
+        const ans = (profile.reflections && profile.reflections[rq.id]) ? profile.reflections[rq.id].trim() : ``;
+        const card = document.createElement(`div`);
+        card.style.background = `var(--background)`;
+        card.style.padding = `var(--space-md)`;
+        card.style.borderRadius = `var(--rounded)`;
+        card.style.border = `var(--border-soft)`;
+
+        const qTitle = document.createElement(`div`);
+        qTitle.className = `field-label`;
+        qTitle.textContent = `${rq.id} · ${rq.stageTitle}`;
+        const qText = document.createElement(`div`);
+        qText.style.fontWeight = `700`;
+        qText.style.marginTop = `var(--space-xs)`;
+        qText.textContent = rq.label;
+        const aText = document.createElement(`p`);
+        aText.style.margin = `var(--space-xs) 0 0 0`;
+        aText.style.color = ans ? `var(--on-surface)` : `var(--on-surface-variant)`;
+        aText.textContent = ans || `(Nessuna risposta scritta in questa tappa — puoi sempre tornare indietro a completarla)`;
+
+        card.appendChild(qTitle);
+        card.appendChild(qText);
+        card.appendChild(aText);
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // AZIONI GIOCATORE (HOISTED)
+    // =========================================================================
+
+    function startOrResumePlayer() {
+      const input = document.getElementById(`input-player-id`);
+      const msg = document.getElementById(`player-login-msg`);
+      if (!input || !msg) return;
+
+      const rawName = input.value.trim();
+      if (!rawName) {
+        msg.textContent = `Inserisci il tuo nome o un codice identificativo (es. Giulia_04) per iniziare.`;
+        msg.classList.remove(`hidden`);
+        return;
+      }
+      msg.classList.add(`hidden`);
+
+      if (!appState.participants[rawName]) {
+        appState.participants[rawName] = {
+          currentStageIndex: 0,
+          maxUnlockedIndex: 0,
+          completedStages: [],
+          wrongChoicesByStage: {},
+          reflections: {},
+          viewMode: `stage`,
+          lastUpdated: new Date().toISOString()
+        };
+      }
+      appState.activeParticipant = rawName;
+      wrongFeedbackChoiceId = null;
+      input.value = ``;
+      savePersistentState();
+      renderAll();
+    }
+
+    function selectExistingPlayer(name) {
+      if (!appState.participants[name]) return;
+      appState.activeParticipant = name;
+      wrongFeedbackChoiceId = null;
+      savePersistentState();
+      renderAll();
+    }
+
+    function switchPlayerView() {
+      stopUrgeWave();
+      appState.activeParticipant = null;
+      wrongFeedbackChoiceId = null;
+      clinicianViewOpen = false;
+      savePersistentState();
+      renderAll();
+    }
+
+    function jumpToStage(sIndex) {
+      const profile = getActiveProfile();
+      if (!profile) return;
+      if (sIndex <= (profile.maxUnlockedIndex || 0)) {
+        profile.currentStageIndex = sIndex;
+        profile.viewMode = `stage`;
+        wrongFeedbackChoiceId = null;
+        savePersistentState();
+        renderAll();
+      }
+    }
+
+    function handleChoiceSelect(stage, choice) {
+      const profile = getActiveProfile();
+      if (!profile) return;
+
+      if (!profile.wrongChoicesByStage) profile.wrongChoicesByStage = {};
+      if (!Array.isArray(profile.completedStages)) profile.completedStages = [];
+
+      if (choice.isCorrect) {
+        wrongFeedbackChoiceId = null;
+        if (!profile.completedStages.includes(stage.id)) {
+          profile.completedStages.push(stage.id);
+        }
+        const stageIdx = STAGES.findIndex(function (s) { return s.id === stage.id; });
+        if (stageIdx >= 0 && stageIdx + 1 < STAGES.length) {
+          profile.maxUnlockedIndex = Math.max(profile.maxUnlockedIndex || 0, stageIdx + 1);
+        }
+        profile.lastUpdated = new Date().toISOString();
+        savePersistentState();
+        renderStage(profile);
+      } else {
+        if (!Array.isArray(profile.wrongChoicesByStage[stage.id])) {
+          profile.wrongChoicesByStage[stage.id] = [];
+        }
+        if (!profile.wrongChoicesByStage[stage.id].includes(choice.id)) {
+          profile.wrongChoicesByStage[stage.id].push(choice.id);
+        }
+        wrongFeedbackChoiceId = choice.id;
+        profile.lastUpdated = new Date().toISOString();
+        savePersistentState();
+        renderStage(profile);
+      }
+    }
+
+    function saveCurrentReflection() {
+      const profile = getActiveProfile();
+      if (!profile) return;
+      const idx = Math.min(Math.max(profile.currentStageIndex || 0, 0), STAGES.length - 1);
+      const stage = STAGES[idx];
+      if (!stage.reflectionId) return;
+
+      const ta = document.getElementById(`reflection-textarea`);
+      const statusEl = document.getElementById(`reflection-save-status`);
+      if (!ta || !statusEl) return;
+
+      const textVal = ta.value.trim();
+      if (!profile.reflections) profile.reflections = {};
+      profile.reflections[stage.reflectionId] = textVal;
+      profile.lastUpdated = new Date().toISOString();
+      savePersistentState();
+
+      const rq = REFLECTION_QUESTIONS.find(function (q) { return q.id === stage.reflectionId; });
+      if (appState.clinicianConfig.appsScriptUrl && rq && textVal) {
+        statusEl.textContent = `Salvato! Invio online al Google Sheet in corso...`;
+        sendToGoogleAppsScript({
+          sheetName: `Capitolo 6`,
+          participantId: appState.activeParticipant,
+          questionId: rq.id,
+          questionLabel: rq.label,
+          answer: textVal,
+          stageCompleted: profile.completedStages.length,
+          totalStages: STAGES.length,
+          timestamp: profile.lastUpdated
+        }).then(function (ok) {
+          statusEl.textContent = ok
+            ? `Salvato sul dispositivo e inviato al Google Sheet "Capitolo 6".`
+            : `Salvato localmente. Controlla l'URL Apps Script nell'Area Clinico per l'invio online.`;
+        });
+      } else {
+        statusEl.textContent = textVal
+          ? `Riflessione salvata nel tuo profilo!`
+          : `Campo svuotato e salvato.`;
+      }
+    }
+
+    function goToPrevStage() {
+      const profile = getActiveProfile();
+      if (!profile) return;
+      if ((profile.currentStageIndex || 0) > 0) {
+        profile.currentStageIndex -= 1;
+        profile.viewMode = `stage`;
+        wrongFeedbackChoiceId = null;
+        savePersistentState();
+        renderAll();
+      }
+    }
+
+    function goToNextStage() {
+      const profile = getActiveProfile();
+      if (!profile) return;
+      const idx = profile.currentStageIndex || 0;
+      const stage = STAGES[idx];
+      const stageSolved = Array.isArray(profile.completedStages) && profile.completedStages.includes(stage.id);
+      if (!stageSolved) return;
+
+      // Salva automaticamente un'eventuale riflessione scritta prima di cambiare tappa
+      if (stage.reflectionId) {
+        const ta = document.getElementById(`reflection-textarea`);
+        if (ta && ta.value.trim() !== ``) {
+          if (!profile.reflections) profile.reflections = {};
+          const prevVal = profile.reflections[stage.reflectionId] || ``;
+          if (prevVal !== ta.value.trim()) {
+            saveCurrentReflection();
+          }
+        }
+      }
+
+      wrongFeedbackChoiceId = null;
+      if (idx + 1 < STAGES.length) {
+        profile.currentStageIndex = idx + 1;
+        profile.maxUnlockedIndex = Math.max(profile.maxUnlockedIndex || 0, idx + 1);
+        profile.viewMode = `stage`;
+      } else {
+        profile.viewMode = `complete`;
+      }
+      profile.lastUpdated = new Date().toISOString();
+      savePersistentState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function reviewFromStart() {
+      const profile = getActiveProfile();
+      if (!profile) return;
+      profile.currentStageIndex = 0;
+      profile.viewMode = `stage`;
+      wrongFeedbackChoiceId = null;
+      savePersistentState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // URGE SURFING WIDGET (TAPPA 3)
+    // =========================================================================
+
+    function toggleUrgeWave() {
+      if (urgeWaveTimerId) {
+        stopUrgeWave();
+        return;
+      }
+      const btn = document.getElementById(`btn-urge-wave`);
+      const fill = document.getElementById(`urge-wave-fill`);
+      const timerEl = document.getElementById(`urge-wave-timer`);
+      const cueEl = document.getElementById(`urge-wave-cue`);
+      if (!btn || !fill || !timerEl || !cueEl) return;
+
+      urgeWaveSeconds = 0;
+      btn.textContent = `Ferma Onda`;
+
+      function updateWaveUi() {
+        const pct = Math.min(100, Math.round((urgeWaveSeconds / 24) * 100));
+        fill.style.width = `${pct}%`;
+        timerEl.textContent = `${urgeWaveSeconds} / 24s`;
+        if (urgeWaveSeconds < 8) {
+          cueEl.textContent = `L'onda sale: nota dove senti l'impulso nel corpo (petto, gola, mani), senza giudicarlo.`;
+        } else if (urgeWaveSeconds < 16) {
+          cueEl.textContent = `Picco dell'onda: respira lento, lascia le spalle morbide. Sei sulla tavola, non dentro la tempesta.`;
+        } else if (urgeWaveSeconds < 24) {
+          cueEl.textContent = `L'onda scende: senti come l'intensità cambia da sola quando non la alimenti.`;
+        } else {
+          cueEl.textContent = `Onda completata! Ogni impulso passa quando scegli di osservarlo con curiosità.`;
+        }
+      }
+
+      updateWaveUi();
+      urgeWaveTimerId = setInterval(function () {
+        urgeWaveSeconds += 1;
+        updateWaveUi();
+        if (urgeWaveSeconds >= 24) {
+          clearInterval(urgeWaveTimerId);
+          urgeWaveTimerId = null;
+          btn.textContent = `Ripeti Onda (24s)`;
+        }
+      }, 1000);
+    }
+
+    function stopUrgeWave() {
+      if (urgeWaveTimerId) {
+        clearInterval(urgeWaveTimerId);
+        urgeWaveTimerId = null;
+      }
+      const btn = document.getElementById(`btn-urge-wave`);
+      if (btn) btn.textContent = `Avvia Onda (24s)`;
+    }
+
+    // =========================================================================
+    // AREA CLINICO (PIN, MATRICE, EXPORT XLSX / CSV, GOOGLE APPS SCRIPT)
+    // =========================================================================
+
+    function toggleClinicianView() {
+      clinicianViewOpen = !clinicianViewOpen;
+      const errEl = document.getElementById(`clinician-pin-error`);
+      if (errEl) errEl.classList.add(`hidden`);
+      renderAll();
+    }
+
+    function unlockClinician() {
+      const pinInput = document.getElementById(`input-clinician-pin`);
+      const errEl = document.getElementById(`clinician-pin-error`);
+      if (!pinInput || !errEl) return;
+
+      const entered = pinInput.value.trim();
+      const expected = appState.clinicianConfig.pin || DEFAULT_PIN;
+      if (entered === expected) {
+        clinicianUnlocked = true;
+        pinInput.value = ``;
+        errEl.classList.add(`hidden`);
+        renderClinicianArea();
+      } else {
+        errEl.textContent = `PIN non corretto. Verifica il codice (predefinito: 1234) e riprova.`;
+        errEl.classList.remove(`hidden`);
+      }
+    }
+
+    function renderClinicianArea() {
+      const gateEl = document.getElementById(`clinician-pin-gate`);
+      const dashEl = document.getElementById(`clinician-dashboard`);
+      if (!gateEl || !dashEl) return;
+
+      if (!clinicianUnlocked) {
+        gateEl.classList.remove(`hidden`);
+        dashEl.classList.add(`hidden`);
+        return;
+      }
+
+      gateEl.classList.add(`hidden`);
+      dashEl.classList.remove(`hidden`);
+
+      const names = Object.keys(appState.participants);
+      let completedTotal = 0;
+      let reflectionsTotal = 0;
+
+      names.forEach(function (n) {
+        const p = appState.participants[n];
+        if (Array.isArray(p.completedStages) && p.completedStages.length >= STAGES.length) {
+          completedTotal += 1;
+        }
+        if (p.reflections) {
+          Object.keys(p.reflections).forEach(function (rKey) {
+            if (p.reflections[rKey] && p.reflections[rKey].trim() !== ``) {
+              reflectionsTotal += 1;
+            }
+          });
+        }
+      });
+
+      const mPart = document.getElementById(`metric-participants`);
+      const mComp = document.getElementById(`metric-completed`);
+      const mRefl = document.getElementById(`metric-reflections`);
+      if (mPart) mPart.textContent = String(names.length);
+      if (mComp) mComp.textContent = String(completedTotal);
+      if (mRefl) mRefl.textContent = String(reflectionsTotal);
+
+      const urlInput = document.getElementById(`input-apps-script-url`);
+      if (urlInput) {
+        urlInput.value = appState.clinicianConfig.appsScriptUrl || ``;
+      }
+
+      // Render Matrix Table (Domande sulle righe, Partecipanti sulle colonne)
+      const emptyEl = document.getElementById(`clinician-empty-state`);
+      const tableWrap = document.getElementById(`clinician-table-wrap`);
+      const thead = document.getElementById(`clinician-table-head`);
+      const tbody = document.getElementById(`clinician-table-body`);
+      if (!emptyEl || !tableWrap || !thead || !tbody) return;
+
+      if (names.length === 0) {
+        emptyEl.classList.remove(`hidden`);
+        tableWrap.classList.add(`hidden`);
+        return;
+      }
+
+      emptyEl.classList.add(`hidden`);
+      tableWrap.classList.remove(`hidden`);
+
+      thead.innerHTML = ``;
+      const headerRow = document.createElement(`tr`);
+      const thQ = document.createElement(`th`);
+      thQ.textContent = `Domanda / Riflessione (Capitolo 6)`;
+      headerRow.appendChild(thQ);
+      names.forEach(function (name) {
+        const thP = document.createElement(`th`);
+        thP.textContent = name;
+        headerRow.appendChild(thP);
+      });
+      thead.appendChild(headerRow);
+
+      tbody.innerHTML = ``;
+
+      // Riga avanzamento tappe
+      const progRow = document.createElement(`tr`);
+      const progLabel = document.createElement(`td`);
+      progLabel.style.fontWeight = `700`;
+      progLabel.textContent = `Avanzamento Tappe`;
+      progRow.appendChild(progLabel);
+      names.forEach(function (name) {
+        const p = appState.participants[name];
+        const td = document.createElement(`td`);
+        const done = Array.isArray(p.completedStages) ? p.completedStages.length : 0;
+        td.textContent = `${done} / ${STAGES.length}`;
+        progRow.appendChild(td);
+      });
+      tbody.appendChild(progRow);
+
+      // Righe domande di riflessione
+      REFLECTION_QUESTIONS.forEach(function (rq) {
+        const row = document.createElement(`tr`);
+        const tdQ = document.createElement(`td`);
+        const strongQ = document.createElement(`strong`);
+        strongQ.textContent = `${rq.id} · ${rq.stageTitle}`;
+        const spanQ = document.createElement(`div`);
+        spanQ.style.fontSize = `0.85rem`;
+        spanQ.style.color = `var(--on-surface-variant)`;
+        spanQ.style.marginTop = `4px`;
+        spanQ.textContent = rq.label;
+        tdQ.appendChild(strongQ);
+        tdQ.appendChild(spanQ);
+        row.appendChild(tdQ);
+
+        names.forEach(function (name) {
+          const p = appState.participants[name];
+          const tdA = document.createElement(`td`);
+          const ans = (p.reflections && p.reflections[rq.id]) ? p.reflections[rq.id].trim() : ``;
+          tdA.textContent = ans || `—`;
+          row.appendChild(tdA);
+        });
+        tbody.appendChild(row);
+      });
+    }
+
+    function buildCapitolo6MatrixAoa() {
+      const names = Object.keys(appState.participants);
+      const header = [`Domanda / Riflessione (Capitolo 6)`].concat(names);
+      const rows = [header];
+
+      const progRow = [`Avanzamento Tappe`];
+      names.forEach(function (name) {
+        const p = appState.participants[name];
+        const done = Array.isArray(p.completedStages) ? p.completedStages.length : 0;
+        progRow.push(`${done} / ${STAGES.length}`);
+      });
+      rows.push(progRow);
+
+      REFLECTION_QUESTIONS.forEach(function (rq) {
+        const r = [`${rq.id} - ${rq.stageTitle}: ${rq.label}`];
+        names.forEach(function (name) {
+          const p = appState.participants[name];
+          const ans = (p.reflections && p.reflections[rq.id]) ? p.reflections[rq.id].trim() : ``;
+          r.push(ans || ``);
+        });
+        rows.push(r);
+      });
+
+      return rows;
+    }
+
+    // =========================================================================
+    // GENERATORE PURO JS .XLSX (ECMA-376 SPREADSHEETML + ZIP STORE)
+    // =========================================================================
+
+    function xmlEscape(str) {
+      return String(str)
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&apos;`);
+    }
+
+    function excelColLetter(index) {
+      let col = ``;
+      let n = index + 1;
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        col = String.fromCharCode(65 + rem) + col;
+        n = Math.floor((n - 1) / 26);
+      }
+      return col;
+    }
+
+    const CRC32_TABLE = (function () {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[i] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      }
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipUint8Array(files) {
+      const enc = new TextEncoder();
+      const localChunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      files.forEach(function (file) {
+        const nameBytes = enc.encode(file.name);
+        const dataBytes = file.data;
+        const crc = crc32(dataBytes);
+
+        // Local file header (30 bytes + name)
+        const lh = new ArrayBuffer(30 + nameBytes.length);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034B50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8 flag
+        lv.setUint16(8, 0, true); // STORE
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        const lhBytes = new Uint8Array(lh);
+        lhBytes.set(nameBytes, 30);
+
+        localChunks.push(lhBytes, dataBytes);
+
+        // Central directory header (46 bytes + name)
+        const ch = new ArrayBuffer(46 + nameBytes.length);
+        const cv = new DataView(ch);
+        cv.setUint32(0, 0x02014B50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        const chBytes = new Uint8Array(ch);
+        chBytes.set(nameBytes, 46);
+
+        centralChunks.push(chBytes);
+        offset += lhBytes.length + dataBytes.length;
+      });
+
+      let centralSize = 0;
+      centralChunks.forEach(function (c) { centralSize += c.length; });
+
+      // End of central directory (22 bytes)
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054B50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const totalLen = offset + centralSize + 22;
+      const out = new Uint8Array(totalLen);
+      let pos = 0;
+      localChunks.forEach(function (chunk) {
+        out.set(chunk, pos);
+        pos += chunk.length;
+      });
+      centralChunks.forEach(function (chunk) {
+        out.set(chunk, pos);
+        pos += chunk.length;
+      });
+      out.set(new Uint8Array(eocd), pos);
+      return out;
+    }
+
+    function buildXlsxUint8Array(sheetName, aoa) {
+      const enc = new TextEncoder();
+      const maxCols = aoa.reduce(function (m, r) { return Math.max(m, r.length); }, 1);
+
+      const colDefs = [];
+      for (let c = 1; c <= maxCols; c++) {
+        const w = c === 1 ? 56 : 32;
+        colDefs.push(`<col min="${c}" max="${c}" width="${w}" customWidth="1"/>`);
+      }
+
+      const rowXml = aoa.map(function (row, rIdx) {
+        const rNum = rIdx + 1;
+        const cells = row.map(function (val, cIdx) {
+          const ref = excelColLetter(cIdx) + rNum;
+          const styleId = rIdx === 0 ? 1 : 2;
+          return `<c r="${ref}" s="${styleId}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(val)}</t></is></c>`;
+        }).join(``);
+        return `<row r="${rNum}">${cells}</row>`;
+      }).join(``);
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+      const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="${xmlEscape(sheetName)}" sheetId="1" r:id="rId1"/>
+  </sheets>
+</workbook>`;
+
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="3">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFD8EFE0"/></patternFill></fill>
+  </fills>
+  <borders count="1">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="3">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <cols>${colDefs.join(``)}</cols>
+  <sheetData>${rowXml}</sheetData>
+</worksheet>`;
+
+      return buildZipUint8Array([
+        { name: `[Content_Types].xml`, data: enc.encode(contentTypesXml) },
+        { name: `_rels/.rels`, data: enc.encode(relsXml) },
+        { name: `xl/workbook.xml`, data: enc.encode(workbookXml) },
+        { name: `xl/_rels/workbook.xml.rels`, data: enc.encode(workbookRelsXml) },
+        { name: `xl/styles.xml`, data: enc.encode(stylesXml) },
+        { name: `xl/worksheets/sheet1.xml`, data: enc.encode(sheetXml) }
+      ]);
+    }
+
+    function exportCapitolo6Xlsx() {
+      const msgEl = document.getElementById(`export-status-msg`);
+      const aoa = buildCapitolo6MatrixAoa();
+      const bytes = buildXlsxUint8Array(`Capitolo 6`, aoa);
+      const blob = new Blob([bytes], { type: `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement(`a`);
+      link.href = url;
+      link.download = `RO-DBT_Capitolo_6_Riflessioni.xlsx`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+
+      if (msgEl) {
+        msgEl.textContent = `File Excel (.xlsx) generato con il foglio "Capitolo 6" (partecipanti sulle colonne, domande sulle righe).`;
+        msgEl.classList.remove(`hidden`);
+      }
+    }
+
+    function exportCapitolo6Csv() {
+      const msgEl = document.getElementById(`export-status-msg`);
+      const aoa = buildCapitolo6MatrixAoa();
+      const csvText = `\uFEFF` + aoa.map(function (row) {
+        return row.map(function (cell) {
+          return `"` + String(cell).replace(/"/g, `""`) + `"`;
+        }).join(`,`);
+      }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvText,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `RO-DBT_Capitolo_6_Riflessioni.csv`
+        });
+      } else {
+        const blob = new Blob([csvText], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `RO-DBT_Capitolo_6_Riflessioni.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      if (msgEl) {
+        msgEl.textContent = `File CSV esportato correttamente.`;
+        msgEl.classList.remove(`hidden`);
+      }
+    }
+
+    // =========================================================================
+    // SINCRONIZZAZIONE GOOGLE APPS SCRIPT
+    // =========================================================================
+
+    function saveAppsScriptConfig() {
+      const input = document.getElementById(`input-apps-script-url`);
+      const statusEl = document.getElementById(`sync-status-msg`);
+      if (!input || !statusEl) return;
+
+      const raw = input.value.trim();
+      if (!raw) {
+        appState.clinicianConfig.appsScriptUrl = ``;
+        savePersistentState();
+        statusEl.className = `status-msg is-ok`;
+        statusEl.textContent = `URL rimosso: l'invio automatico online è disattivato.`;
+        statusEl.classList.remove(`hidden`);
+        return;
+      }
+
+      try {
+        const parsed = new URL(raw);
+        if (parsed.protocol !== `https:` && parsed.protocol !== `http:`) {
+          throw new Error(`Protocollo non valido`);
+        }
+        appState.clinicianConfig.appsScriptUrl = parsed.href;
+        savePersistentState();
+        statusEl.className = `status-msg is-ok`;
+        statusEl.textContent = `URL salvato! Ogni risposta verrà inviata automaticamente alla scheda "Capitolo 6".`;
+        statusEl.classList.remove(`hidden`);
+      } catch (e) {
+        statusEl.className = `status-msg is-error`;
+        statusEl.textContent = `URL non valido. Inserisci l'indirizzo completo della Web App di Google Apps Script.`;
+        statusEl.classList.remove(`hidden`);
+      }
+    }
+
+    async function sendToGoogleAppsScript(payload) {
+      const url = appState.clinicianConfig.appsScriptUrl;
+      if (!url) return false;
+      try {
+        await fetch(url, {
+          method: `POST`,
+          mode: `no-cors`,
+          headers: { 'Content-Type': `text/plain;charset=utf-8` },
+          body: JSON.stringify(payload)
+        });
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function syncAllResponsesNow() {
+      const statusEl = document.getElementById(`sync-status-msg`);
+      if (!statusEl) return;
+
+      if (!appState.clinicianConfig.appsScriptUrl) {
+        statusEl.className = `status-msg is-error`;
+        statusEl.textContent = `Configura e salva prima l'URL della Web App di Google Apps Script.`;
+        statusEl.classList.remove(`hidden`);
+        return;
+      }
+
+      const names = Object.keys(appState.participants);
+      let count = 0;
+      let okCount = 0;
+      for (let i = 0; i < names.length; i++) {
+        const name = names[i];
+        const p = appState.participants[name];
+        if (!p.reflections) continue;
+        for (let j = 0; j < REFLECTION_QUESTIONS.length; j++) {
+          const rq = REFLECTION_QUESTIONS[j];
+          const ans = p.reflections[rq.id];
+          if (ans && ans.trim() !== ``) {
+            count += 1;
+            const ok = await sendToGoogleAppsScript({
+              sheetName: `Capitolo 6`,
+              participantId: name,
+              questionId: rq.id,
+              questionLabel: rq.label,
+              answer: ans.trim(),
+              stageCompleted: Array.isArray(p.completedStages) ? p.completedStages.length : 0,
+              totalStages: STAGES.length,
+              timestamp: p.lastUpdated || new Date().toISOString()
+            });
+            if (ok) okCount += 1;
+          }
+        }
+      }
+
+      statusEl.className = `status-msg is-ok`;
+      statusEl.textContent = count === 0
+        ? `Nessuna riflessione compilata da inviare.`
+        : `Invio completato per ${okCount} di ${count} risposte verso la scheda "Capitolo 6".`;
+      statusEl.classList.remove(`hidden`);
+    }
+
+    function changeClinicianPin() {
+      const input = document.getElementById(`input-new-pin`);
+      const msgEl = document.getElementById(`clinician-settings-msg`);
+      if (!input || !msgEl) return;
+
+      const val = input.value.trim();
+      if (val.length < 4) {
+        msgEl.className = `status-msg is-error`;
+        msgEl.textContent = `Il nuovo PIN deve avere almeno 4 caratteri.`;
+        msgEl.classList.remove(`hidden`);
+        return;
+      }
+
+      appState.clinicianConfig.pin = val;
+      input.value = ``;
+      savePersistentState();
+      msgEl.className = `status-msg is-ok`;
+      msgEl.textContent = `PIN clinico aggiornato con successo.`;
+      msgEl.classList.remove(`hidden`);
+    }
+
+    function resetAllAppData(btn) {
+      const msgEl = document.getElementById(`clinician-settings-msg`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Tocca ancora per confermare`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Cancella Tutti i Profili`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Cancella Tutti i Profili`;
+      appState.participants = {};
+      appState.activeParticipant = null;
+      savePersistentState();
+      renderClinicianArea();
+      if (msgEl) {
+        msgEl.className = `status-msg is-ok`;
+        msgEl.textContent = `Tutti i profili e le risposte salvate su questo spazio sono stati cancellati.`;
+        msgEl.classList.remove(`hidden`);
+      }
+    }
+
+    // =========================================================================
+    // INIZIALIZZAZIONE
+    // =========================================================================
+
+    async function initApp() {
+      await loadPersistentState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      const playerInput = document.getElementById(`input-player-id`);
+      if (playerInput) {
+        playerInput.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter`) {
+            e.preventDefault();
+            startOrResumePlayer();
+          }
+        });
+      }
+      const pinInput = document.getElementById(`input-clinician-pin`);
+      if (pinInput) {
+        pinInput.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter`) {
+            e.preventDefault();
+            unlockClinician();
+          }
+        });
+      }
+      initApp();
+    });
+  </script>
+</body>
+</html>
